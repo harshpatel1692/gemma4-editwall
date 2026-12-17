@@ -302,6 +302,43 @@ checks += [
     f"SFT & learning rate 10^{{-4}}, {ep_sft} epochs" if lr_sft == "1e-4" else "SFT LR FAILS",
     f"(rank {rank}; learning rate 10^{{-4}}, two epochs; DPO: \\beta = {beta}, three epochs)" if (ep_sft, ep_dpo) == ("2", "3") else "EPOCHS FAIL",
 ]
+# ---- new in the arXiv version: learned selector (results/learned_selector.json) and bootstrap intervals (results/bootstrap_ci.json)
+LS, CI = J("learned_selector"), J("bootstrap_ci")
+iv = lambda d: f"[{d['ci95'][0]}, {d['ci95'][1]}]"  # noqa: E731
+
+
+def ls_row(label, m, other):
+    d = LS[m]
+    return (f"{label} & {d['agent']} & {d['codet']} & {d['learned_cv_min']}--{d['learned_cv_max']} (mean {d['learned_cv_mean']}) & "
+            f"{d['learned_transfer_from_' + other]} & {d['oracle']}\\\\")
+
+
+def gap(m, other):  # written minus picked, over CodeT and the learned variants
+    d = LS[m]; vals = [d["codet"], *d["learned_cv_by_seed"], d["learned_transfer_from_" + other]]
+    return d["oracle"] - max(vals), d["oracle"] - min(vals)
+
+
+s4, s2 = LS["E4B"]["learned_cv_seed0_vs_codet"], LS["E2B"]["learned_cv_seed0_vs_codet"]
+g4, g2 = gap("E4B", "E2B"), gap("E2B", "E4B")
+cells = (("Solved by the agent", "agent"), ("Added by selection", "added_by_selection"), ("Written, not picked", "written_not_picked"), ("Unwritten", "never_written"))
+checks += [
+    # consistency of the new files with the budget already in the paper
+    "LEARNED/BUDGET MISMATCH" if any((LS[m]["agent"], LS[m]["codet"], LS[m]["oracle"]) != (S[m]["all"]["agent"], S[m]["all"]["picked"], S[m]["all"]["written"]) for m in ("E4B", "E2B")) else "\\label{tab:learned}",
+    "CI/BUDGET MISMATCH" if any(CI[m]["budget"][k]["point"] != S[m]["all"][k] for m in ("E4B", "E2B") for _, k in cells) else "\\label{tab:ci}",
+    ls_row("E4B, pool B", "E4B", "E2B"), ls_row("E2B, pool C", "E2B", "E4B"),
+    f"slightly worse on E4B (first fold seed against CodeT +{s4['gained']}/-{s4['lost']}, p = {s4['sign_p']:.3f}) and slightly better on E2B (+{s2['gained']}/-{s2['lost']}, p = {s2['sign_p']:.3f}); neither difference is significant"
+    if LS["E4B"]["learned_cv_mean"] < LS["E4B"]["codet"] and LS["E2B"]["learned_cv_mean"] > LS["E2B"]["codet"] and s4["sign_p"] > 0.05 and s2["sign_p"] > 0.05 else "LEARNED DIRECTION CLAIM FAILS",
+    f"Across CodeT and the learned variants, {g4[0]}--{g4[1]} written tasks stay unpicked on E4B and {g2[0]}--{g2[1]} on E2B",
+    f"picks {LS['E4B']['learned_cv_min']}--{LS['E4B']['learned_cv_max']} and {LS['E2B']['learned_cv_min']}--{LS['E2B']['learned_cv_max']} under task-grouped cross-validation",
+    f"5-fold cross-validation grouped by task, repeated over {len(LS['E4B']['learned_cv_by_seed'])} fold seeds",
+    f"{CI['E4B']['resamples']:,} resamples of the 100 test tasks (fixed seed)" if CI["E4B"]["resamples"] == CI["E2B"]["resamples"] else "RESAMPLES DIFFER",
+    *[f"{lab} & {CI['E4B']['budget'][k]['point']} {iv(CI['E4B']['budget'][k])} & {CI['E2B']['budget'][k]['point']} {iv(CI['E2B']['budget'][k])}\\\\" for lab, k in cells],
+    *[f"{lab} & {CI['E4B'][k]['point']} {iv(CI['E4B'][k])} & {CI['E2B'][k]['point']} {iv(CI['E2B'][k])}\\\\" for lab, k in (("Written, single-site (%)", "written_pct_single_site"), ("Written, multi-site (%)", "written_pct_multi_site"))],
+    f"Difference (points) & {iv(CI['E4B']['written_pct_difference'])} & {iv(CI['E2B']['written_pct_difference'])}\\\\",
+    f"E4B writes {CI['E4B']['written_pct_single_site']['point']}% {iv(CI['E4B']['written_pct_single_site'])} of single-site and {CI['E4B']['written_pct_multi_site']['point']}% {iv(CI['E4B']['written_pct_multi_site'])} of multi-site tasks, a difference of {iv(CI['E4B']['written_pct_difference'])} points that excludes zero, as it does for E2B ({CI['E2B']['written_pct_single_site']['point']}% {iv(CI['E2B']['written_pct_single_site'])} against {CI['E2B']['written_pct_multi_site']['point']}% {iv(CI['E2B']['written_pct_multi_site'])}; difference {iv(CI['E2B']['written_pct_difference'])})"
+    if all(CI[m]["written_pct_difference"]["ci95"][0] > 0 for m in ("E4B", "E2B")) else "CI EXCLUDES-ZERO CLAIM FAILS",
+    f"(E4B's {CI['E4B']['budget']['added_by_selection']['point']} tasks added by selection: {iv(CI['E4B']['budget']['added_by_selection'])})",
+]
 bad = [c for c in checks if c not in T]
 for c in bad:
     print("NOT FOUND IN PAPER:", c)

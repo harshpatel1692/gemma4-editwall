@@ -181,7 +181,8 @@ Before any E4B output of pool B existed, we recorded in the experiment log that 
 \label{sec:stats}
 
 All comparisons are paired on the same 100 tasks: ``+7/$-$0, $p = 0.016$'' means seven tasks gained, none lost, with a two-sided exact sign test on the discordant tasks. We give $p$ only for selection against the agent run inside its own pool. Between independent runs the test overstates significance: two identical E4B agent runs at temperature 1.0 resolve 28 and 19 tasks, $p = 0.022$. Every reported number comes from one run per configuration.
-% TODO-EPLUS: repeat-seed confidence intervals -- rerun the agent baselines and ERS pools A/B with further seeds and report means with bootstrap confidence intervals for every budget bin.
+To show how much the budget depends on which tasks were drawn, we also give 95\% bootstrap intervals from 10,000 resamples of the 100 test tasks (fixed seed) for the budget cells and the single- and multi-site written shares (\cref{tab:ci}). These intervals capture task sampling only, not run-to-run variation of the models, which needs repeat runs.
+% TODO-EPLUS: repeat-seed confidence intervals -- rerun the agent baselines and ERS pools A/B with further seeds (GPU) and report run-to-run means and intervals for every budget bin, next to the task-resampling intervals of Table ci.
 
 A fix is \emph{single-site} if the reference fix changes one contiguous block in one file, and \emph{multi-site} otherwise (several blocks or files). ``Share of correct edits'' is the fraction of sampled edits (including unusable ones) that the grader resolves.
 
@@ -273,7 +274,6 @@ Pool B takes E4B from 23 to 30 (+7/$-$0, $p = 0.016$), 29 without other agent ru
 From pool A to C, E2B writes a correct fix for 24, 28, then 31 tasks while it picks 18, 15, then 16. The added fixes sit on tasks where its tests cannot recognize them (\cref{fig:example}): with 32 tests per task, only 27 of 100 tasks have a valid one (E4B, 34 tests: 48). In 13 of 15 misses on E2B and 6 of 7 on E4B the tests do not separate correct from wrong candidates (\cref{tab:misses}, rows 1--3), and the alternative rules pick no more than 18 of E2B's 31. Such written--picked gaps \citep{brown2024monkeys,ehrlich2025codemonkeys,sunkaraneni2026amplification} and weakly discriminating generated tests \citep{jain2025r2egym} are known; at 2--4B parameters they already limit a 50-candidate pool.
 
 On single-site fixes the two models differ in picking, not writing: E2B writes 26 and picks 13, E4B writes 28 and picks 21.
-% TODO-EPLUS: learned verifier on graded candidates -- train a verifier on the released graded candidates of the training tasks only, evaluate on the selection benchmark (Appendix F) under the no-peeking rule, and add it as a row to the selection-rule table (Appendix D).
 
 \begin{figure}[t]
   \centering
@@ -300,13 +300,56 @@ Related-test check removes every correct candidate & 1 & 0\\
 \end{tabular}
 \end{table}
 
+\subsection{A learned selector over the same signals}
+\label{sec:learned}
+
+Could a selector trained on graded candidates pick better than CodeT from the same test-time signals? We fit a logistic regression over per-candidate features a selector may use at test time: applies, compiles, passes the related-test check, share of valid reproduction tests passed, whether any valid test exists, CodeT group score, behavioural agreement, test score, identical-patch cluster share, share of previously passing related tests still passing, log patch length and candidate source. The selector picks the candidate with the highest predicted probability. It is trained on other tasks only: 5-fold cross-validation grouped by task, repeated over 5 fold seeds. Separately, we train on the other model's run and score this one; both runs cover the same 100 tasks, so this tests transfer across candidate distributions, not across tasks.
+
+\begin{table}[t]
+\centering
+\caption{A learned selector against CodeT (tasks picked, of 100). Cross-validation: 5 folds grouped by task, 5 fold seeds (range and mean). Other model: trained on the other model's candidates for the same 100 tasks.}
+\label{tab:learned}
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Pool & Agent & CodeT & Learned, cross-validation & Learned, other model & Written\\
+\midrule
+E4B, pool B & 23 & 30 & 27--28 (mean 27.8) & 31 & 37\\
+E2B, pool C & 8 & 16 & 19--20 (mean 19.2) & 19 & 31\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The learned selector is not reliably better than CodeT (\cref{tab:learned}): slightly worse on E4B (first fold seed against CodeT +2/$-$4, $p = 0.688$) and slightly better on E2B (+7/$-$4, $p = 0.549$); neither difference is significant. Across CodeT and the learned variants, 6--10 written tasks stay unpicked on E4B and 11--15 on E2B. Over these signals the choice of rule matters less than the signals themselves, which is consistent with the miss analysis of \cref{tab:misses}. The evidence is limited: 100 tasks, about 80 training tasks per fold, and candidate sources that were themselves shaped on these test tasks.
+
 % ======================================================================
 \section{Write: the wall}
 \label{sec:write}
 
 \subsection{Multi-site fixes are rarely written}
 
-For 63 (E4B) and 69 (E2B) of 100 tasks, no candidate among about 50 passes. When the reference fix is one changed block in one file (49 tasks; \cref{fig:budget}), E4B writes a correct fix for 28 (57\%) and E2B for 26 (53\%); when it spans several blocks or files (51 tasks), for 9 (18\%) and 5 (10\%). Multi-site tasks make up 42 of E4B's 63 unwritten tasks and 46 of E2B's 69. The agent alone, free to edit anywhere, splits likewise (E4B solves 18 and 5; E2B 7 and 1). The size of the reference fix gives the same picture (\cref{tab:structure}).
+For 63 (E4B) and 69 (E2B) of 100 tasks, no candidate among about 50 passes. When the reference fix is one changed block in one file (49 tasks; \cref{fig:budget}), E4B writes a correct fix for 28 (57\%) and E2B for 26 (53\%); when it spans several blocks or files (51 tasks), for 9 (18\%) and 5 (10\%). With 95\% bootstrap intervals over tasks, E4B writes 57.1\% [42.9, 71.4] of single-site and 17.6\% [7.8, 29.2] of multi-site tasks, a difference of [21.7, 56.5] points that excludes zero, as it does for E2B (53.1\% [38.8, 67.4] against 9.8\% [2.1, 18.8]; difference [26.9, 59.3]). Multi-site tasks make up 42 of E4B's 63 unwritten tasks and 46 of E2B's 69. The agent alone, free to edit anywhere, splits likewise (E4B solves 18 and 5; E2B 7 and 1). The size of the reference fix gives the same picture (\cref{tab:structure}).
+
+\begin{table}[t]
+\centering
+\caption{95\% bootstrap intervals (10,000 resamples of the 100 test tasks) for the budget cells of \cref{fig:budget} and the written shares by fix structure. Task resampling only; run-to-run variation is not included.}
+\label{tab:ci}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+ & E4B (pool B) & E2B (pool C)\\
+\midrule
+Solved by the agent & 23 [15, 32] & 8 [3, 14]\\
+Added by selection & 7 [3, 12] & 8 [2, 14]\\
+Written, not picked & 7 [3, 12] & 15 [8, 22]\\
+Unwritten & 63 [53, 72] & 69 [60, 78]\\
+\midrule
+Written, single-site (\%) & 57.1 [42.9, 71.4] & 53.1 [38.8, 67.4]\\
+Written, multi-site (\%) & 17.6 [7.8, 29.2] & 9.8 [2.1, 18.8]\\
+Difference (points) & [21.7, 56.5] & [26.9, 59.3]\\
+\bottomrule
+\end{tabular}
+\end{table}
 
 \begin{table}[t]
 \centering
@@ -430,7 +473,7 @@ What transfers beyond these models: the budget needs only a grader and stored ca
   \item \textbf{Scope.} Python only; 15 popular small to mid-sized libraries (median 32 source files, against 506 for the competition's public tasks) that Gemma 4 may have seen. Our Find result is a statement about libraries of this size and does not show that navigation is cheap on large repositories.
   \item \textbf{Models.} Two models of one family; we make no claim about other families or sizes.
   % TODO-EPLUS: second model family -- rerun the agent baseline, ERS pools A/B and the reference-site test with a second open model family of similar size.
-  \item \textbf{One run per pool.} Every number comes from one run per configuration; agent runs at $n = 100$ vary by several tasks between identical repeats (\cref{sec:stats}). Pool B contains pool A, so E4B's pool-B result is a repeat on a larger pool, not an independent confirmation.
+  \item \textbf{One run per pool.} Every number comes from one run per configuration; agent runs at $n = 100$ vary by several tasks between identical repeats (\cref{sec:stats}). Pool B contains pool A, so E4B's pool-B result is a repeat on a larger pool, not an independent confirmation. The bootstrap intervals of \cref{tab:ci} reflect task sampling only; at $n = 100$ the budget cells are wide (E4B's 7 tasks added by selection: [3, 12]).
   \item \textbf{The reference-location test hands one region.} On multi-site tasks a missed site and a miswritten change are not separated (\cref{sec:refsite,sec:replication}); the Find term is measured as rescue by one region, not by a full oracle localization.
   \item \textbf{Unwritten is an upper bound} on the writing loss: it means no passing fix among about 50 candidates from these sources (76 tasks fell to 69 as E2B's pool grew), and about half of those tasks were sampled away from the reference fix (\cref{tab:site}).
   \item \textbf{Correctness.} Passing the held-out tests is our only notion of correct; some tasks may be unsolvable from their text, and statements were not audited.
@@ -760,7 +803,7 @@ Hardware & one 48\,GB GPU per arm for training, serving and generation\\
 
 \paragraph{Definition.} Each released selection record holds the candidate patches of one task with everything a selector may use at test time (applies, compiles, related-test outcomes, per-reproduction-test pass vector and failure signature, identical-patch cluster size) and the true outcome: \texttt{resolved}, the unmodified grader's verdict. A selector maps a record to one candidate label; its score is the number of tasks whose chosen candidate resolves. The ceiling is the number of written tasks.
 
-\paragraph{Baselines.} CodeT picks 30 of 100 on \texttt{ers\_e4b\_v6} (37 written) and 16 of 100 on \texttt{ers\_e2b\_v7} (31 written); the agent's patch alone scores 23 and 8. The alternative rules of \cref{tab:rules} are further baselines.
+\paragraph{Baselines.} CodeT picks 30 of 100 on \texttt{ers\_e4b\_v6} (37 written) and 16 of 100 on \texttt{ers\_e2b\_v7} (31 written); the agent's patch alone scores 23 and 8. The alternative rules of \cref{tab:rules} are further baselines, and the learned logistic selector of \cref{sec:learned} picks 27--28 and 19--20 under task-grouped cross-validation.
 
 \paragraph{No-peeking rule.} A selector must not read \texttt{resolved} or any other held-out grade; a unit test checks this for the built-in rules. Because the candidate sources and rules of this paper were developed on the same 100 tasks, a new selector should be developed on the training-task runs (\texttt{ers\_e4b\_selfgen}, \texttt{ers\_e4b\_selfgen2}) and evaluated once on the test-split pools.
 
@@ -782,6 +825,6 @@ The log also records the rule decision: after E2B's pool B gave the five rules w
 \section{Changes from the competition version}
 \label{app:changes}
 
-The competition version was limited to 3,000 words. This version restores material that was cut and changes no reported number. Added: the related-work section moved forward and expanded with full bibliographic entries; the per-repository pool funnel, the causes of failed verification and the stage-by-stage public-task soundness funnel (\cref{app:pool}); the full audit of the competition's code graphs and embeddings and our call-graph statistics (\cref{app:pool,app:graphs}); where failed patches land and the repository-size split (\cref{sec:find}); the reference-site cross-tabulation and the resampling-site table (\cref{tab:site,tab:refsite}); the budget split by fix size (\cref{tab:structure}) and on the training tasks; the full fine-tuning comparison with per-task sign tests and the mechanism table (\cref{tab:ft,tab:ftmech}); the ERS prompts and candidate labels (\cref{app:prompts}); per-run tables with all sign tests (\cref{app:runs}); the fine-tuning recipe (\cref{app:ft}); the selection benchmark definition (\cref{app:benchmark}); the pipeline audit (\cref{app:audit}); and an expanded limitations section addressing single-region localization, library size, one model family, one run per pool and the nesting of pool B in pool A.
+The competition version was limited to 3,000 words. This version restores material that was cut and changes no reported number of the competition version. It adds two new CPU-only analyses of the released graded candidates: a learned selector over the test-time signals, with task-grouped cross-validation and cross-model transfer (\cref{sec:learned}, \cref{tab:learned}), and 95\% bootstrap intervals over tasks for the budget cells and the single- versus multi-site written shares (\cref{tab:ci}). Also added: the related-work section moved forward and expanded with full bibliographic entries; the per-repository pool funnel, the causes of failed verification and the stage-by-stage public-task soundness funnel (\cref{app:pool}); the full audit of the competition's code graphs and embeddings and our call-graph statistics (\cref{app:pool,app:graphs}); where failed patches land and the repository-size split (\cref{sec:find}); the reference-site cross-tabulation and the resampling-site table (\cref{tab:site,tab:refsite}); the budget split by fix size (\cref{tab:structure}) and on the training tasks; the full fine-tuning comparison with per-task sign tests and the mechanism table (\cref{tab:ft,tab:ftmech}); the ERS prompts and candidate labels (\cref{app:prompts}); per-run tables with all sign tests (\cref{app:runs}); the fine-tuning recipe (\cref{app:ft}); the selection benchmark definition (\cref{app:benchmark}); the pipeline audit (\cref{app:audit}); and an expanded limitations section addressing single-region localization, library size, one model family, one run per pool and the nesting of pool B in pool A.
 
 \end{document}

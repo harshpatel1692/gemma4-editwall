@@ -252,3 +252,13 @@ print("\n10. What fine-tuning changes about the edits (Section 6.2; scripts/pape
 r = subprocess.run([sys.executable, str(CODE / "scripts/paper/ft_mechanism.py"), "--root", str(RUNS),
                     "--train", str(D / "results/training_data"), "--no-write"], capture_output=True, text=True, cwd="/tmp")
 print(r.stdout if r.returncode == 0 else r.stdout + r.stderr)
+
+print("\n11. Bootstrap 95% intervals for the budget and the single- vs multi-site split (arXiv version; scripts/paper/bootstrap_ci.py)\n")
+r = subprocess.run([sys.executable, str(CODE / "scripts/paper/bootstrap_ci.py"), "--root", str(RUNS), "--tasks", str(D / "tasks.jsonl"),
+                    "--pool100", str(POOL100)], capture_output=True, text=True, cwd="/tmp")
+print(r.stdout if r.returncode == 0 else r.stdout + r.stderr)
+
+print("\n12. A learned selector over the same test-time signals vs CodeT (arXiv version; scripts/paper/learned_selector.py)\n")
+r = subprocess.run([sys.executable, str(CODE / "scripts/paper/learned_selector.py"), "--root", str(RUNS)],
+                   capture_output=True, text=True, cwd="/tmp")
+print(r.stdout if r.returncode == 0 else r.stdout + r.stderr)

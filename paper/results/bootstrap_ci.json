@@ -1,0 +1,110 @@
+{
+ "E4B": {
+  "run": "ers_e4b_v6",
+  "resamples": 10000,
+  "budget": {
+   "agent": {
+    "point": 23,
+    "ci95": [
+     15,
+     32
+    ]
+   },
+   "added_by_selection": {
+    "point": 7,
+    "ci95": [
+     3,
+     12
+    ]
+   },
+   "written_not_picked": {
+    "point": 7,
+    "ci95": [
+     3,
+     12
+    ]
+   },
+   "never_written": {
+    "point": 63,
+    "ci95": [
+     53,
+     72
+    ]
+   }
+  },
+  "written_pct_single_site": {
+   "point": 57.1,
+   "ci95": [
+    42.9,
+    71.4
+   ]
+  },
+  "written_pct_multi_site": {
+   "point": 17.6,
+   "ci95": [
+    7.8,
+    29.2
+   ]
+  },
+  "written_pct_difference": {
+   "ci95": [
+    21.7,
+    56.5
+   ]
+  }
+ },
+ "E2B": {
+  "run": "ers_e2b_v7",
+  "resamples": 10000,
+  "budget": {
+   "agent": {
+    "point": 8,
+    "ci95": [
+     3,
+     14
+    ]
+   },
+   "added_by_selection": {
+    "point": 8,
+    "ci95": [
+     2,
+     14
+    ]
+   },
+   "written_not_picked": {
+    "point": 15,
+    "ci95": [
+     8,
+     22
+    ]
+   },
+   "never_written": {
+    "point": 69,
+    "ci95": [
+     60,
+     78
+    ]
+   }
+  },
+  "written_pct_single_site": {
+   "point": 53.1,
+   "ci95": [
+    38.8,
+    67.4
+   ]
+  },
+  "written_pct_multi_site": {
+   "point": 9.8,
+   "ci95": [
+    2.1,
+    18.8
+   ]
+  },
+  "written_pct_difference": {
+   "ci95": [
+    26.9,
+    59.3
+   ]
+  }
+ }
+}

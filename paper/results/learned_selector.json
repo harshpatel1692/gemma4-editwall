@@ -1,0 +1,48 @@
+{
+ "E4B": {
+  "run": "ers_e4b_v6",
+  "tasks": 100,
+  "agent": 23,
+  "codet": 30,
+  "oracle": 37,
+  "learned_cv_by_seed": [
+   28,
+   28,
+   27,
+   28,
+   28
+  ],
+  "learned_cv_mean": 27.8,
+  "learned_cv_min": 27,
+  "learned_cv_max": 28,
+  "learned_cv_seed0_vs_codet": {
+   "gained": 2,
+   "lost": 4,
+   "sign_p": 0.6875
+  },
+  "learned_transfer_from_E2B": 31
+ },
+ "E2B": {
+  "run": "ers_e2b_v7",
+  "tasks": 100,
+  "agent": 8,
+  "codet": 16,
+  "oracle": 31,
+  "learned_cv_by_seed": [
+   19,
+   19,
+   19,
+   19,
+   20
+  ],
+  "learned_cv_mean": 19.2,
+  "learned_cv_min": 19,
+  "learned_cv_max": 20,
+  "learned_cv_seed0_vs_codet": {
+   "gained": 7,
+   "lost": 4,
+   "sign_p": 0.548828125
+  },
+  "learned_transfer_from_E4B": 19
+ }
+}

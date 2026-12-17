@@ -1,5 +1,5 @@
 # CPU: reproduce, test, benchmark, figures, dataset builders
-numpy>=1.26
+numpy>=1.26  # also used by scripts/paper/learned_selector.py
 matplotlib>=3.8
 pytest>=8
 huggingface_hub>=0.30
