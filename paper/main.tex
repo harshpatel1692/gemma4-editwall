@@ -69,7 +69,7 @@ The scope is narrow: small- to mid-sized libraries, two models of one family, an
 \begin{figure}[t]
   \centering
   \includegraphics[width=\linewidth]{figures/fig_budget.pdf}
-  \caption{Error budget on the 100 test tasks, largest candidate pool per model (\cref{tab:pools}: E4B pool B, E2B pool C), split by reference fix: single-site (one changed block in one non-test file) or multi-site. Colours are used the same way in every figure: blue the agent, orange test-time selection, green passing the held-out tests, grey unwritten. Bins: solved by the agent's own patch; added by test-time selection (CodeT); written (some candidate passes the held-out tests) but not picked; unwritten (no candidate passes). E2B's selection gain is net (9 gained, 1 lost). E4B's agent count is 23, not the 24 of its baseline run, because one flaky task (starlette\_3720) is counted as unresolved.}
+  \caption{Error budget on the 100 test tasks, largest candidate pool per model (\cref{tab:pools}: E4B pool B, E2B pool C), split by reference fix: single-site (one changed block in one non-test file) or multi-site. Colours mean the same in every figure: blue is solved (dark: by the agent; light: added by selection), amber is a correct fix that was written but not picked, grey is never written. Bins: solved by the agent's own patch; added by test-time selection (CodeT); written (some candidate passes the held-out tests) but not picked; unwritten (no candidate passes). E2B's selection gain is net (9 gained, 1 lost). E4B's agent count is 23, not the 24 of its baseline run, because one flaky task (starlette\_3720) is counted as unresolved.}
   \label{fig:budget}
 \end{figure}
 

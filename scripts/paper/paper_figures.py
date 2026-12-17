@@ -3,10 +3,10 @@
 
 One palette for the paper and the site (validated for colour-vision deficiency with the dataviz palette checks), and
 one meaning per colour everywhere:
-  blue   = the agent (its own patch / the agent run)
-  orange = test-time selection (added by selection / the pick step)
-  green  = passes the held-out tests (a correct fix is written; verified tasks)
-  grey   = neutral or unwritten
+  dark blue  = solved by the agent (its own patch / the agent run)
+  light blue = solved by test-time selection (the pick step); blue = solved
+  amber      = a correct fix was written but not picked (recoverable, missed)
+  grey       = never written / neutral; slate = plain magnitudes
 Text is in ink colours, never in the series colour. Font: Computer Modern (matplotlib's cmr10 family), matching the
 paper's Latin Modern.
 
@@ -29,9 +29,11 @@ R = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(R / "scripts/paper")); sys.path.insert(0, str(R / "scripts")); sys.path.insert(0, str(R / "tools"))
 
 # palette (same values as docs/style.css --c-solved/--c-added/--c-written/--c-never)
-AGENT, SELECT, WRITTEN, NEVER = "#2a78d6", "#e0612b", "#17a06f", "#d9d4c8"
+AGENT, SELECT, WRITTEN, NEVER = "#1a56a8", "#4f93dc", "#d17a00", "#e7e2d7"
+NEVER_EDGE, T_SELECT, T_WRITTEN = "#cfc8ba", "#0b1a2e", "#1b1a17"
+SLATE = "#3b4757"
 INK, INK2, MUTED, RULE, SURF = "#1b1a17", "#3c3a35", "#6f6a61", "#e4ded2", "#ffffff"
-TINT_WRITTEN = "#dcf1e7"
+TINT_WRITTEN = "#fbe8cc"
 plt.rcParams.update({
     "font.family": "serif", "font.serif": ["cmr10"], "mathtext.fontset": "cm", "axes.formatter.use_mathtext": True,
     "font.size": 9, "axes.unicode_minus": False, "pdf.fonttype": 42, "svg.fonttype": "none",
@@ -61,8 +63,8 @@ def fig_budget(out, site):
         for key, lab in (("all", "all 100 tasks"), ("single-site fix (one block, one file)", "single-site fix"),
                          ("multi-site fix (several blocks or files)", "multi-site fix")):
             rows.append((m, lab, B[m][key], key == "all"))
-    cats = [("agent", "solved by the agent", AGENT, "#ffffff"), ("added_by_selection", "added by selection (CodeT)", SELECT, "#ffffff"),
-            ("written_not_picked", "written, not picked", WRITTEN, "#ffffff"), ("never_written", "never written", NEVER, INK2)]
+    cats = [("agent", "solved by the agent", AGENT, "#ffffff"), ("added_by_selection", "added by selection (CodeT)", SELECT, T_SELECT),
+            ("written_not_picked", "written, not picked", WRITTEN, T_WRITTEN), ("never_written", "never written", NEVER, INK2)]
     fig, ax = plt.subplots(figsize=(6.6, 3.2))
     ys, y = [], 0.0
     for i, r in enumerate(rows):
@@ -76,7 +78,7 @@ def fig_budget(out, site):
             v = b[key]
             if v <= 0:
                 continue
-            ax.add_patch(Rectangle((x + 0.25, yy - h / 2), v - 0.5, h, facecolor=col, edgecolor="none"))  # 0.5-task gap = surface spacer
+            ax.add_patch(Rectangle((x + 0.25, yy - h / 2), v - 0.5, h, facecolor=col, edgecolor=NEVER_EDGE if col == NEVER else "none", lw=0.6))  # 0.5-task gap = surface spacer
             if v >= 3:
                 ax.text(x + v / 2, yy, str(v), ha="center", va="center", fontsize=8.5 if bold else 8, color=tcol, **(BOLD if bold else {}))
             x += v
@@ -97,7 +99,7 @@ def fig_budget(out, site):
     for t in range(20, 101, 20):
         ax.axvline(t, color=RULE, lw=0.6, zorder=0)
     ax.set_xlabel("tasks (of 100 test tasks)", fontsize=8, color=MUTED, labelpad=3)
-    handles = [Rectangle((0, 0), 1, 1, facecolor=c, edgecolor="none") for _, _, c, _ in cats]
+    handles = [Rectangle((0, 0), 1, 1, facecolor=c, edgecolor=NEVER_EDGE if c == NEVER else "none", lw=0.6) for _, _, c, _ in cats]
     ax.legend(handles, [l for _, l, _, _ in cats], loc="lower left", bbox_to_anchor=(0.0, 1.0), ncol=4, frameon=False,
               fontsize=7.8, handlelength=1.1, handleheight=0.9, columnspacing=1.3, handletextpad=0.5, borderaxespad=0.2)
     save(fig, "fig_budget", out, site)
@@ -116,8 +118,8 @@ def fig_testbed(out, site):
               ("verified after one repair pass", final, f"build backends and missing dependencies added; {repos_final} libraries")]
     fig, ax = plt.subplots(figsize=(6.6, 1.9))
     for i, (lab, v, note) in enumerate(stages):
-        col = WRITTEN if i == len(stages) - 1 else NEVER
-        ax.add_patch(Rectangle((0, i - 0.3), v, 0.6, facecolor=col, edgecolor="none"))
+        col = SLATE if i == len(stages) - 1 else NEVER
+        ax.add_patch(Rectangle((0, i - 0.3), v, 0.6, facecolor=col, edgecolor=NEVER_EDGE if col == NEVER else "none", lw=0.6))
         ax.text(v + 25, i, f"{v:,}", ha="left", va="center", fontsize=9, color=INK, **BOLD)
         ax.text(-40, i - 0.08, lab, ha="right", va="center", fontsize=8.5, color=INK)
         ax.text(-40, i + 0.28, note, ha="right", va="center", fontsize=6.8, color=MUTED)
@@ -132,7 +134,7 @@ def fig_ers(out, site):
              ("2  Resample", "N edits of the\nregion + M repro-\nduction tests", None),
              ("3  Check", "applies, compiles,\nkeeps related tests;\nvalid tests passed", None),
              ("4  Pick", "CodeT agreement\nover valid tests;\nno held-out tests", SELECT),
-             ("5  Grade", "unmodified grader,\nheld-out tests,\nevery candidate", WRITTEN)]
+             ("5  Grade", "unmodified grader,\nheld-out tests,\nevery candidate", SLATE)]
     fig, ax = plt.subplots(figsize=(6.8, 1.5)); ax.set_xlim(-0.03, 6.83); ax.set_ylim(0, 1.5); ax.axis("off")
     w, gap = 1.0, 0.16
     for i, (t, sub, col) in enumerate(steps):
@@ -180,14 +182,14 @@ def fig_example(out, site, data):
 
     def code(x, y, w, line, added=False):
         if added:
-            ax.add_patch(Rectangle((x, y - 0.075), w, 0.15, facecolor=TINT_WRITTEN, edgecolor="none"))
+            ax.add_patch(Rectangle((x, y - 0.075), w, 0.15, facecolor="#e9edf2", edgecolor="none"))
         ax.text(x + 0.04, y, line, ha="left", va="center", fontsize=5.85, color=INK, **MONO)
 
     card(0.0, 1.5, "Issue (click, E2B)", None)
     ax.text(0.1, TOP - 0.45, f"{n} candidates, {ok} correct", ha="left", va="center", fontsize=7, color=MUTED)
     ax.text(0.1, 0.92, "ctx.exit() must close\nthe context, so that\ncallbacks registered\nwith call_on_close()\nrun when a command\nexits.",
             ha="left", va="center", fontsize=6.2, color=INK2, linespacing=1.45, **MONO)
-    card(1.58, 2.56, "Picked: the agent's patch", AGENT)
+    card(1.58, 2.56, "Picked: the agent's patch", SLATE)
     meta(1.68, TOP - 0.45, [("fails the held-out tests", False)]); meta(1.68, TOP - 0.62, [("in", False), ("Context.__exit__", True)])
     code(1.64, 1.05, 2.44, "+ for callback in self._close_callbacks:", True)
     code(1.64, 0.88, 2.44, "+     callback()", True)
@@ -212,8 +214,8 @@ def fig_social(out):
     ax.text(0.7, 4.05, "Where 100 test tasks go (Gemma 4 E4B)", fontsize=13, color=MUTED, ha="left", va="center")
     x0, W, y, h = 0.7, 10.6, 3.2, 0.62
     x = x0
-    for key, lab, col, tcol in (("agent", "solved by the agent", AGENT, "#ffffff"), ("added_by_selection", "added by selection", SELECT, "#ffffff"),
-                                ("written_not_picked", "written, not picked", WRITTEN, "#ffffff"), ("never_written", "never written", NEVER, INK2)):
+    for key, lab, col, tcol in (("agent", "solved by the agent", AGENT, "#ffffff"), ("added_by_selection", "added by selection", SELECT, T_SELECT),
+                                ("written_not_picked", "written, not picked", WRITTEN, T_WRITTEN), ("never_written", "never written", NEVER, INK2)):
         v = B[key]; w = W * v / 100
         ax.add_patch(FancyBboxPatch((x + 0.03, y), w - 0.06, h, boxstyle="round,pad=0,rounding_size=0.06", facecolor=col, edgecolor="none"))
         ax.text(x + w / 2, y + h / 2, str(v), fontsize=18, color=tcol, ha="center", va="center", **BOLD)

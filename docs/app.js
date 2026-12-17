@@ -166,11 +166,11 @@
       var f = N.find[m];
       return '<div style="margin:0 0 14px"><div style="font-size:13.5px;color:var(--ink2);margin:0 0 6px"><strong>' + m + '</strong></div>' +
         '<div class="sbar small" role="img" aria-label="' + m + ': overlaps the reference fix on ' + f.overlap + ' tasks, same file elsewhere ' + f.same_file + ', other file ' + f.other_file + '">' +
-        '<div class="seg-b" style="flex-grow:' + f.overlap + ';background:var(--accent)">' + f.overlap + '</div>' +
-        '<div class="seg-b" style="flex-grow:' + f.same_file + ';background:color-mix(in srgb,var(--accent) 45%,var(--c-never))">' + f.same_file + '</div>' +
+        '<div class="seg-b" style="flex-grow:' + f.overlap + ';background:var(--c-find1);color:var(--t-find1)">' + f.overlap + '</div>' +
+        '<div class="seg-b" style="flex-grow:' + f.same_file + ';background:var(--c-find2);color:var(--t-find2)">' + f.same_file + '</div>' +
         '<div class="seg-b never" style="flex-grow:' + f.other_file + ';background:var(--c-never)">' + f.other_file + '</div></div></div>';
-    }).join('') + '<ul class="legend" style="margin-top:4px"><li><span class="sw" style="background:var(--accent)"></span><span>overlaps the reference fix</span></li>' +
-      '<li><span class="sw" style="background:color-mix(in srgb,var(--accent) 45%,var(--c-never))"></span><span>same file, elsewhere</span></li>' +
+    }).join('') + '<ul class="legend" style="margin-top:4px"><li><span class="sw" style="background:var(--c-find1)"></span><span>overlaps the reference fix</span></li>' +
+      '<li><span class="sw" style="background:var(--c-find2)"></span><span>same file, elsewhere</span></li>' +
       '<li><span class="sw bg-never"></span><span>other file</span></li></ul>';
     var rows = [];
     ['E4B', 'E2B'].forEach(function (m) {
