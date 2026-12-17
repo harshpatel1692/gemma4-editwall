@@ -79,9 +79,11 @@ button.lg:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
 /* hero */
 header.hero{border-bottom:1px solid var(--line);padding:64px 0 52px}
 .eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin:0 0 18px}
-.award{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);background:var(--surface);
+.award{display:flex;width:fit-content;max-width:100%;align-items:center;gap:8px;font-size:13px;font-weight:500;color:var(--ink2);background:var(--surface);
   border:1px solid var(--line2);border-radius:999px;padding:5px 12px 5px 9px;margin:0 0 22px}
 .award svg{flex:none}
+a.award{text-decoration:none}
+a.award:hover{border-color:var(--accent);color:var(--accent)}
 h1{font-family:var(--serif);font-weight:500;font-size:2.15rem;line-height:1.12;margin:0 0 12px;letter-spacing:-.01em}
 @media (min-width:640px){h1{font-size:2.8rem}}
 h1 .alt{color:var(--clay);font-style:italic}

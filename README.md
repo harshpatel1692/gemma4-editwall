@@ -19,7 +19,7 @@
 > offline shows they mostly don't: they reach the right code, and then cannot write a correct change, above all when
 > the fix spans more than one place.
 
-A shorter version of this work won **Overall Best Paper** in the Gemma 4 Developer Agent paper track on Kaggle (2026).
+A shorter version of this work won **[Overall Best Paper](https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/hackathon-winners)** in the Gemma 4 Developer Agent paper track on Kaggle (2026).
 This repository has the full paper, all code, and a one-command CPU reproduction of every number.
 
 ## The result in three numbers
