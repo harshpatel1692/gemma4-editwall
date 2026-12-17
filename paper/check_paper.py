@@ -118,11 +118,11 @@ checks = [
     f"the E4B agent solves {e4['agent']} tasks, test-time selection adds {e4['added_by_selection']}, another {e4['written_not_picked']} have a correct fix that selection misses among about {round(P['ers_e4b_v6']['full']['cands_per_task'])} candidates, and {e4['never_written']} have none (E2B, about {round(P['ers_e2b_v7']['full']['cands_per_task'])} candidates: {e2['agent']}, {e2['added_by_selection']}, {e2['written_not_picked']}, {e2['never_written']})",
     f"8 E4B samples include a correct edit on {RF['E4B']['reference_site']} of {RF['E4B']['tasks']} tasks, against {RF['E4B']['agent_site']} where the agent edited (E2B: {RF['E2B']['reference_site']} against {RF['E2B']['agent_site']} of {RF['E2B']['tasks']})",
     f"lifts E4B from {P['ers_e4b_v6']['full']['agent']} to {P['ers_e4b_v6']['full']['picked']} tasks, none lost ({P['ers_e4b_v6']['resampled_only']['picked']} without other agent runs)",
-    f"of {S['E2B'][single]['tasks']} single-site (one-block) fixes it writes {S['E2B'][single]['written']} against E4B's {S['E4B'][single]['written']} but picks {S['E2B'][single]['picked']} against {S['E4B'][single]['picked']}",
+    f"of {S['E2B'][single]['tasks']} single-site (one-block) fixes, it writes {S['E2B'][single]['written']} against E4B's {S['E4B'][single]['written']} but picks {S['E2B'][single]['picked']} against {S['E4B'][single]['picked']}",
     f"E4B writes a correct fix for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% of single-site tasks but {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}% of multi-site ones; most resampled candidates edit one region, but the agents' own free-form patches show the same split, and it recurs on {TR['all']['tasks']} further tasks",
     f"I release {RUN['tasks']['n']} execution-verified tasks, {B['counts']['distinct_patches']:,} graded candidate patches",
     # ---- introduction, figure 1
-    f"single-site fixes are written for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% (E4B) of tasks, multi-site fixes for {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}%; the split holds for the agents' own unconstrained patches and on tasks without a leak flag, and recurs on {TR['all']['tasks']} training tasks",
+    f"single-site fixes are written for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% of tasks (E4B), multi-site fixes for {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}%; the split holds for the agents' own unconstrained patches and on tasks without a leak flag, and recurs on {TR['all']['tasks']} training tasks",
     f"E2B's selection gain is net ({P['ers_e2b_v7']['full']['gained']} gained, {P['ers_e2b_v7']['full']['lost']} lost)",
     # ---- section 3: pool
     f"From {pt['candidates_all']:,} merged pull requests in {len(PF['funnel'])} permissively licensed Python libraries",
@@ -174,7 +174,7 @@ checks = [
     f"C: B + 8 whole-file edits & {round(P['ers_e2b_v7']['full']['cands_per_task'])} & {pair(P['ers_e2b_v7']['full'])} & not run\\\\",
     f"resampled edits alone give {gl(P['ers_e2b_v4']['resampled_only'])} on E2B and {gl(P['ers_e4b_v4']['resampled_only'])} on E4B; five agent runs' patches alone {gl(P['ers_e2b_v4']['agent_runs_only'])} and {gl(P['ers_e4b_v4']['agent_runs_only'])}; both together (pool A) {gl(P['ers_e2b_v4']['full'])} and {gl(P['ers_e4b_v4']['full'])} (p < 0.05 except {gl(P['ers_e4b_v4']['resampled_only'])})"
     if all(P[r][k]["p"] < 0.05 for r in ("ers_e2b_v4", "ers_e4b_v4") for k in ("full", "agent_runs_only")) and P["ers_e2b_v4"]["resampled_only"]["p"] < 0.05 <= P["ers_e4b_v4"]["resampled_only"]["p"] else "P-VALUE CLAIM FAILS",
-    f"24 edits and 8 tests take about {round(B['time']['E4B']['edits8_tests4'] + B['time']['E4B']['second_round'], -1):.0f} s per task on E4B ({round(B['time']['E2B']['edits8_tests4'] + B['time']['E2B']['second_round'])} s on E2B), four more agent runs about {round((B['time']['E4B']['four_other_runs_mean_sum'] + B['time']['E2B']['four_other_runs_mean_sum']) / 2 / 60)} minutes",
+    f"24 edits and 8 tests take about {round(B['time']['E4B']['edits8_tests4'] + B['time']['E4B']['second_round'], -1):.0f}\\,s per task on E4B ({round(B['time']['E2B']['edits8_tests4'] + B['time']['E2B']['second_round'])}\\,s on E2B), four more agent runs about {round((B['time']['E4B']['four_other_runs_mean_sum'] + B['time']['E2B']['four_other_runs_mean_sum']) / 2 / 60)} minutes",
     f"Pool B takes E4B from {P['ers_e4b_v6']['full']['agent']} to {P['ers_e4b_v6']['full']['picked']} ({gl(P['ers_e4b_v6']['full'])}, p = {p3(P['ers_e4b_v6']['full']['p'])}), {P['ers_e4b_v6']['resampled_only']['picked']} without other agent runs",
     f"the four alternative rules reach {min(B['rules']['E4B'][r]['picked'] for r in alt)}--{max(B['rules']['E4B'][r]['picked'] for r in alt)} and each loses three agent-solved tasks"
     if all(B["rules"]["E4B"][r]["lost"] == 3 for r in alt) else "RULE LOSS CLAIM FAILS",
@@ -221,7 +221,7 @@ checks = [
     f"it then reproduces its training edits in {OVF[1]} of samples, against {OVF[0]} for the base model".replace("%", "%"),
     f"agree within {FIXED:.3f} for the base model and every adapter",
     # ---- discussion, limitations
-    f"returns {P['ers_e4b_v4']['resampled_only']['gained']} to {P['ers_e2b_v4']['resampled_only']['gained']} tasks, adding four more agent runs {min(NET)} to {max(NET)}",
+    f"returns {P['ers_e4b_v4']['resampled_only']['gained']}--{P['ers_e2b_v4']['resampled_only']['gained']} tasks, and adding four more agent runs returns {min(NET)}--{max(NET)}",
     f"(26 against 28)" if (S["E2B"][single]["written"], S["E4B"][single]["written"]) == (26, 28) else "SINGLE-SITE CLAIM FAILS",
     f"(median {RS['test_split']['median_files']} source files, against {RS['competition_public']['median_files']} for the competition's public tasks)",
     f"({100 - P['ers_e2b_v4']['full']['oracle']} tasks fell to {100 - P['ers_e2b_v7']['full']['oracle']} as E2B's pool grew)",
@@ -249,7 +249,7 @@ checks = [
     # graph audit (tables/graph_audit.md): the 'ALL' row of each of its tables, told apart by column count
     f"Of {int(GA[6][2].split(' / ')[0]):,} reference call edges of the form \\texttt{{self.m()}} or \\texttt{{cls.m()}} and {int(GA[6][5].split(' / ')[0]):,} of the form \\texttt{{super().m()}}, none is linked (recall {GA[6][2].split(' / ')[1]})",
     f"Bare-name calls are linked at {GA[6][1].split(' / ')[1]} ({GA[6][1].split(' / ')[2]} when both endpoints are graph nodes); module-qualified calls at {GA[6][3].split(' / ')[1]}",
-    f"0 of {int(re.search(r'0/([0-9]+)', GA[12][10]).group(1)):,} async definitions have a header-verified node; of the {GA[11][2]} definitions changed by the public tasks' reference fixes, {GA[11][3]} are async and none is in the graph",
+    f"None of the {int(re.search(r'0/([0-9]+)', GA[12][10]).group(1)):,} async definitions has a header-verified node; of the {GA[11][2]} definitions changed by the public tasks' reference fixes, {GA[11][3]} are async and none is in the graph",
     f"Of {int(GA[8][1]):,} undirected ``calls'' pairs between non-test definitions, {GA[8][2]} link a class to its own member, {GA[8][3]} a class to a base class, and {GA[8][4]} correspond to a resolved call",
     f"BM25 finds a changed definition in the top 1/5/10 for {GA[9][2]} of {GA[9][1]} tasks; appending graph neighbours of the top-5 BM25 seeds gives {GA[9][3]} ({GA[9][7]} tasks at 10); the same with my AST call graph gives {GA[9][5]}",
     f"median pairwise cosine similarity of embedding vectors is {GA[7][1]} ({GA[7][3]} after mean-centring), and {GA[7][5]} of vectors",
@@ -289,12 +289,12 @@ n_sw, = fd(r"Gemma 4 has (\d+) sliding-window layers")
 beta, lr_dpo, ep_dpo, acc_dpo = fd(r"--beta ([\d.]+) --lr ([\de-]+) --epochs (\d+) --accum (\d+)")
 lr_sft, ep_sft = fd(r"--lr (1e-4) --alpha 16 --epochs (\d+)")
 checks += [
-    f"{cand} built non-test tasks were candidates; {outside} had reference hunks outside the region and {other} touched other files, and {noreg} had no region, leaving {rows_ref} pairs, of which {fit} fit in 4,096 tokens"
+    f"{cand} built non-test tasks were candidates; {outside} had reference hunks outside the region, {other} touched other files and {noreg} had no region, leaving {rows_ref} pairs, of which {fit} fit in 4,096 tokens"
     if int(cand) - int(outside) - int(other) - int(noreg) == int(rows_ref) == TG["edit_sft_v2.jsonl"]["examples"] else "SFT DATA ARITHMETIC FAILS",
     f"gave {n_corr} correct edits on {n_tasks} tasks after the test-set guard",
     f"(held-out pair accuracy {acc0} before training, {acc2} after epoch 2, {acc3} after epoch 3)",
     f"DPO learns its preference (held-out pair accuracy {acc0} \\to {acc3})",
-    f"a deliberate overfit adapter ({n_ovf} short own edits, {ep_ovf} epochs, last checkpoint) reproduces its training edits in {ovf_a} of samples against {ovf_b} for the base model"
+    f"a deliberately overfit adapter ({n_ovf} short own edits, {ep_ovf} epochs, last checkpoint) reproduces its training edits in {ovf_a} of samples against {ovf_b} for the base model"
     if (ovf_b, ovf_a) == tuple(OVF) else "OVERFIT NUMBERS DISAGREE",
     f"({n_ovf} short own edits, {ep_ovf} epochs)",
     f"LoRA & rank {rank}, alpha {alpha}, dropout {drop}\\\\",

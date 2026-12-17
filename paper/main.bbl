@@ -1,9 +1,17 @@
-\begin{thebibliography}{29}
+\begin{thebibliography}{77}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Ahmed et~al.(2025)Ahmed, Ganhotra, Pan, Shinnar, Sinha, and
+  Hirzel]{ahmed2025otter}
+Toufique Ahmed, Jatin Ganhotra, Rangeet Pan, Avraham Shinnar, Saurabh Sinha,
+  and Martin Hirzel.
+\newblock {Otter}: Generating tests from issues to validate {SWE} patches.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock arXiv:2502.05368.
 
 \bibitem[Aleithan et~al.(2024)Aleithan, Xue, Mohajer, Nnorom, Uddin, and
   Wang]{aleithan2024swebenchplus}
@@ -12,11 +20,54 @@ Reem Aleithan, Haoran Xue, Mohammad~Mahdi Mohajer, Elijah Nnorom, Gias Uddin,
 \newblock {SWE-Bench+}: Enhanced coding benchmark for {LLMs}, 2024.
 \newblock arXiv:2410.06992.
 
+\bibitem[Antoniades et~al.(2025)Antoniades, {\"O}rwall, Zhang, Xie, Goyal, and
+  Wang]{antoniades2025swesearch}
+Antonis Antoniades, Albert {\"O}rwall, Kexun Zhang, Yuxi Xie, Anirudh Goyal,
+  and William Wang.
+\newblock {SWE-Search}: Enhancing software agents with {Monte Carlo} tree
+  search and iterative refinement.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2410.20285.
+
+\bibitem[Badertdinov et~al.(2025)Badertdinov, Golubev, Nekrashevich, Shevtsov,
+  Karasik, Andriushchenko, Trofimova, Litvintseva, and
+  Yangel]{badertdinov2025swerebench}
+Ibragim Badertdinov, Alexander Golubev, Maksim Nekrashevich, Anton Shevtsov,
+  Simon Karasik, Andrei Andriushchenko, Maria Trofimova, Daria Litvintseva, and
+  Boris Yangel.
+\newblock {SWE-rebench}: An automated pipeline for task collection and
+  decontaminated evaluation of software engineering agents.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025.
+\newblock arXiv:2505.20411.
+
 \bibitem[Bellam(2026)]{bellam2026structural}
 Saurav Bellam.
 \newblock How much do structural tools help small coding agents? {A}
   placebo-controlled scale study of code localization, 2026.
 \newblock arXiv:2610.33958.
+
+\bibitem[Beltagy et~al.(2020)Beltagy, Peters, and Cohan]{beltagy2020longformer}
+Iz~Beltagy, Matthew~E. Peters, and Arman Cohan.
+\newblock Longformer: The long-document transformer, 2020.
+\newblock arXiv:2004.05150.
+
+\bibitem[Biderman et~al.(2024)Biderman, Portes, Gonzalez~Ortiz, Paul,
+  Greengard, Jennings, et~al.]{biderman2024lora}
+Dan Biderman, Jacob Portes, Jose~Javier Gonzalez~Ortiz, Mansheej Paul, Philip
+  Greengard, Connor Jennings, et~al.
+\newblock {LoRA} learns less and forgets less.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2024.
+\newblock arXiv:2405.09673.
+
+\bibitem[Bouzenia and Pradel(2025)]{bouzenia2025trajectories}
+Islem Bouzenia and Michael Pradel.
+\newblock Understanding software engineering agents: A study of
+  thought-action-result trajectories.
+\newblock In \emph{IEEE/ACM International Conference on Automated Software
+  Engineering (ASE)}, pages 2846--2857, 2025.
+\newblock \doi{10.1109/ASE63991.2025.00234}.
 
 \bibitem[Brown et~al.(2024)Brown, Juravsky, Ehrlich, Clark, Le, R{\'e}, and
   Mirhoseini]{brown2024monkeys}
@@ -35,6 +86,13 @@ Bei Chen, Fengji Zhang, Anh Nguyen, Daoguang Zan, Zeqi Lin, Jian-Guang Lou, and
   (ICLR)}, 2023.
 \newblock arXiv:2207.10397.
 
+\bibitem[Chen et~al.(2024)Chen, Lin, Zeng, Zan, Wang, Cheshkov,
+  et~al.]{chen2024coder}
+Dong Chen, Shaoxin Lin, Muhan Zeng, Daoguang Zan, Jian-Gang Wang, Anton
+  Cheshkov, et~al.
+\newblock {CodeR}: Issue resolving with multi-agent and task graphs, 2024.
+\newblock arXiv:2406.01304.
+
 \bibitem[Chen et~al.(2025)Chen, Tang, Deng, Wu, Wu, Jiang, Prasanna, Cohan, and
   Wang]{chen2025locagent}
 Zhaoling Chen, Xiangru Tang, Gangda Deng, Fang Wu, Jialong Wu, Zhiwei Jiang,
@@ -44,6 +102,32 @@ Zhaoling Chen, Xiangru Tang, Gangda Deng, Fang Wu, Jialong Wu, Zhiwei Jiang,
   Linguistics (ACL)}, 2025.
 \newblock arXiv:2503.09089.
 
+\bibitem[Chen et~al.(2026)Chen, Ma, and Jiang]{chen2026beyondfinal}
+Zhi Chen, Wei Ma, and Lingxiao Jiang.
+\newblock Beyond final code: A process-oriented error analysis of software
+  development agents in real-world {GitHub} scenarios.
+\newblock In \emph{IEEE/ACM International Conference on Software Engineering
+  (ICSE)}, 2026.
+\newblock arXiv:2503.12374.
+
+\bibitem[Chowdhury et~al.(2024)Chowdhury, Aung, Shern, Jaffe, Sherburn,
+  Starace, Mays, Dias, Aljubeh, Glaese, Jimenez, Yang, Ho, Patwardhan, Liu, and
+  Madry]{chowdhury2024swebenchverified}
+Neil Chowdhury, James Aung, Chan~Jun Shern, Oliver Jaffe, Dane Sherburn, Giulio
+  Starace, Evan Mays, Rachel Dias, Marwan Aljubeh, Mia Glaese, Carlos~E.
+  Jimenez, John Yang, Leyton Ho, Tejal Patwardhan, Kevin Liu, and Aleksander
+  Madry.
+\newblock Introducing {SWE}-bench {Verified}.
+\newblock OpenAI blog post, 2024.
+\newblock URL \url{https://openai.com/index/introducing-swe-bench-verified/}.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
+  et~al.]{cobbe2021verifiers}
+Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
+  Kaiser, et~al.
+\newblock Training verifiers to solve math word problems, 2021.
+\newblock arXiv:2110.14168.
+
 \bibitem[Ehrlich et~al.(2025)Ehrlich, Brown, Juravsky, Clark, R{\'e}, and
   Mirhoseini]{ehrlich2025codemonkeys}
 Ryan Ehrlich, Bradley Brown, Jordan Juravsky, Ronald Clark, Christopher R{\'e},
@@ -52,24 +136,47 @@ Ryan Ehrlich, Bradley Brown, Jordan Juravsky, Ronald Clark, Christopher R{\'e},
   2025.
 \newblock arXiv:2501.14723.
 
+\bibitem[{Gemma Team}(2024)]{gemmateam2024gemma2}
+{Gemma Team}.
+\newblock {Gemma} 2: Improving open language models at a practical size, 2024.
+\newblock arXiv:2408.00118.
+
+\bibitem[{Gemma Team}(2025)]{gemmateam2025gemma3}
+{Gemma Team}.
+\newblock {Gemma} 3 technical report, 2025.
+\newblock arXiv:2503.19786.
+
 \bibitem[{Gemma Team}(2026)]{gemma4}
 {Gemma Team}.
-\newblock Gemma 4 technical report, 2026.
+\newblock {Gemma} 4 technical report, 2026.
 \newblock arXiv:2607.02770.
 
 \bibitem[Gluzdov(2026)]{gluzdov2026kit}
 Gluzdov.
-\newblock Gemma 4 serving and {LoRA} verification kit.
+\newblock {Gemma} 4 serving and {LoRA} verification kit.
 \newblock Kaggle dataset (user dmitriigluzdov), 2026.
 \newblock URL
   \url{https://www.kaggle.com/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit}.
 
 \bibitem[Henao(2026)]{henao2026budgetfit}
 Henao.
-\newblock Gemma 4 agent: Budget-fit single agent.
+\newblock {Gemma} 4 agent: {Budget-Fit} single agent.
 \newblock Kaggle notebook (user verracodeguacas), 2026.
 \newblock URL
   \url{https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent}.
+
+\bibitem[Hu et~al.(2021)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2021lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models, 2021.
+\newblock arXiv:2106.09685.
+
+\bibitem[Hu et~al.(2025)Hu, Peng, Wang, Xu, and Gao]{hu2025repo2run}
+Ruida Hu, Chao Peng, Xinchen Wang, Junjielong Xu, and Cuiyun Gao.
+\newblock {Repo2Run}: Automated building executable environment for code
+  repository at scale, 2025.
+\newblock arXiv:2502.13681.
 
 \bibitem[Jain et~al.(2025)Jain, Singh, Shetty, Zheng, Sen, and
   Stoica]{jain2025r2egym}
@@ -80,6 +187,13 @@ Naman Jain, Jaskirat Singh, Manish Shetty, Liang Zheng, Koushik Sen, and Ion
 \newblock In \emph{Conference on Language Modeling (COLM)}, 2025.
 \newblock arXiv:2504.07164.
 
+\bibitem[Jiang et~al.(2025)Jiang, Ren, Yan, Jiang, Li, and Liu]{jiang2025cosil}
+Zhonghao Jiang, Xiaoxue Ren, Meng Yan, Wei Jiang, Yong Li, and Zhongxin Liu.
+\newblock Issue localization via {LLM}-driven iterative code graph searching.
+\newblock In \emph{IEEE/ACM International Conference on Automated Software
+  Engineering (ASE)}, 2025.
+\newblock arXiv:2503.22424.
+
 \bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
   Narasimhan]{jimenez2024swebench}
 Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
@@ -88,6 +202,14 @@ Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
 \newblock In \emph{International Conference on Learning Representations
   (ICLR)}, 2024.
 \newblock arXiv:2310.06770.
+
+\bibitem[Just et~al.(2014)Just, Jalali, and Ernst]{just2014defects4j}
+Ren{\'e} Just, Darioush Jalali, and Michael~D. Ernst.
+\newblock {Defects4J}: A database of existing faults to enable controlled
+  testing studies for {Java} programs.
+\newblock In \emph{Proceedings of the International Symposium on Software
+  Testing and Analysis (ISSTA)}, pages 437--440, 2014.
+\newblock \doi{10.1145/2610384.2628055}.
 
 \bibitem[Khatib et~al.(2025)Khatib, Mathews, and
   Nagappan]{khatib2025assertflip}
@@ -104,6 +226,97 @@ Myeongsoo Kim, Dingmin Wang, Siwei Cui, Farima Farmahinifarahani, Terry~Yue
   the right code, 2026.
 \newblock arXiv:2603.24631.
 
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{kwon2023vllm}
+Woosuk Kwon, Zhuohan Li, Siyuan Zhuang, Ying Sheng, Lianmin Zheng, Cody~Hao Yu,
+  Joseph Gonzalez, Hao Zhang, and Ion Stoica.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In \emph{Proceedings of the 29th Symposium on Operating Systems
+  Principles (SOSP)}, pages 611--626, 2023.
+\newblock \doi{10.1145/3600006.3613165}.
+
+\bibitem[Li et~al.(2025)Li, Cao, Cao, Li, Tan, Keutzer, Xing, Gonzalez, and
+  Stoica]{li2025sstar}
+Dacheng Li, Shiyi Cao, Chengkun Cao, Xiuyu Li, Shangyin Tan, Kurt Keutzer,
+  Jiarong Xing, Joseph~E. Gonzalez, and Ion Stoica.
+\newblock {S*}: Test time scaling for code generation, 2025.
+\newblock arXiv:2502.14382.
+
+\bibitem[Li et~al.(2022{\natexlab{a}})Li, Wang, and Nguyen]{li2022dear}
+Yi~Li, Shaohua Wang, and Tien~N. Nguyen.
+\newblock {DEAR}: A novel deep learning-based approach for automated program
+  repair.
+\newblock In \emph{Proceedings of the 44th International Conference on Software
+  Engineering (ICSE)}, pages 511--523, 2022{\natexlab{a}}.
+\newblock \doi{10.1145/3510003.3510177}.
+
+\bibitem[Li et~al.(2022{\natexlab{b}})Li, Choi, Chung, Kushman, Schrittwieser,
+  Leblond, et~al.]{li2022alphacode}
+Yujia Li, David Choi, Junyoung Chung, Nate Kushman, Julian Schrittwieser,
+  R{\'e}mi Leblond, et~al.
+\newblock Competition-level code generation with {AlphaCode}.
+\newblock \emph{Science}, 378\penalty0 (6624):\penalty0 1092--1097,
+  2022{\natexlab{b}}.
+\newblock \doi{10.1126/science.abq1158}.
+
+\bibitem[Liang et~al.(2025)Liang, Garg, and
+  Zilouchian~Moghaddam]{liang2025illusion}
+Shanchao Liang, Spandan Garg, and Roshanak Zilouchian~Moghaddam.
+\newblock The {SWE}-bench illusion: When state-of-the-art {LLMs} remember
+  instead of reason, 2025.
+\newblock arXiv:2506.12286.
+
+\bibitem[Liu et~al.(2025)Liu, Liu, Li, Tan, Zhu, Lian, and
+  Zhang]{liu2025failures}
+Simiao Liu, Fang Liu, Liehao Li, Xin Tan, Yinghao Zhu, Xiaoli Lian, and
+  Li~Zhang.
+\newblock An empirical study on failures in automated issue solving, 2025.
+\newblock arXiv:2509.13941.
+
+\bibitem[Luo et~al.(2014)Luo, Hariri, Eloussi, and Marinov]{luo2014flaky}
+Qingzhou Luo, Farah Hariri, Lamyaa Eloussi, and Darko Marinov.
+\newblock An empirical analysis of flaky tests.
+\newblock In \emph{Proceedings of the 22nd ACM SIGSOFT International Symposium
+  on Foundations of Software Engineering (FSE)}, pages 643--653, 2014.
+\newblock \doi{10.1145/2635868.2635920}.
+
+\bibitem[Ma et~al.(2024)Ma, Cao, Cao, Zhang, Chen, Liu, Liu, Li, Huang, and
+  Li]{ma2024lingma}
+Yingwei Ma, Rongyu Cao, Yongchang Cao, Yue Zhang, Jue Chen, Yibo Liu, Yuchen
+  Liu, Binhua Li, Fei Huang, and Yongbin Li.
+\newblock {Lingma SWE-GPT}: An open development-process-centric language model
+  for automated software improvement, 2024.
+\newblock arXiv:2411.00622.
+
+\bibitem[Majgaonkar et~al.(2025)Majgaonkar, Fei, Li, Sarro, and
+  Ye]{majgaonkar2025trajectories}
+Oorja Majgaonkar, Zhiwei Fei, Xiang Li, Federica Sarro, and He~Ye.
+\newblock Understanding code agent behaviour: An empirical study of success and
+  failure trajectories, 2025.
+\newblock arXiv:2511.00197.
+
+\bibitem[M{\"u}ndler et~al.(2024)M{\"u}ndler, M{\"u}ller, He, and
+  Vechev]{mundler2024swtbench}
+Niels M{\"u}ndler, Mark~Niklas M{\"u}ller, Jingxuan He, and Martin Vechev.
+\newblock {SWT-Bench}: Testing and validating real-world bug-fixes with code
+  agents, 2024.
+\newblock arXiv:2406.12952.
+
+\bibitem[Nashid et~al.(2025{\natexlab{a}})Nashid, Ding, Gallaba, Hassan, and
+  Mesbah]{nashid2025agentic}
+Noor Nashid, Daniel Ding, Keheliya Gallaba, Ahmed~E. Hassan, and Ali Mesbah.
+\newblock Beyond accuracy: Behavioral dynamics of agentic multi-hunk repair,
+  2025{\natexlab{a}}.
+\newblock arXiv:2511.11012; accepted to ACM TOSEM.
+
+\bibitem[Nashid et~al.(2025{\natexlab{b}})Nashid, Ding, Gallaba, Hassan, and
+  Mesbah]{nashid2025multihunk}
+Noor Nashid, Daniel Ding, Keheliya Gallaba, Ahmed~E. Hassan, and Ali Mesbah.
+\newblock Characterizing multi-hunk patches: Divergence, proximity, and {LLM}
+  repair challenges, 2025{\natexlab{b}}.
+\newblock arXiv:2506.04418.
+
 \bibitem[Ni et~al.(2023)Ni, Iyer, Radev, Stoyanov, Yih, Wang, and
   Lin]{ni2023lever}
 Ansong Ni, Srini Iyer, Dragomir Radev, Ves Stoyanov, Wen-tau Yih, Sida~I. Wang,
@@ -112,6 +325,15 @@ Ansong Ni, Srini Iyer, Dragomir Radev, Ves Stoyanov, Wen-tau Yih, Sida~I. Wang,
   execution.
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
 \newblock arXiv:2302.08468.
+
+\bibitem[Olausson et~al.(2024)Olausson, Inala, Wang, Gao, and
+  Solar-Lezama]{olausson2024selfrepair}
+Theo~X. Olausson, Jeevana~Priya Inala, Chenglong Wang, Jianfeng Gao, and
+  Armando Solar-Lezama.
+\newblock Is self-repair a silver bullet for code generation?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2306.09896.
 
 \bibitem[Ouyang et~al.(2025)Ouyang, Yu, Ma, Xiao, Zhang, Jia, Han, Zhang, and
   Yu]{ouyang2025repograph}
@@ -139,6 +361,32 @@ Zichao Qi, Fan Long, Sara Achour, and Martin Rinard.
   Testing and Analysis (ISSTA)}, pages 24--36, 2015.
 \newblock \doi{10.1145/2771783.2771791}.
 
+\bibitem[Rafailov et~al.(2023)Rafailov, Sharma, Mitchell, Ermon, Manning, and
+  Finn]{rafailov2023dpo}
+Rafael Rafailov, Archit Sharma, Eric Mitchell, Stefano Ermon, Christopher~D.
+  Manning, and Chelsea Finn.
+\newblock Direct preference optimization: Your language model is secretly a
+  reward model.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2023.
+\newblock arXiv:2305.18290.
+
+\bibitem[Reddy et~al.(2026)Reddy, Suresh, Doo, Liu, Nguyen, Zhou,
+  et~al.]{reddy2026swerank}
+Revanth~Gangi Reddy, Tarun Suresh, JaeHyeok Doo, Ye~Liu, Xuan~Phi Nguyen,
+  Yingbo Zhou, et~al.
+\newblock {SweRank}: Software issue localization with code ranking.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2026.
+\newblock arXiv:2505.07849.
+
+\bibitem[Robertson and Zaragoza(2009)]{robertson2009bm25}
+Stephen Robertson and Hugo Zaragoza.
+\newblock The probabilistic relevance framework: {BM25} and beyond.
+\newblock \emph{Foundations and Trends in Information Retrieval}, 3\penalty0
+  (4), 2009.
+\newblock \doi{10.1561/1500000019}.
+
 \bibitem[Saha et~al.(2019)Saha, Saha, and Prasad]{saha2019hercules}
 Seemanta Saha, Ripon~K. Saha, and Mukul~R. Prasad.
 \newblock Harnessing evolution for multi-hunk program repair.
@@ -154,6 +402,15 @@ Freda Shi, Daniel Fried, Marjan Ghazvininejad, Luke Zettlemoyer, and Sida~I.
 \newblock In \emph{Conference on Empirical Methods in Natural Language
   Processing (EMNLP)}, 2022.
 \newblock arXiv:2204.11454.
+
+\bibitem[Singh et~al.(2024)Singh, Co-Reyes, Agarwal, Anand, Patil, Garcia,
+  et~al.]{singh2024restem}
+Avi Singh, John~D. Co-Reyes, Rishabh Agarwal, Ankesh Anand, Piyush Patil,
+  Xavier Garcia, et~al.
+\newblock Beyond human data: Scaling self-training for problem-solving with
+  language models.
+\newblock \emph{Transactions on Machine Learning Research (TMLR)}, 2024.
+\newblock arXiv:2312.06585.
 
 \bibitem[Smith et~al.(2015)Smith, Barr, Le~Goues, and Brun]{smith2015cure}
 Edward~K. Smith, Earl~T. Barr, Claire Le~Goues, and Yuriy Brun.
@@ -172,6 +429,11 @@ Victor Sobreira, Thomas Durieux, Fernanda Madeiral, Martin Monperrus, and
   Evolution and Reengineering (SANER)}, pages 130--140, 2018.
 \newblock \doi{10.1109/SANER.2018.8330203}.
 
+\bibitem[Stroebl et~al.(2024)Stroebl, Kapoor, and Narayanan]{stroebl2024limits}
+Benedikt Stroebl, Sayash Kapoor, and Arvind Narayanan.
+\newblock The limits of inference scaling through resampling, 2024.
+\newblock arXiv:2411.17501.
+
 \bibitem[Sunkaraneni et~al.(2026)Sunkaraneni, Beneventano, Neumarker, Poggio,
   and Galanti]{sunkaraneni2026amplification}
 Varun Sunkaraneni, Pierfrancesco Beneventano, Riccardo Neumarker, Tomaso
@@ -179,15 +441,61 @@ Varun Sunkaraneni, Pierfrancesco Beneventano, Riccardo Neumarker, Tomaso
 \newblock Inference-time amplification of weak reasoning models, 2026.
 \newblock arXiv:2605.14163.
 
-\bibitem[Wang et~al.(2025)Wang, Li, Song, Xu, Tang, Zhuge,
+\bibitem[Wang et~al.(2025{\natexlab{a}})Wang, Li, Song, Xu, Tang, Zhuge,
   et~al.]{wang2025openhands}
 Xingyao Wang, Boxuan Li, Yufan Song, Frank~F. Xu, Xiangru Tang, Mingchen Zhuge,
   et~al.
 \newblock {OpenHands}: An open platform for {AI} software developers as
   generalist agents.
 \newblock In \emph{International Conference on Learning Representations
-  (ICLR)}, 2025.
+  (ICLR)}, 2025{\natexlab{a}}.
 \newblock arXiv:2407.16741.
+
+\bibitem[Wang et~al.(2020)Wang, Wen, Liu, Wang, Li, Wang, Yu, Cheung, Xu, and
+  Zhu]{wang2020watchman}
+Ying Wang, Ming Wen, Yepang Liu, Yibo Wang, Zhenming Li, Chao Wang, Hai Yu,
+  Shing-Chi Cheung, Chang Xu, and Zhiliang Zhu.
+\newblock {Watchman}: Monitoring dependency conflicts for {Python} library
+  ecosystem.
+\newblock In \emph{Proceedings of the ACM/IEEE 42nd International Conference on
+  Software Engineering (ICSE)}, pages 125--135, 2020.
+\newblock \doi{10.1145/3377811.3380426}.
+
+\bibitem[Wang et~al.(2025{\natexlab{b}})Wang, Pradel, and Liu]{wang2025solved}
+You Wang, Michael Pradel, and Zhongxin Liu.
+\newblock Are ``solved issues'' in {SWE}-bench really solved correctly? {An}
+  empirical study, 2025{\natexlab{b}}.
+\newblock arXiv:2503.15223.
+
+\bibitem[Wei et~al.(2025)Wei, Duchenne, Copet, Carbonneaux, Zhang, Fried,
+  Synnaeve, Singh, and Wang]{wei2025swerl}
+Yuxiang Wei, Olivier Duchenne, Jade Copet, Quentin Carbonneaux, Lingming Zhang,
+  Daniel Fried, Gabriel Synnaeve, Rishabh Singh, and Sida~I. Wang.
+\newblock {SWE-RL}: Advancing {LLM} reasoning via reinforcement learning on
+  open software evolution.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2025.
+\newblock arXiv:2502.18449.
+
+\bibitem[Widyasari et~al.(2020)Widyasari, Sim, Lok, Qi, Phan, Tay,
+  et~al.]{widyasari2020bugsinpy}
+Ratnadira Widyasari, Sheng~Qin Sim, Camellia Lok, Haodi Qi, Jack Phan, Qijin
+  Tay, et~al.
+\newblock {BugsInPy}: A database of existing bugs in {Python} programs to
+  enable controlled testing and debugging studies.
+\newblock In \emph{Proceedings of the 28th ACM Joint Meeting on European
+  Software Engineering Conference and Symposium on the Foundations of Software
+  Engineering (ESEC/FSE)}, pages 1556--1560, 2020.
+\newblock \doi{10.1145/3368089.3417943}.
+
+\bibitem[Wolf et~al.(2020)Wolf, Debut, Sanh, Chaumond, Delangue, Moi,
+  et~al.]{wolf2020transformers}
+Thomas Wolf, Lysandre Debut, Victor Sanh, Julien Chaumond, Clement Delangue,
+  Anthony Moi, et~al.
+\newblock Transformers: State-of-the-art natural language processing.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing: System Demonstrations (EMNLP)}, pages 38--45, 2020.
+\newblock \doi{10.18653/v1/2020.emnlp-demos.6}.
 
 \bibitem[Xia et~al.(2025)Xia, Deng, Dunn, and Zhang]{xia2025agentless}
 Chunqiu~Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang.
@@ -195,6 +503,20 @@ Chunqiu~Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang.
 \newblock In \emph{Proceedings of the ACM International Conference on the
   Foundations of Software Engineering (FSE)}, 2025.
 \newblock arXiv:2407.01489.
+
+\bibitem[Xie et~al.(2025)Xie, Li, Gao, Du, Lam, Zou, and Chen]{xie2025swefixer}
+Chengxing Xie, Bowen Li, Chang Gao, He~Du, Wai Lam, Difan Zou, and Kai Chen.
+\newblock {SWE-Fixer}: Training open-source {LLMs} for effective and efficient
+  {GitHub} issue resolution, 2025.
+\newblock arXiv:2501.05040.
+
+\bibitem[Xiong et~al.(2018)Xiong, Liu, Zeng, Zhang, and
+  Huang]{xiong2018patchcorrectness}
+Yingfei Xiong, Xinyuan Liu, Muhan Zeng, Lu~Zhang, and Gang Huang.
+\newblock Identifying patch correctness in test-based program repair.
+\newblock In \emph{Proceedings of the 40th International Conference on Software
+  Engineering (ICSE)}, pages 789--799, 2018.
+\newblock \doi{10.1145/3180155.3180182}.
 
 \bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and
   Press]{yang2024sweagent}
@@ -210,15 +532,76 @@ John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
   et~al.]{yang2025swesmith}
 John Yang, Kilian Lieret, Carlos~E. Jimenez, Alexander Wettig, Kabir Khandpur,
   Yanzhe Zhang, et~al.
-\newblock {SWE-smith}: Scaling data for software engineering agents, 2025.
+\newblock {SWE-smith}: Scaling data for software engineering agents.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2025.
 \newblock arXiv:2504.21798.
 
-\bibitem[Zhang et~al.(2023)Zhang, Yu, Hashimoto, Lewis, Yih, Fried, and
-  Wang]{zhang2023coderreviewer}
+\bibitem[Yu et~al.(2025)Yu, Zhu, He, and Kang]{yu2025utboost}
+Boxi Yu, Yuxuan Zhu, Pinjia He, and Daniel Kang.
+\newblock {UTBoost}: Rigorous evaluation of coding agents on {SWE}-bench.
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, 2025.
+\newblock arXiv:2506.09289.
+
+\bibitem[Zan et~al.(2025)Zan, Huang, Liu, Chen, Zhang, Xin,
+  et~al.]{zan2025multiswebench}
+Daoguang Zan, Zhirong Huang, Wei Liu, Hanwu Chen, Linhao Zhang, Shulin Xin,
+  et~al.
+\newblock {Multi-SWE-bench}: A multilingual benchmark for issue resolving.
+\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
+  Datasets and Benchmarks Track}, 2025.
+\newblock arXiv:2504.02605.
+
+\bibitem[Zelikman et~al.(2022)Zelikman, Wu, Mu, and Goodman]{zelikman2022star}
+Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah~D. Goodman.
+\newblock {STaR}: Bootstrapping reasoning with reasoning, 2022.
+\newblock arXiv:2203.14465.
+
+\bibitem[Zhang et~al.(2023{\natexlab{a}})Zhang, Chen, Zhang, Keung, Liu, Zan,
+  Mao, Lou, and Chen]{zhang2023repocoder}
+Fengji Zhang, Bei Chen, Yue Zhang, Jacky Keung, Jin Liu, Daoguang Zan, Yi~Mao,
+  Jian-Guang Lou, and Weizhu Chen.
+\newblock {RepoCoder}: Repository-level code completion through iterative
+  retrieval and generation.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, pages 2471--2484, 2023{\natexlab{a}}.
+\newblock \doi{10.18653/v1/2023.emnlp-main.151}.
+
+\bibitem[Zhang et~al.(2025{\natexlab{a}})Zhang, Li, Dong, Xu, Zhang, Su, Liu,
+  and Jin]{zhang2025codedpo}
+Kechi Zhang, Ge~Li, Yihong Dong, Jingjing Xu, Jun Zhang, Jing Su, Yongfei Liu,
+  and Zhi Jin.
+\newblock {CodeDPO}: Aligning code models with self generated and verified
+  source code.
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, pages 15854--15871, 2025{\natexlab{a}}.
+\newblock \doi{10.18653/v1/2025.acl-long.771}.
+
+\bibitem[Zhang et~al.(2025{\natexlab{b}})Zhang, Yao, Liu, Feng, Liu, Murthy,
+  et~al.]{zhang2025dei}
+Kexun Zhang, Weiran Yao, Zuxin Liu, Yihao Feng, Zhiwei Liu, Rithesh Murthy,
+  et~al.
+\newblock Diversity empowers intelligence: Integrating expertise of software
+  engineering agents.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025{\natexlab{b}}.
+\newblock arXiv:2408.07060.
+
+\bibitem[Zhang et~al.(2025{\natexlab{c}})Zhang, He, Zhang, Kang, Li, Xie,
+  et~al.]{zhang2025swebenchlive}
+Linghao Zhang, Shilin He, Chaoyun Zhang, Yu~Kang, Bowen Li, Chengxing Xie,
+  et~al.
+\newblock {SWE}-bench goes live!, 2025{\natexlab{c}}.
+\newblock arXiv:2505.23419.
+
+\bibitem[Zhang et~al.(2023{\natexlab{b}})Zhang, Yu, Hashimoto, Lewis, Yih,
+  Fried, and Wang]{zhang2023coderreviewer}
 Tianyi Zhang, Tao Yu, Tatsunori~B. Hashimoto, Mike Lewis, Wen-tau Yih, Daniel
   Fried, and Sida~I. Wang.
 \newblock Coder reviewer reranking for code generation.
-\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
+\newblock In \emph{International Conference on Machine Learning (ICML)},
+  2023{\natexlab{b}}.
 \newblock arXiv:2211.16490.
 
 \bibitem[Zhang et~al.(2024)Zhang, Ruan, Fan, and

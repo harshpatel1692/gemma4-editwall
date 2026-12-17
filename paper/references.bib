@@ -9,7 +9,7 @@
 
 @misc{gemma4,
   author        = {{Gemma Team}},
-  title         = {Gemma 4 Technical Report},
+  title         = {{Gemma} 4 Technical Report},
   year          = {2026},
   eprint        = {2607.02770},
   archivePrefix = {arXiv},
@@ -18,7 +18,7 @@
 
 @misc{henao2026budgetfit,
   author       = {Henao},
-  title        = {Gemma 4 Agent: Budget-Fit Single Agent},
+  title        = {{Gemma} 4 Agent: {Budget-Fit} Single Agent},
   year         = {2026},
   howpublished = {Kaggle notebook (user verracodeguacas)},
   url          = {https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent}
@@ -127,7 +127,7 @@
 
 @misc{gluzdov2026kit,
   author       = {Gluzdov},
-  title        = {Gemma 4 Serving and {LoRA} Verification Kit},
+  title        = {{Gemma} 4 Serving and {LoRA} Verification Kit},
   year         = {2026},
   howpublished = {Kaggle dataset (user dmitriigluzdov)},
   url          = {https://www.kaggle.com/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit}
@@ -183,13 +183,12 @@
   note      = {arXiv:2211.16490}
 }
 
-@misc{yang2025swesmith,
-  author        = {Yang, John and Lieret, Kilian and Jimenez, Carlos E. and Wettig, Alexander and Khandpur, Kabir and Zhang, Yanzhe and others},
-  title         = {{SWE-smith}: Scaling Data for Software Engineering Agents},
-  year          = {2025},
-  eprint        = {2504.21798},
-  archivePrefix = {arXiv},
-  note          = {arXiv:2504.21798}
+@inproceedings{yang2025swesmith,
+  author    = {Yang, John and Lieret, Kilian and Jimenez, Carlos E. and Wettig, Alexander and Khandpur, Kabir and Zhang, Yanzhe and others},
+  title     = {{SWE-smith}: Scaling Data for Software Engineering Agents},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year      = {2025},
+  note      = {arXiv:2504.21798}
 }
 
 @misc{aleithan2024swebenchplus,
@@ -244,4 +243,448 @@
   pages     = {13--24},
   year      = {2019},
   doi       = {10.1109/ICSE.2019.00020}
+}
+
+% ---------------------------------------------------------------------
+% Benchmarks, validity and contamination
+
+@misc{chowdhury2024swebenchverified,
+  author       = {Chowdhury, Neil and Aung, James and Shern, Chan Jun and Jaffe, Oliver and Sherburn, Dane and Starace, Giulio and Mays, Evan and Dias, Rachel and Aljubeh, Marwan and Glaese, Mia and Jimenez, Carlos E. and Yang, John and Ho, Leyton and Patwardhan, Tejal and Liu, Kevin and Madry, Aleksander},
+  title        = {Introducing {SWE}-bench {Verified}},
+  year         = {2024},
+  howpublished = {OpenAI blog post},
+  url          = {https://openai.com/index/introducing-swe-bench-verified/}
+}
+
+@inproceedings{zan2025multiswebench,
+  author    = {Zan, Daoguang and Huang, Zhirong and Liu, Wei and Chen, Hanwu and Zhang, Linhao and Xin, Shulin and others},
+  title     = {{Multi-SWE-bench}: A Multilingual Benchmark for Issue Resolving},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS), Datasets and Benchmarks Track},
+  year      = {2025},
+  note      = {arXiv:2504.02605}
+}
+
+@inproceedings{badertdinov2025swerebench,
+  author    = {Badertdinov, Ibragim and Golubev, Alexander and Nekrashevich, Maksim and Shevtsov, Anton and Karasik, Simon and Andriushchenko, Andrei and Trofimova, Maria and Litvintseva, Daria and Yangel, Boris},
+  title     = {{SWE-rebench}: An Automated Pipeline for Task Collection and Decontaminated Evaluation of Software Engineering Agents},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  note      = {arXiv:2505.20411}
+}
+
+@misc{zhang2025swebenchlive,
+  author        = {Zhang, Linghao and He, Shilin and Zhang, Chaoyun and Kang, Yu and Li, Bowen and Xie, Chengxing and others},
+  title         = {{SWE}-bench Goes Live!},
+  year          = {2025},
+  eprint        = {2505.23419},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2505.23419}
+}
+
+@misc{liang2025illusion,
+  author        = {Liang, Shanchao and Garg, Spandan and Zilouchian Moghaddam, Roshanak},
+  title         = {The {SWE}-Bench Illusion: When State-of-the-Art {LLMs} Remember Instead of Reason},
+  year          = {2025},
+  eprint        = {2506.12286},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2506.12286}
+}
+
+@misc{wang2025solved,
+  author        = {Wang, You and Pradel, Michael and Liu, Zhongxin},
+  title         = {Are ``Solved Issues'' in {SWE}-bench Really Solved Correctly? {An} Empirical Study},
+  year          = {2025},
+  eprint        = {2503.15223},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2503.15223}
+}
+
+@inproceedings{yu2025utboost,
+  author    = {Yu, Boxi and Zhu, Yuxuan and He, Pinjia and Kang, Daniel},
+  title     = {{UTBoost}: Rigorous Evaluation of Coding Agents on {SWE}-Bench},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  year      = {2025},
+  note      = {arXiv:2506.09289}
+}
+
+@inproceedings{just2014defects4j,
+  author    = {Just, Ren{\'e} and Jalali, Darioush and Ernst, Michael D.},
+  title     = {{Defects4J}: A Database of Existing Faults to Enable Controlled Testing Studies for {Java} Programs},
+  booktitle = {Proceedings of the International Symposium on Software Testing and Analysis (ISSTA)},
+  pages     = {437--440},
+  year      = {2014},
+  doi       = {10.1145/2610384.2628055}
+}
+
+@inproceedings{widyasari2020bugsinpy,
+  author    = {Widyasari, Ratnadira and Sim, Sheng Qin and Lok, Camellia and Qi, Haodi and Phan, Jack and Tay, Qijin and others},
+  title     = {{BugsInPy}: A Database of Existing Bugs in {Python} Programs to Enable Controlled Testing and Debugging Studies},
+  booktitle = {Proceedings of the 28th ACM Joint Meeting on European Software Engineering Conference and Symposium on the Foundations of Software Engineering (ESEC/FSE)},
+  pages     = {1556--1560},
+  year      = {2020},
+  doi       = {10.1145/3368089.3417943}
+}
+
+@inproceedings{luo2014flaky,
+  author    = {Luo, Qingzhou and Hariri, Farah and Eloussi, Lamyaa and Marinov, Darko},
+  title     = {An Empirical Analysis of Flaky Tests},
+  booktitle = {Proceedings of the 22nd ACM SIGSOFT International Symposium on Foundations of Software Engineering (FSE)},
+  pages     = {643--653},
+  year      = {2014},
+  doi       = {10.1145/2635868.2635920}
+}
+
+% ---------------------------------------------------------------------
+% Agents
+
+@misc{chen2024coder,
+  author        = {Chen, Dong and Lin, Shaoxin and Zeng, Muhan and Zan, Daoguang and Wang, Jian-Gang and Cheshkov, Anton and others},
+  title         = {{CodeR}: Issue Resolving with Multi-Agent and Task Graphs},
+  year          = {2024},
+  eprint        = {2406.01304},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2406.01304}
+}
+
+@inproceedings{antoniades2025swesearch,
+  author    = {Antoniades, Antonis and {\"O}rwall, Albert and Zhang, Kexun and Xie, Yuxi and Goyal, Anirudh and Wang, William},
+  title     = {{SWE-Search}: Enhancing Software Agents with {Monte Carlo} Tree Search and Iterative Refinement},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2410.20285}
+}
+
+@inproceedings{zhang2025dei,
+  author    = {Zhang, Kexun and Yao, Weiran and Liu, Zuxin and Feng, Yihao and Liu, Zhiwei and Murthy, Rithesh and others},
+  title     = {Diversity Empowers Intelligence: Integrating Expertise of Software Engineering Agents},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2025},
+  note      = {arXiv:2408.07060}
+}
+
+% ---------------------------------------------------------------------
+% Localization and retrieval
+
+@article{robertson2009bm25,
+  author  = {Robertson, Stephen and Zaragoza, Hugo},
+  title   = {The Probabilistic Relevance Framework: {BM25} and Beyond},
+  journal = {Foundations and Trends in Information Retrieval},
+  volume  = {3},
+  number  = {4},
+  year    = {2009},
+  doi     = {10.1561/1500000019}
+}
+
+@inproceedings{zhang2023repocoder,
+  author    = {Zhang, Fengji and Chen, Bei and Zhang, Yue and Keung, Jacky and Liu, Jin and Zan, Daoguang and Mao, Yi and Lou, Jian-Guang and Chen, Weizhu},
+  title     = {{RepoCoder}: Repository-Level Code Completion Through Iterative Retrieval and Generation},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing (EMNLP)},
+  pages     = {2471--2484},
+  year      = {2023},
+  doi       = {10.18653/v1/2023.emnlp-main.151}
+}
+
+@inproceedings{reddy2026swerank,
+  author    = {Reddy, Revanth Gangi and Suresh, Tarun and Doo, JaeHyeok and Liu, Ye and Nguyen, Xuan Phi and Zhou, Yingbo and others},
+  title     = {{SweRank}: Software Issue Localization with Code Ranking},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2026},
+  note      = {arXiv:2505.07849}
+}
+
+@inproceedings{jiang2025cosil,
+  author    = {Jiang, Zhonghao and Ren, Xiaoxue and Yan, Meng and Jiang, Wei and Li, Yong and Liu, Zhongxin},
+  title     = {Issue Localization via {LLM}-Driven Iterative Code Graph Searching},
+  booktitle = {IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  year      = {2025},
+  note      = {arXiv:2503.22424}
+}
+
+% ---------------------------------------------------------------------
+% Sampling, verification and selection
+
+@article{li2022alphacode,
+  author  = {Li, Yujia and Choi, David and Chung, Junyoung and Kushman, Nate and Schrittwieser, Julian and Leblond, R{\'e}mi and others},
+  title   = {Competition-Level Code Generation with {AlphaCode}},
+  journal = {Science},
+  volume  = {378},
+  number  = {6624},
+  pages   = {1092--1097},
+  year    = {2022},
+  doi     = {10.1126/science.abq1158}
+}
+
+@misc{li2025sstar,
+  author        = {Li, Dacheng and Cao, Shiyi and Cao, Chengkun and Li, Xiuyu and Tan, Shangyin and Keutzer, Kurt and Xing, Jiarong and Gonzalez, Joseph E. and Stoica, Ion},
+  title         = {{S*}: Test Time Scaling for Code Generation},
+  year          = {2025},
+  eprint        = {2502.14382},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2502.14382}
+}
+
+@misc{cobbe2021verifiers,
+  author        = {Cobbe, Karl and Kosaraju, Vineet and Bavarian, Mohammad and Chen, Mark and Jun, Heewoo and Kaiser, Lukasz and others},
+  title         = {Training Verifiers to Solve Math Word Problems},
+  year          = {2021},
+  eprint        = {2110.14168},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2110.14168}
+}
+
+@misc{stroebl2024limits,
+  author        = {Stroebl, Benedikt and Kapoor, Sayash and Narayanan, Arvind},
+  title         = {The Limits of Inference Scaling Through Resampling},
+  year          = {2024},
+  eprint        = {2411.17501},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2411.17501}
+}
+
+@misc{mundler2024swtbench,
+  author        = {M{\"u}ndler, Niels and M{\"u}ller, Mark Niklas and He, Jingxuan and Vechev, Martin},
+  title         = {{SWT-Bench}: Testing and Validating Real-World Bug-Fixes with Code Agents},
+  year          = {2024},
+  eprint        = {2406.12952},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2406.12952}
+}
+
+@inproceedings{ahmed2025otter,
+  author    = {Ahmed, Toufique and Ganhotra, Jatin and Pan, Rangeet and Shinnar, Avraham and Sinha, Saurabh and Hirzel, Martin},
+  title     = {{Otter}: Generating Tests from Issues to Validate {SWE} Patches},
+  booktitle = {International Conference on Machine Learning (ICML)},
+  year      = {2025},
+  note      = {arXiv:2502.05368}
+}
+
+@inproceedings{olausson2024selfrepair,
+  author    = {Olausson, Theo X. and Inala, Jeevana Priya and Wang, Chenglong and Gao, Jianfeng and Solar-Lezama, Armando},
+  title     = {Is Self-Repair a Silver Bullet for Code Generation?},
+  booktitle = {International Conference on Learning Representations (ICLR)},
+  year      = {2024},
+  note      = {arXiv:2306.09896}
+}
+
+% ---------------------------------------------------------------------
+% Failure analyses and multi-hunk repair
+
+@misc{majgaonkar2025trajectories,
+  author        = {Majgaonkar, Oorja and Fei, Zhiwei and Li, Xiang and Sarro, Federica and Ye, He},
+  title         = {Understanding Code Agent Behaviour: An Empirical Study of Success and Failure Trajectories},
+  year          = {2025},
+  eprint        = {2511.00197},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2511.00197}
+}
+
+@inproceedings{bouzenia2025trajectories,
+  author    = {Bouzenia, Islem and Pradel, Michael},
+  title     = {Understanding Software Engineering Agents: A Study of Thought-Action-Result Trajectories},
+  booktitle = {IEEE/ACM International Conference on Automated Software Engineering (ASE)},
+  pages     = {2846--2857},
+  year      = {2025},
+  doi       = {10.1109/ASE63991.2025.00234}
+}
+
+@misc{liu2025failures,
+  author        = {Liu, Simiao and Liu, Fang and Li, Liehao and Tan, Xin and Zhu, Yinghao and Lian, Xiaoli and Zhang, Li},
+  title         = {An Empirical Study on Failures in Automated Issue Solving},
+  year          = {2025},
+  eprint        = {2509.13941},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2509.13941}
+}
+
+@inproceedings{chen2026beyondfinal,
+  author    = {Chen, Zhi and Ma, Wei and Jiang, Lingxiao},
+  title     = {Beyond Final Code: A Process-Oriented Error Analysis of Software Development Agents in Real-World {GitHub} Scenarios},
+  booktitle = {IEEE/ACM International Conference on Software Engineering (ICSE)},
+  year      = {2026},
+  note      = {arXiv:2503.12374}
+}
+
+@misc{nashid2025multihunk,
+  author        = {Nashid, Noor and Ding, Daniel and Gallaba, Keheliya and Hassan, Ahmed E. and Mesbah, Ali},
+  title         = {Characterizing Multi-Hunk Patches: Divergence, Proximity, and {LLM} Repair Challenges},
+  year          = {2025},
+  eprint        = {2506.04418},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2506.04418}
+}
+
+@misc{nashid2025agentic,
+  author        = {Nashid, Noor and Ding, Daniel and Gallaba, Keheliya and Hassan, Ahmed E. and Mesbah, Ali},
+  title         = {Beyond Accuracy: Behavioral Dynamics of Agentic Multi-Hunk Repair},
+  year          = {2025},
+  eprint        = {2511.11012},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2511.11012; accepted to ACM TOSEM}
+}
+
+@inproceedings{xiong2018patchcorrectness,
+  author    = {Xiong, Yingfei and Liu, Xinyuan and Zeng, Muhan and Zhang, Lu and Huang, Gang},
+  title     = {Identifying Patch Correctness in Test-Based Program Repair},
+  booktitle = {Proceedings of the 40th International Conference on Software Engineering (ICSE)},
+  pages     = {789--799},
+  year      = {2018},
+  doi       = {10.1145/3180155.3180182}
+}
+
+@inproceedings{li2022dear,
+  author    = {Li, Yi and Wang, Shaohua and Nguyen, Tien N.},
+  title     = {{DEAR}: A Novel Deep Learning-based Approach for Automated Program Repair},
+  booktitle = {Proceedings of the 44th International Conference on Software Engineering (ICSE)},
+  pages     = {511--523},
+  year      = {2022},
+  doi       = {10.1145/3510003.3510177}
+}
+
+% ---------------------------------------------------------------------
+% Open models for software engineering; self-improvement and preference learning
+
+@misc{ma2024lingma,
+  author        = {Ma, Yingwei and Cao, Rongyu and Cao, Yongchang and Zhang, Yue and Chen, Jue and Liu, Yibo and Liu, Yuchen and Li, Binhua and Huang, Fei and Li, Yongbin},
+  title         = {{Lingma SWE-GPT}: An Open Development-Process-Centric Language Model for Automated Software Improvement},
+  year          = {2024},
+  eprint        = {2411.00622},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2411.00622}
+}
+
+@misc{xie2025swefixer,
+  author        = {Xie, Chengxing and Li, Bowen and Gao, Chang and Du, He and Lam, Wai and Zou, Difan and Chen, Kai},
+  title         = {{SWE-Fixer}: Training Open-Source {LLMs} for Effective and Efficient {GitHub} Issue Resolution},
+  year          = {2025},
+  eprint        = {2501.05040},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2501.05040}
+}
+
+@inproceedings{wei2025swerl,
+  author    = {Wei, Yuxiang and Duchenne, Olivier and Copet, Jade and Carbonneaux, Quentin and Zhang, Lingming and Fried, Daniel and Synnaeve, Gabriel and Singh, Rishabh and Wang, Sida I.},
+  title     = {{SWE-RL}: Advancing {LLM} Reasoning via Reinforcement Learning on Open Software Evolution},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2025},
+  note      = {arXiv:2502.18449}
+}
+
+@misc{zelikman2022star,
+  author        = {Zelikman, Eric and Wu, Yuhuai and Mu, Jesse and Goodman, Noah D.},
+  title         = {{STaR}: Bootstrapping Reasoning With Reasoning},
+  year          = {2022},
+  eprint        = {2203.14465},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2203.14465}
+}
+
+@article{singh2024restem,
+  author  = {Singh, Avi and Co-Reyes, John D. and Agarwal, Rishabh and Anand, Ankesh and Patil, Piyush and Garcia, Xavier and others},
+  title   = {Beyond Human Data: Scaling Self-Training for Problem-Solving with Language Models},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year    = {2024},
+  note    = {arXiv:2312.06585}
+}
+
+@inproceedings{rafailov2023dpo,
+  author    = {Rafailov, Rafael and Sharma, Archit and Mitchell, Eric and Ermon, Stefano and Manning, Christopher D. and Finn, Chelsea},
+  title     = {Direct Preference Optimization: Your Language Model is Secretly a Reward Model},
+  booktitle = {Advances in Neural Information Processing Systems (NeurIPS)},
+  year      = {2023},
+  note      = {arXiv:2305.18290}
+}
+
+@inproceedings{zhang2025codedpo,
+  author    = {Zhang, Kechi and Li, Ge and Dong, Yihong and Xu, Jingjing and Zhang, Jun and Su, Jing and Liu, Yongfei and Jin, Zhi},
+  title     = {{CodeDPO}: Aligning Code Models with Self Generated and Verified Source Code},
+  booktitle = {Annual Meeting of the Association for Computational Linguistics (ACL)},
+  pages     = {15854--15871},
+  year      = {2025},
+  doi       = {10.18653/v1/2025.acl-long.771}
+}
+
+@misc{hu2021lora,
+  author        = {Hu, Edward J. and Shen, Yelong and Wallis, Phillip and Allen-Zhu, Zeyuan and Li, Yuanzhi and Wang, Shean and Wang, Lu and Chen, Weizhu},
+  title         = {{LoRA}: Low-Rank Adaptation of Large Language Models},
+  year          = {2021},
+  eprint        = {2106.09685},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2106.09685}
+}
+
+@article{biderman2024lora,
+  author  = {Biderman, Dan and Portes, Jacob and Gonzalez Ortiz, Jose Javier and Paul, Mansheej and Greengard, Philip and Jennings, Connor and others},
+  title   = {{LoRA} Learns Less and Forgets Less},
+  journal = {Transactions on Machine Learning Research (TMLR)},
+  year    = {2024},
+  note    = {arXiv:2405.09673}
+}
+
+% ---------------------------------------------------------------------
+% Evaluation infrastructure
+
+@misc{hu2025repo2run,
+  author        = {Hu, Ruida and Peng, Chao and Wang, Xinchen and Xu, Junjielong and Gao, Cuiyun},
+  title         = {{Repo2Run}: Automated Building Executable Environment for Code Repository at Scale},
+  year          = {2025},
+  eprint        = {2502.13681},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2502.13681}
+}
+
+@inproceedings{wang2020watchman,
+  author    = {Wang, Ying and Wen, Ming and Liu, Yepang and Wang, Yibo and Li, Zhenming and Wang, Chao and Yu, Hai and Cheung, Shing-Chi and Xu, Chang and Zhu, Zhiliang},
+  title     = {{Watchman}: Monitoring Dependency Conflicts for {Python} Library Ecosystem},
+  booktitle = {Proceedings of the ACM/IEEE 42nd International Conference on Software Engineering (ICSE)},
+  pages     = {125--135},
+  year      = {2020},
+  doi       = {10.1145/3377811.3380426}
+}
+
+% ---------------------------------------------------------------------
+% Gemma family, local attention and tooling
+
+@misc{gemmateam2024gemma2,
+  author        = {{Gemma Team}},
+  title         = {{Gemma} 2: Improving Open Language Models at a Practical Size},
+  year          = {2024},
+  eprint        = {2408.00118},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2408.00118}
+}
+
+@misc{gemmateam2025gemma3,
+  author        = {{Gemma Team}},
+  title         = {{Gemma} 3 Technical Report},
+  year          = {2025},
+  eprint        = {2503.19786},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2503.19786}
+}
+
+@misc{beltagy2020longformer,
+  author        = {Beltagy, Iz and Peters, Matthew E. and Cohan, Arman},
+  title         = {Longformer: The Long-Document Transformer},
+  year          = {2020},
+  eprint        = {2004.05150},
+  archivePrefix = {arXiv},
+  note          = {arXiv:2004.05150}
+}
+
+@inproceedings{kwon2023vllm,
+  author    = {Kwon, Woosuk and Li, Zhuohan and Zhuang, Siyuan and Sheng, Ying and Zheng, Lianmin and Yu, Cody Hao and Gonzalez, Joseph and Zhang, Hao and Stoica, Ion},
+  title     = {Efficient Memory Management for Large Language Model Serving with {PagedAttention}},
+  booktitle = {Proceedings of the 29th Symposium on Operating Systems Principles (SOSP)},
+  pages     = {611--626},
+  year      = {2023},
+  doi       = {10.1145/3600006.3613165}
+}
+
+@inproceedings{wolf2020transformers,
+  author    = {Wolf, Thomas and Debut, Lysandre and Sanh, Victor and Chaumond, Julien and Delangue, Clement and Moi, Anthony and others},
+  title     = {Transformers: State-of-the-Art Natural Language Processing},
+  booktitle = {Conference on Empirical Methods in Natural Language Processing: System Demonstrations (EMNLP)},
+  pages     = {38--45},
+  year      = {2020},
+  doi       = {10.18653/v1/2020.emnlp-demos.6}
 }
