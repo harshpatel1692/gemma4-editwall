@@ -120,13 +120,13 @@ checks = [
     f"lifts E4B from {P['ers_e4b_v6']['full']['agent']} to {P['ers_e4b_v6']['full']['picked']} tasks, none lost ({P['ers_e4b_v6']['resampled_only']['picked']} without other agent runs)",
     f"of {S['E2B'][single]['tasks']} single-site (one-block) fixes it writes {S['E2B'][single]['written']} against E4B's {S['E4B'][single]['written']} but picks {S['E2B'][single]['picked']} against {S['E4B'][single]['picked']}",
     f"E4B writes a correct fix for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% of single-site tasks but {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}% of multi-site ones; most resampled candidates edit one region, but the agents' own free-form patches show the same split, and it recurs on {TR['all']['tasks']} further tasks",
-    f"We release {RUN['tasks']['n']} execution-verified tasks, {B['counts']['distinct_patches']:,} graded candidate patches",
+    f"I release {RUN['tasks']['n']} execution-verified tasks, {B['counts']['distinct_patches']:,} graded candidate patches",
     # ---- introduction, figure 1
     f"single-site fixes are written for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% (E4B) of tasks, multi-site fixes for {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}%; the split holds for the agents' own unconstrained patches and on tasks without a leak flag, and recurs on {TR['all']['tasks']} training tasks",
     f"E2B's selection gain is net ({P['ers_e2b_v7']['full']['gained']} gained, {P['ers_e2b_v7']['full']['lost']} lost)",
     # ---- section 3: pool
     f"From {pt['candidates_all']:,} merged pull requests in {len(PF['funnel'])} permissively licensed Python libraries",
-    f"we built {pt['built']:,} snapshots",
+    f"I built {pt['built']:,} snapshots",
     f"The first verification kept {pt['kept_stage4']} tasks; the repair pass (missing build backends and dependencies) raised this to \\textbf{{{pt['kept_final']} tasks}} from {sum(1 for f in PF['funnel'].values() if f['kept_final'])} of the libraries",
     f"Of the {pt['built']:,} built snapshots, {pt['passes_without_fix']} pass with an empty patch and {pt['gold_fails']} fail with the reference fix",
     f"Problem statements are the linked issue ({pct(RUN['tasks']['statement_from_issue'], RUN['tasks']['n'])}%)",
@@ -251,7 +251,7 @@ checks = [
     f"Bare-name calls are linked at {GA[6][1].split(' / ')[1]} ({GA[6][1].split(' / ')[2]} when both endpoints are graph nodes); module-qualified calls at {GA[6][3].split(' / ')[1]}",
     f"0 of {int(re.search(r'0/([0-9]+)', GA[12][10]).group(1)):,} async definitions have a header-verified node; of the {GA[11][2]} definitions changed by the public tasks' reference fixes, {GA[11][3]} are async and none is in the graph",
     f"Of {int(GA[8][1]):,} undirected ``calls'' pairs between non-test definitions, {GA[8][2]} link a class to its own member, {GA[8][3]} a class to a base class, and {GA[8][4]} correspond to a resolved call",
-    f"BM25 finds a changed definition in the top 1/5/10 for {GA[9][2]} of {GA[9][1]} tasks; appending graph neighbours of the top-5 BM25 seeds gives {GA[9][3]} ({GA[9][7]} tasks at 10); the same with our AST call graph gives {GA[9][5]}",
+    f"BM25 finds a changed definition in the top 1/5/10 for {GA[9][2]} of {GA[9][1]} tasks; appending graph neighbours of the top-5 BM25 seeds gives {GA[9][3]} ({GA[9][7]} tasks at 10); the same with my AST call graph gives {GA[9][5]}",
     f"median pairwise cosine similarity of embedding vectors is {GA[7][1]} ({GA[7][3]} after mean-centring), and {GA[7][5]} of vectors",
     f"another changed definition is in the embedding top-10 for {GAF[2]} of {GAF[1]} tasks, against {GAF[6]} for the 10 nearest definitions in the same file and {GAF[7]} for BM25",
     # ---- appendix B

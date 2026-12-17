@@ -33,7 +33,7 @@ adapter is trained on exactly what it is served.
   the lines the edit changes; not used for the paper's arms). Final-logit soft-capping applied as in the model config.
 * AdamW, weight decay 0, gradient accumulation 8, 5% warm-up then cosine, gradient clipping 1.0, seed 42.
   Validation split by task (`--val 25` examples); the adapter with the best validation loss is kept.
-* **Sliding-window mask.** Gemma 4 has 35 sliding-window layers. Our first trainer registered a custom attention function
+* **Sliding-window mask.** Gemma 4 has 35 sliding-window layers. My first trainer registered a custom attention function
   without a mask builder, so those layers saw the full sequence in training but are windowed when served: per-token
   log-likelihoods differed by up to 0.48 nats between training and serving (`paper/evidence/sanity/served.txt`, column
   `|train-served|`). The fixed trainer builds the window mask; training and serving agree within 0.001 for the base

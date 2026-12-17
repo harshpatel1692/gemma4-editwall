@@ -60,7 +60,7 @@ addEventListener('load', function () { setTimeout(function () {
     <h1 class="reveal">Small coding agents fail at the edit, <span class="alt">not the search.</span></h1>
     <p class="subtitle reveal">An Error Budget for Gemma 4 on Grader-Faithful Software Tasks</p>
     <p class="hook reveal">They find the bug. They can't write the fix.</p>
-    <p class="lead reveal">Small local coding agents are expected to fail at navigation. We graded every candidate patch that
+    <p class="lead reveal">Small local coding agents are expected to fail at navigation. I graded every candidate patch that
     Gemma 4 E2B and E4B produced for 100 test tasks and counted where each task is lost. The agent often reaches the right
     code. Many tasks are lost because none of about 50 candidate patches is correct, and most of those need a fix that spans
     several blocks or files. Single-site bugs are often fixed; multi-site fixes are the wall.</p>
@@ -98,7 +98,7 @@ addEventListener('load', function () { setTimeout(function () {
       ("large codebases are hard to navigate") and ships code graphs and embeddings as agent tools. If finding the code is
       the bottleneck, better retrieval should be where a 2&ndash;4B agent gains most.</p>
       <p class="body">To resolve a task an agent must do three things: <strong>find</strong> the code, <strong>write</strong>
-      a correct fix, and <strong>pick</strong> that fix among its attempts. We ask which of the three loses the most tasks. We
+      a correct fix, and <strong>pick</strong> that fix among its attempts. I ask which of the three loses the most tasks. I
       grade every candidate patch offline with each task's held-out tests, so every task lands in exactly one bin: solved by
       the agent, added by test-time selection, written (some candidate passes) but not picked, or never written. Finding has no
       bin of its own; an intervention sizes it.</p>
@@ -116,9 +116,9 @@ addEventListener('load', function () { setTimeout(function () {
   <div class="wrap">
     <p class="step reveal">02 &middot; the testbed</p>
     <h2 class="reveal">444 tasks that the competition's grader actually measures.</h2>
-    <p class="body reveal">We use the competition's grader unmodified (fresh snapshot, injected wheels, no network) and repair only
+    <p class="body reveal">I use the competition's grader unmodified (fresh snapshot, injected wheels, no network) and repair only
     its inputs. From 1,923 merged pull requests in 16 permissively licensed Python libraries (click, werkzeug, tomlkit, attrs,
-    &hellip;), none among the competition's four, we built 1,142 snapshots. <strong>444 tasks</strong> from 15 of the libraries fail
+    &hellip;), none among the competition's four, I built 1,142 snapshots. <strong>444 tasks</strong> from 15 of the libraries fail
     with an empty patch and pass twice with the reference fix. A 100-task test split, stratified by repository, serves the agent
     experiments; the other 344 tasks are training data.</p>
     <div class="stats four reveal">
@@ -135,10 +135,10 @@ addEventListener('load', function () { setTimeout(function () {
 
     <h3 class="reveal">Seven ways the kit mis-measures, silently</h3>
     <p class="body reveal">On the 129 public tasks with the public wheel directory (Docker backend, fresh cache), 12 verify; after
-    repairing the input-side failures below, 104. These concern the kit as a local testbed; we make no claim about the hidden scorer.</p>
+    repairing the input-side failures below, 104. These concern the kit as a local testbed; I make no claim about the hidden scorer.</p>
     <div class="tablewrap reveal">
       <table class="stack">
-        <caption>Silent failure modes of the kit (snapshots: our 1,142). Paper Table 1.</caption>
+        <caption>Silent failure modes of the kit (snapshots: my 1,142). Paper Table 1.</caption>
         <thead><tr><th scope="col">Failure</th><th scope="col">Mechanism</th><th scope="col">Measured effect</th></tr></thead>
         <tbody>
           <tr><td>Own-package shadowing</td><td data-l="Mechanism">the repository's own release, in the wheel directory, replaces the editable checkout</td><td data-l="Effect">36 of 129 public tasks pass with an empty patch</td></tr>
@@ -400,7 +400,7 @@ addEventListener('load', function () { setTimeout(function () {
   <div class="wrap">
     <p class="step reveal">08 &middot; fine-tuning</p>
     <h2 class="reveal">A few hundred fine-tuning examples do not move the wall.</h2>
-    <p class="body reveal">We trained LoRA adapters (rank 16; learning rate 1e-4, two epochs; DPO: &beta; 0.1, three epochs) on the
+    <p class="body reveal">I trained LoRA adapters (rank 16; learning rate 1e-4, two epochs; DPO: &beta; 0.1, three epochs) on the
     dequantized E4B weights, served them on the competition's int4 checkpoint, and compared each arm per task with a base run using
     the same regions, prompts and sampling (8 samples &times; 100 tasks). No arm raises correctness beyond noise, and SFT on
     reference fixes lowers it.</p>
@@ -430,7 +430,7 @@ addEventListener('load', function () { setTimeout(function () {
       <p class="body">The regime is narrow: a few hundred edit-level examples, trained at reference regions, evaluated at the agent's.
       Trajectory-scale fine-tuning does lift larger models.</p>
       <div class="callout">
-        <p><strong>A train/serve check worth copying.</strong> Our trainer first registered a custom attention function with
+        <p><strong>A train/serve check worth copying.</strong> My trainer first registered a custom attention function with
         transformers 5.13.1 without a mask builder, so Gemma 4's 35 sliding-window layers saw the full sequence in training but a
         window when served: per-token log-likelihoods differed by up to 0.48 nats.</p>
         <p>Two checks catch this: compare training and served log-likelihoods on the same tokens (within 0.001 after the fix), and
@@ -474,7 +474,7 @@ addEventListener('load', function () { setTimeout(function () {
   <div class="wrap">
     <p class="step reveal">10 &middot; for the full detail</p>
     <h2 class="reveal">The paper, the data, the code.</h2>
-    <p class="body reveal">We release 444 execution-verified tasks, <span data-k="counts.distinct_patches">13,829</span> graded
+    <p class="body reveal">I release 444 execution-verified tasks, <span data-k="counts.distinct_patches">13,829</span> graded
     candidate patches and code. The graded candidates double as a selection benchmark: pick one per record without reading its
     grade. A CPU notebook recomputes the budget and the tables; numbers that need the competition's data, the snapshots or a GPU ship
     as result files with their scripts.</p>
