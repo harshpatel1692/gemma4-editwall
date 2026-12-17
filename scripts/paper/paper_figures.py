@@ -225,7 +225,7 @@ def fig_social(out):
         ax.add_patch(Rectangle((lx, y - 0.4), 0.22, 0.2, facecolor=col, edgecolor="none"))
         t = ax.text(lx + 0.32, y - 0.3, lab, fontsize=12, color=INK2, ha="left", va="center")
         fig.canvas.draw(); lx = t.get_window_extent().transformed(ax.transData.inverted()).x1 + 0.45
-    tiles = [(f"{round(SP['all candidates']['single-site']['pct'])}% vs {round(SP['all candidates']['multi-site']['pct'])}%", "single- vs multi-site fixes written", WRITTEN),
+    tiles = [(f"{round(SP['all candidates']['single-site']['pct'])}% vs {round(SP['all candidates']['multi-site']['pct'])}%", "single-site vs multi-site fixes written", WRITTEN),
              (f"+{B['added_by_selection']} tasks", "added by selection, none lost", SELECT),
              (f"{round(SP['five agent runs only']['single-site']['pct'])}% vs {round(SP['five agent runs only']['multi-site']['pct'])}%", "the same split in the agents' own patches", AGENT)]
     for i, (big, small, col) in enumerate(tiles):

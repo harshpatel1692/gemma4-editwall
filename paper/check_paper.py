@@ -217,7 +217,7 @@ checks = [
     mech_row("Base, no reasoning", "ers_e4b_ft_base_nothink"), mech_row("SFT on reference fixes", "ers_e4b_ft_gold"),
     mech_row("SFT on own edits, reasoning stripped", "ers_e4b_ft_sd_nothink"), mech_row("Base, with reasoning", "ers_e4b_ft_base_think"),
     mech_row("SFT on own edits with reasoning", "ers_e4b_ft_sd_think"), mech_row("DPO on own graded edits", "ers_e4b_ft_dpo"),
-    f"Training targets: reference fixes median {TG['edit_sft_v2.jsonl']['median_size']:.0f} lines ({TG['edit_sft_v2.jsonl']['one_two_line_pct']}% 1--2-line); own correct edits median {TG['selfdistill_nothink_v2.jsonl']['median_size']:.0f} ({TG['selfdistill_nothink_v2.jsonl']['one_two_line_pct']}%)",
+    f"Training targets: reference fixes median {TG['edit_sft_v2.jsonl']['median_size']:.0f} lines ({TG['edit_sft_v2.jsonl']['one_two_line_pct']}% of 1--2 lines); own correct edits median {TG['selfdistill_nothink_v2.jsonl']['median_size']:.0f} ({TG['selfdistill_nothink_v2.jsonl']['one_two_line_pct']}%)",
     f"(481 examples, at most 6 per task)" if TG["selfdistill_nothink_v2.jsonl"]["examples"] == 481 else "SELF-DISTILL COUNT FAILS",
     f"leaving {TG['edit_sft_v2.jsonl']['examples']} pairs, of which 427 fit in 4,096 tokens",
     f"(median {TG['edit_sft_v2.jsonl']['median_size']:.0f} changed lines against {FR['ers_e4b_ft_base_nothink']['median_size_correct']:.0f})",

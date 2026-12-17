@@ -143,7 +143,7 @@ test task are excluded from the fine-tuning data.
 - In the E4B reference-site run (`ers_e4b_gold`) 15 tomlkit test tasks were not graded; the paper reports that
   analysis on 85 tasks.
 - One distinct patch has conflicting grades across runs; `starlette_3720` is flaky (graded both ways once in 10,290).
-- The libraries are small to mid-sized (median 32 source files) and popular; Gemma 4 may have seen them in training.
+- The libraries are small and mid-sized (median 31.5 source files) and popular; Gemma 4 may have seen them in training.
 
 ## Licenses
 

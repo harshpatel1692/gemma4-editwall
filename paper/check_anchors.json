@@ -19,7 +19,7 @@
  "(median # changed lines against #)": "base model's own correct edits, with a median of",
  "(median # source files, against # for the competition's public tasks)": "with a median of",
  "(medians #, # and # files), E4B's site overlaps the reference fix on #%, #% and #% of tasks, and E2B's on #%, #% and #%": "source files (medians of",
- "(one- or two-line edits #% \\to #%)": "one- or two-line edits rises from",
+ "(one- or two-line edits #% \\to #%)": "one or two lines rises from",
  "(rank #; learning rate #^{-#}, two epochs; DPO: \\beta = #, three epochs)": "I trained LoRA adapters",
  "Across CodeT and the learned variants, #--# written tasks stay unpicked on E4B and #--# on E2B": "the learned variants, between",
  "Base shares without reasoning differ by about one point across runs and edit rounds (#--#%)": "and edit rounds (",

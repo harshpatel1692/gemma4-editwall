@@ -14,6 +14,7 @@
 \usepackage{enumitem}
 \usepackage{xcolor}
 \usepackage{fvextra}
+\fvset{breaksymbolleft={},breakindent=1em}
 \usepackage[numbers,sort&compress]{natbib}
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
@@ -37,7 +38,7 @@
 \maketitle
 
 \begin{abstract}
-Small language models that run on a single consumer GPU are widely expected to fail at repository-level software tasks because they cannot navigate a codebase. I test this expectation for the two smallest Gemma~4 models, E2B and E4B, on 100 issue-resolution tasks from 15 small- to mid-sized Python libraries. Every candidate patch the models produce, about 50 per task, is graded offline against the task's held-out tests, which assigns each task to one term of an \emph{error budget}. With E4B, the agent's own patch solves 23 tasks, test-time selection among the candidates adds 7, a further 7 have a correct candidate that selection fails to pick, and 63 have no correct candidate at all. For E2B the four terms are 8, 8, 15 and 69. Three findings follow. First, locating the code is not the main loss. The site where the agent edits overlaps the reference fix on 61 (E4B) and 50 (E2B) of the 100 tasks, and sampling 8 edits directly at a region of the reference fix yields a correct edit on 24 of 85 tasks for E4B, against 22 at the agent's own site (E2B: 22 against 15 of 100). Second, selecting by agreement with tests the model writes itself recovers part of the gap, taking E4B from 23 to 30 tasks without losing any, but it is limited by those tests: E2B writes a correct fix for 26 of the 49 single-site tasks, nearly as many as E4B's 28, yet picks 13 where E4B picks 21. Third, writing the fix is the dominant loss, and it concentrates on fixes that touch several places: E4B produces a correct fix for 57\% of single-site tasks but 18\% of multi-site ones. The same split appears in the agents' own unconstrained patches and on 344 further tasks, and LoRA fine-tuning on a few hundred examples does not move it. I also document seven silent failure modes of the competition's offline evaluation kit and a train/serve attention-mask mismatch that affects LoRA training for Gemma~4. I release 444 execution-verified tasks, 13,829 graded candidate patches as a patch-selection benchmark, call graphs, training data and code; the budget can be recomputed on a CPU.
+Small language models that run on a single consumer GPU are widely expected to fail at repository-level software tasks because they cannot navigate a codebase. I test this expectation for the two smallest Gemma~4 models, E2B and E4B, on 100 issue-resolution tasks from 15 small and mid-sized Python libraries. Every candidate patch the models produce, about 50 per task, is graded offline against the task's held-out tests, which assigns each task to one term of an \emph{error budget}. With E4B, the agent's own patch solves 23 tasks, test-time selection among the candidates adds 7, a further 7 have a correct candidate that selection fails to pick, and 63 have no correct candidate at all. For E2B the four terms are 8, 8, 15 and 69. Three findings follow. First, locating the code is not the main loss. The site where the agent edits overlaps the reference fix on 61 (E4B) and 50 (E2B) of the 100 tasks, and sampling 8 edits directly at a region of the reference fix yields a correct edit on 24 of 85 tasks for E4B, against 22 at the agent's own site (E2B: 22 against 15 of 100). Second, selecting by agreement with tests the model writes itself recovers part of the gap, taking E4B from 23 to 30 tasks without losing any, but it is limited by those tests: E2B writes a correct fix for 26 of the 49 single-site tasks, nearly as many as E4B's 28, yet picks 13 where E4B picks 21. Third, writing the fix is the dominant loss, and it concentrates on fixes that touch several places: E4B produces a correct fix for 57\% of single-site tasks but 18\% of multi-site ones. The same split appears in the agents' own unconstrained patches and on 344 further tasks, and LoRA fine-tuning on a few hundred examples does not move it. I also document seven silent failure modes of the competition's offline evaluation kit and a train/serve attention-mask mismatch that affects LoRA training for Gemma~4. I release 444 execution-verified tasks, 13,829 graded candidate patches as a patch-selection benchmark, call graphs, training data and code; the budget can be recomputed on a CPU.
 \end{abstract}
 
 % ======================================================================
@@ -52,7 +53,7 @@ I separate them with an \emph{error budget} (\cref{fig:budget}). For each of 100
 
 The budget is lopsided. For both models the largest term by far is \emph{unwritten}: 63 of 100 tasks for E4B and 69 for E2B have no correct patch among roughly 50 candidates. This loss concentrates on tasks whose reference fix changes several blocks or files, and it appears in the agents' own free-form patches as well as in resampled single-region edits. Selection recovers some tasks, seven for E4B and eight for E2B, and then runs into the quality of the tests the model can write. Handing the sampler a region of the reference fix rescues only a handful of tasks. I read that number as a lower bound on what finding costs; for E2B it is about as large as the gain from selection. Finally, neither a retrieval tool for the agent nor graph-derived context in the edit prompt changes outcomes detectably at this sample size.
 
-These conclusions have a narrow scope. The libraries are small to mid-sized, the two models belong to one family, and most configurations were run once. The candidate sources and selection rules were developed while looking at graded outcomes on the same 100 test tasks. The remaining 344 tasks of the pool were not used for development, and they serve as a replication of the writing result only. \Cref{sec:limitations} discusses these limits in detail.
+These conclusions have a narrow scope. The libraries are small and mid-sized, the two models belong to one family, and most configurations were run once. The candidate sources and selection rules were developed while looking at graded outcomes on the same 100 test tasks. The remaining 344 tasks of the pool were not used for development, and they serve as a replication of the writing result only. \Cref{sec:limitations} discusses these limits in detail.
 
 \paragraph{Contributions.}
 \begin{itemize}
@@ -219,7 +220,7 @@ All comparisons are paired on the same 100 tasks. I write ``+7/$-$0, $p = 0.016$
 
 Each ERS pool and each fine-tuning arm was run once. Two agent configurations per model, the baseline and temperature 1.0, were repeated with a second seed. Only one test was fixed in advance, CodeT against the agent on E4B's pool B (\cref{sec:rules}); all other sign tests are descriptive and are not corrected for multiple comparisons.
 
-To show how much the budget depends on which tasks happened to be drawn, I also report 95\% bootstrap intervals from 10,000 resamples of the 100 test tasks, with a fixed seed, for the budget cells and for the written shares of single- and multi-site tasks (\cref{tab:ci}). These intervals reflect task sampling only. They do not include the run-to-run variation of the models, which would need repeated runs.
+To show how much the budget depends on which tasks happened to be drawn, I also report 95\% bootstrap intervals from 10,000 resamples of the 100 test tasks, with a fixed seed, for the budget cells and for the written shares of single-site and multi-site tasks (\cref{tab:ci}). These intervals reflect task sampling only. They do not include the run-to-run variation of the models, which would need repeated runs.
 
 % ======================================================================
 \section{Find: a smaller loss than writing}
@@ -508,7 +509,7 @@ DPO on own graded edits (186 pairs) & 23.2\% $\to$ 23.4\% & 6 / 6 (1.000) & 96\%
 
 \subsection{Mechanism: adapters learn the shape of their targets}
 
-\Cref{tab:ftmech} shows what the adapters learned instead: the size and shape of their training targets. The reference edits are larger than the base model's own correct edits, with a median of 5 changed lines against 2. The adapter trained on them produces larger edits, and its failed edits more often introduce names that do not appear anywhere in the prompt (68\% of failed edits, up from 62\%). In other words, it imitates maintainer-sized fixes that rely on context the model cannot see. The model's own correct edits are tiny, with a median of 2 lines, and the adapter trained on them without reasoning under-edits: the share of one- or two-line edits rises from 40\% to 51\%. Keeping the reasoning in the targets removes this effect.
+\Cref{tab:ftmech} shows what the adapters learned instead: the size and shape of their training targets. The reference edits are larger than the base model's own correct edits, with a median of 5 changed lines against 2. The adapter trained on them produces larger edits, and its failed edits more often introduce names that do not appear anywhere in the prompt (68\% of failed edits, up from 62\%). In other words, it imitates maintainer-sized fixes that rely on context the model cannot see. The model's own correct edits are tiny, with a median of 2 lines, and the adapter trained on them without reasoning under-edits: the share of edits that change only one or two lines rises from 40\% to 51\%. Keeping the reasoning in the targets removes this effect.
 
 Two simpler explanations can be ruled out. The adapters do not collapse onto a few outputs: the base model produces 5.55 distinct edits per task, and the two SFT arms without reasoning produce 5.64 and 5.52. Nor is capacity the limit, since a deliberately overfit adapter reproduces its training edits (\cref{sec:sanity}).
 
@@ -521,8 +522,8 @@ The regime I tested is narrow. It consists of a few hundred edit-level examples,
 \footnotesize
 \begin{tabularx}{\linewidth}{@{}Lcccccc@{}}
 \toprule
-Run & Usable & Distinct & Median & 1--2-line & Failed edits & Correct\\
- & \% & per task & size & edits \% & new name \% & \%\\
+Run & Usable & Distinct & Median & Edits of & Failed edits & Correct\\
+ & \% & per task & size & 1--2 lines \% & new name \% & \%\\
 \midrule
 Base, no reasoning & 92.4 & 5.55 & 3 & 40.1 & 62.4 & 20.2\\
 SFT on reference fixes & 80.9 & 5.64 & 4 & 35.9 & 68.4 & 13.2\\
@@ -531,7 +532,7 @@ Base, with reasoning & 95.6 & 5.00 & 3 & 49.0 & 49.4 & 23.2\\
 SFT on own edits with reasoning & 96.4 & 5.00 & 3 & 48.4 & 50.9 & 23.8\\
 DPO on own graded edits & 95.9 & 5.08 & 3 & 47.2 & 50.0 & 23.4\\
 \midrule
-\multicolumn{7}{@{}l}{Training targets: reference fixes median 5 lines (31.8\% 1--2-line); own correct edits median 2 (50.9\%).}\\
+\multicolumn{7}{@{}l}{Training targets: reference fixes median 5 lines (31.8\% of 1--2 lines); own correct edits median 2 (50.9\%).}\\
 \bottomrule
 \end{tabularx}
 \end{table}
@@ -557,7 +558,7 @@ Two cheap checks catch this class of error. The first compares log-likelihoods f
 \section{Limitations}
 \label{sec:limitations}
 
-\paragraph{Scope of the tasks.} The tasks are in Python and come from 15 popular, small- to mid-sized libraries, with a median of 31.5 source files against 506 for the competition's public tasks. Gemma~4 may have seen these libraries and their fixes, a known risk for public repositories~\citep{liang2025illusion,badertdinov2025swerebench}. The result on finding is a statement about libraries of this size. It does not show that navigation is cheap on large repositories.
+\paragraph{Scope of the tasks.} The tasks are in Python and come from 15 popular, small and mid-sized libraries, with a median of 31.5 source files against 506 for the competition's public tasks. Gemma~4 may have seen these libraries and their fixes, a known risk for public repositories~\citep{liang2025illusion,badertdinov2025swerebench}. The result on finding is a statement about libraries of this size. It does not show that navigation is cheap on large repositories.
 
 \paragraph{Models.} I study two models of one family and make no claim about other families or sizes.
 
@@ -924,7 +925,7 @@ The log also records the rule decision: after E2B's pool B gave the five rules w
 The version submitted to the competition's paper track was limited to 3,000 words. This version reports the same experiments and changes none of the numbers reported there. It adds three analyses, all computed on a CPU from the released graded candidates:
 \begin{itemize}
   \item a learned selector over the test-time signals, evaluated with task-grouped cross-validation and across the two models (\cref{sec:learned}, \cref{tab:learned});
-  \item 95\% bootstrap intervals over tasks for the budget cells and for the written shares of single- and multi-site tasks (\cref{tab:ci});
+  \item 95\% bootstrap intervals over tasks for the budget cells and for the written shares of single-site and multi-site tasks (\cref{tab:ci});
   \item the written share split by candidate source, by kind of multi-site fix and by leak flag (\cref{tab:sitesplit}).
 \end{itemize}
 It also restores material that did not fit: the related-work section; the per-repository pool funnel, the causes of failed verification and the public-task funnel (\cref{app:pool}); the audit of the competition's code graphs and the statistics of the released call graphs (\cref{app:pool,app:graphs}); the resampling-site and reference-site tables (\cref{tab:site,tab:refsite}); the budget by fix size (\cref{tab:structure}); the full fine-tuning comparison and the mechanism table (\cref{tab:ft,tab:ftmech}); the prompts (\cref{app:prompts}); the per-run tables (\cref{app:runs}); the fine-tuning recipe (\cref{app:ft}); the benchmark definition (\cref{app:benchmark}); and the pipeline audit (\cref{app:audit}).

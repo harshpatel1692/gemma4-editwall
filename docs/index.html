@@ -241,7 +241,7 @@ addEventListener('load', function () { setTimeout(function () {
       <p class="body">Retrieval shows no detectable change either. As an agent tool, a BM25 locator moves E4B from 24 to 22 and E2B
       from 8 to 12 (+5/&minus;1, <em>p</em>&nbsp;=&nbsp;0.22): no detectable change at 100 tasks. Adding graph-retrieved callers, callees and tests to the edit prompt moves the share
       of correct edits from 20.8% to 20.0% (E4B) and 11.2% to 11.5% (E2B).</p>
-      <p class="cap">These libraries are small to mid-sized (median 31.5 source files, against 506 for the competition's public
+      <p class="cap">These libraries are small and mid-sized (median 31.5 source files, against 506 for the competition's public
       tasks); on larger repositories finding may cost more.</p>
     </div>
   </div>
@@ -426,7 +426,7 @@ addEventListener('load', function () { setTimeout(function () {
       <p class="body">DPO learns its preference (held-out pair accuracy 0.53 &rarr; 0.68) without writing more correct edits.
       Adapters learn the shape of their targets: the reference edits are larger than the base model's correct edits (median 5
       changed lines against 2), so SFT on them yields larger edits that more often introduce names absent from the prompt (62% &rarr;
-      68% of failed edits); the model's own correct edits are tiny, and that adapter under-edits (one- or two-line edits 40% &rarr;
+      68% of failed edits); the model's own correct edits are tiny, and that adapter under-edits (edits of one or two lines 40% &rarr;
       51%) unless the reasoning is kept.</p>
       <p class="body">The regime is narrow: a few hundred edit-level examples, trained at reference regions, evaluated at the agent's.
       Trajectory-scale fine-tuning does lift larger models.</p>
@@ -461,7 +461,7 @@ addEventListener('load', function () { setTimeout(function () {
       patch; the multi-site split held on 344 further tasks; several failure modes can affect any offline, wheel-based evaluation.</p>
       <h3>Limitations</h3>
       <ul class="plain">
-        <li>Python only; 15 popular small to mid-sized libraries (median 31.5 source files, against 506 for the competition's public tasks) that Gemma 4 may have seen; two models of one family; one run per candidate pool.</li>
+        <li>Python only; 15 popular small and mid-sized libraries (median 31.5 source files, against 506 for the competition's public tasks) that Gemma 4 may have seen; two models of one family; one run per candidate pool.</li>
         <li><em>Unwritten</em> is an upper bound on the writing loss: no passing fix among about 50 candidates from these sources (76 tasks fell to 69 as E2B's pool grew), and about half of those tasks were sampled away from the reference fix.</li>
         <li>Passing the held-out tests is the only notion of correct; some tasks may be unsolvable from their text.</li>
         <li>Candidate sources and rules were developed against graded outcomes on the same 100 tasks.</li>
