@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small Coding Agents Fail at the Edit, Not the Search</title>
-<meta name="description" content="An error budget for Gemma 4 E2B and E4B on 444 grader-faithful Python tasks: finding the code costs the fewest tasks, picking is partly recoverable, and writing multi-site fixes is the wall. An interactive walkthrough of the paper, with every graded candidate.">
+<meta name="description" content="An error budget for Gemma 4 E2B and E4B on 444 grader-faithful Python tasks: finding the code costs less than writing, picking is partly recoverable, and writing multi-site fixes is the wall. An interactive walkthrough of the paper, with every graded candidate.">
 <meta name="author" content="Harsh Patel">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
@@ -19,7 +19,7 @@
 <meta property="og:image:alt" content="Where 100 tasks go for Gemma 4 E4B: 23 solved by the agent, 7 added by selection, 7 written but not picked, 63 with no correct fix among about 51 candidates.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Small Coding Agents Fail at the Edit, Not the Search">
-<meta name="twitter:description" content="An error budget for Gemma 4 E2B and E4B: finding the code costs least, picking is partly recoverable, writing multi-site fixes is the wall.">
+<meta name="twitter:description" content="An error budget for Gemma 4 E2B and E4B: finding the code costs less than writing, picking is partly recoverable, writing multi-site fixes is the wall.">
 <meta name="twitter:image" content="https://gemma4-editwall.harshpatel.live/img/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6f4ee'/%3E%3Crect x='5' y='5' width='10' height='10' rx='2' fill='%232a78d6'/%3E%3Crect x='17' y='5' width='10' height='10' rx='2' fill='%23e0612b'/%3E%3Crect x='5' y='17' width='10' height='10' rx='2' fill='%2317a06f'/%3E%3Crect x='17' y='17' width='10' height='10' rx='2' fill='%23b9b3a6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -128,8 +128,8 @@ addEventListener('load', function () { setTimeout(function () {
       <div class="stat"><div class="v num">100 + 344</div><div class="l">test split + training tasks</div></div>
     </div>
     <figure class="reveal">
-      <div class="figimg"><img src="img/fig3_testbed.webp" width="1400" height="401" loading="lazy" decoding="async"
-        alt="Pipeline from 1,923 pull requests to 444 verified tasks: mine PRs (1,923 from 16 repos), snapshot (1,142), per-repo wheels, verify with the grader (406 where the empty patch fails and the reference passes twice), repair the environment (444). The largest loss: the grader runs pytest with the anyio plugin disabled, so 326 snapshots with async tests can never pass."></div>
+      <div class="figimg"><img src="img/fig_testbed.webp" width="1299" height="339" loading="lazy" decoding="async"
+        alt="Task-pool funnel: 1,923 pull requests mined from 16 libraries, 1,142 snapshots built, 406 verified on the first pass (fails with an empty patch, passes twice with the reference fix), 444 verified after one environment-repair pass, from 15 libraries."></div>
       <figcaption>Building the task pool (paper Figure 2).</figcaption>
     </figure>
 
@@ -256,8 +256,8 @@ addEventListener('load', function () { setTimeout(function () {
       own edit site, and picks with CodeT's agreement rule. The same model sees the issue, the file's imports and the edited region,
       and samples SEARCH/REPLACE edits and pytest reproduction tests. Nothing in the pick reads a held-out test.</p>
       <figure class="reveal">
-        <div class="figimg"><img src="img/fig0_ers_pipeline.webp" width="1400" height="403" loading="lazy" decoding="async"
-          alt="The ERS pipeline: an agent run (small model, at most 8 minutes and 28 tool calls), then 1 find once (the definitions the agent's patch edited, BM25 if no patch), 2 resample N SEARCH/REPLACE edits and M reproduction tests with the same model, 3 check that candidates apply, compile and break no related test and which valid tests each passes, 4 pick with CodeT agreement and 5 grade with the unmodified grader."></div>
+        <div class="figimg"><img src="img/fig_ers.webp" width="1177" height="271" loading="lazy" decoding="async"
+          alt="The ERS pipeline: an agent run (small model, at most 8 minutes and 28 tool calls), then 1 find once (the region the agent's patch edited, BM25 if none), 2 resample N SEARCH/REPLACE edits and M reproduction tests with the same model, 3 check that candidates apply, compile and break no related test and which valid tests each passes, 4 pick with CodeT agreement and 5 grade with the unmodified grader."></div>
         <figcaption>The ERS pipeline (paper Figure 3). The agent's patch stays in the pool; every candidate is also graded offline.</figcaption>
       </figure>
       <p class="body reveal">Below, every graded candidate of the two budget pools is loaded. Choose a selection rule and see which
@@ -446,8 +446,8 @@ addEventListener('load', function () { setTimeout(function () {
   <div class="wrap">
     <p class="step reveal">09 &middot; what it means</p>
     <h2 class="reveal">The budget is lopsided, and it orders the work.</h2>
-    <p class="body reveal">For Gemma 4 E2B and E4B on libraries of this size, finding the code costs the fewest tasks, so retrieval
-    targets the smallest term. Picking is partly recoverable: a minute or two of resampling per task returns 3 to 6 tasks, adding
+    <p class="body reveal">For Gemma 4 E2B and E4B on libraries of this size, finding the code costs fewer tasks than writing, as far as
+    a one-region test can tell; for E4B it is also smaller than picking, for E2B the two are of similar size. Picking is partly recoverable: a minute or two of resampling per task returns 3 to 6 tasks, adding
     four more agent runs 6 to 10; the rest is bounded by the tests the model can write. Most tasks are lost because no candidate is
     correct, above all for multi-site fixes, and a few hundred fine-tuning examples do not change that for E4B.</p>
     <ol class="take reveal">

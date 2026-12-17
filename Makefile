@@ -22,6 +22,9 @@ check:           ## every number stated in the paper and on the site matches the
 	$(PY) paper/check_paper.py
 	$(PY) scripts/site/check_site.py
 
+figures:         ## redraw Figures 1-4 (PDF + PNG) from the result files and ./data
+	$(PY) scripts/paper/paper_figures.py --data $(DATA)
+
 paper:           ## build paper/main.pdf (tectonic)
 	cd paper && tectonic -X compile main.tex
 

@@ -41,7 +41,7 @@ where `<dataset root>` is a download of https://huggingface.co/datasets/harshpat
 | path | what |
 |---|---|
 | `main.tex`, `references.bib`, `main.bbl` | paper sources |
-| `figures/` | figures (`fig4_budget.png`, `fig3_testbed.png`, `fig0_ers_pipeline.png`, `fig5_example.png` are used) |
+| `figures/` | Figures 1-4 as vector PDF (used by the paper) and PNG: `fig_budget`, `fig_testbed`, `fig_ers`, `fig_example`, drawn by `scripts/paper/paper_figures.py` from the result files; `cover.png` is the social card |
 | `results/`, `tables/` | the JSON and tables behind every number |
 | `evidence/sanity/` | train/serve log-likelihood check and overfit test |
 | `check_paper.py`, `make_run_stats.py` | number checks |

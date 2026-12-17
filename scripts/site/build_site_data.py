@@ -84,10 +84,10 @@ def images():
         from PIL import Image
     except ImportError:
         import shutil
-        for f in ("fig0_ers_pipeline", "fig3_testbed"):
+        for f in ("fig_ers", "fig_testbed"):
             shutil.copy(fig / f"{f}.png", img / f"{f}.png")
         shutil.copy(fig / "cover.png", img / "og.png"); return
-    for f in ("fig0_ers_pipeline", "fig3_testbed"):
+    for f in ("fig_ers", "fig_testbed"):
         im = Image.open(fig / f"{f}.png").convert("RGB"); w = min(1400, im.width)
         im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(img / f"{f}.webp", "WEBP", quality=88, method=6)
     Image.open(fig / "cover.png").convert("RGB").resize((1200, 600), Image.LANCZOS).save(img / "og.png", "PNG", optimize=True)

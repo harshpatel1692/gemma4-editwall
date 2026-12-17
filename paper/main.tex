@@ -18,6 +18,7 @@
 \usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
 \usepackage[capitalise,noabbrev]{cleveref}
 \usepackage{xurl}
+\usepackage{orcidlink}
 
 \newcolumntype{L}{>{\raggedright\arraybackslash}X}
 \setlength{\tabcolsep}{4pt}
@@ -25,10 +26,12 @@
 \renewcommand{\floatpagefraction}{0.8}
 \setlength{\emergencystretch}{2em}
 
-\title{Small Coding Agents Fail at the Edit, Not the Search\\[4pt]
+\title{\textbf{Small Coding Agents Fail at the Edit, Not the Search}\\[6pt]
 \large An Error Budget for Gemma 4 on Grader-Faithful Software Tasks}
-\author{Harsh Patel\\Independent researcher}
-\date{}
+\author{Harsh Patel\,\orcidlink{0009-0005-1704-811X}\\[2pt]
+\normalsize Independent Researcher\\
+\normalsize \href{mailto:harshpatel2898@gmail.com}{\textcolor{black}{harshpatel2898@gmail.com}}}
+\date{December 2026}
 
 \begin{document}
 \maketitle
@@ -65,8 +68,8 @@ The scope is narrow: small to mid-sized libraries, two models of one family, and
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig4_budget.png}
-  \caption{Error budget on the 100 test tasks, largest candidate pool per model (\cref{tab:pools}: E4B pool B, E2B pool C), split by reference fix: single-site (one changed block in one non-test file) or multi-site. Bins: solved by the agent's own patch; added by test-time selection (CodeT); written (some candidate passes the held-out tests) but not picked; unwritten (no candidate passes). E2B's selection gain is net (9 gained, 1 lost). E4B's agent count is 23, not the 24 of its baseline run, because one flaky task (starlette\_3720) is counted as unresolved.}
+  \includegraphics[width=\linewidth]{figures/fig_budget.pdf}
+  \caption{Error budget on the 100 test tasks, largest candidate pool per model (\cref{tab:pools}: E4B pool B, E2B pool C), split by reference fix: single-site (one changed block in one non-test file) or multi-site. Colours are used the same way in every figure: blue the agent, orange test-time selection, green passing the held-out tests, grey unwritten. Bins: solved by the agent's own patch; added by test-time selection (CodeT); written (some candidate passes the held-out tests) but not picked; unwritten (no candidate passes). E2B's selection gain is net (9 gained, 1 lost). E4B's agent count is 23, not the 24 of its baseline run, because one flaky task (starlette\_3720) is counted as unresolved.}
   \label{fig:budget}
 \end{figure}
 
@@ -102,7 +105,7 @@ A 100-task \textbf{test split}, stratified by repository (seed 20261108), serves
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig3_testbed.png}
+  \includegraphics[width=\linewidth]{figures/fig_testbed.pdf}
   \caption{Building the task pool: 1,923 mined pull requests, 1,142 built snapshots, 406 verified on the first pass, 444 after one automatic environment-repair pass. Verified: fails with an empty patch and passes twice with the reference fix under the unmodified grader.}
   \label{fig:testbed}
 \end{figure}
@@ -160,8 +163,8 @@ ERS (\cref{fig:ers}) applies sampled repair with test-based validation, as in Ag
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig0_ers_pipeline.png}
-  \caption{The ERS pipeline.}
+  \includegraphics[width=\linewidth]{figures/fig_ers.pdf}
+  \caption{The ERS pipeline. The agent run is unchanged; steps 1--4 use only test-time signals, and step 5 grades every candidate offline with the held-out tests (a task is written if any candidate passes).}
   \label{fig:ers}
 \end{figure}
 
@@ -283,8 +286,8 @@ On single-site fixes the two models differ in picking, not writing: E2B writes 2
 
 \begin{figure}[t]
   \centering
-  \includegraphics[width=\linewidth]{figures/fig5_example.png}
-  \caption{A written fix that no rule picks (E2B, click\_2680).}
+  \includegraphics[width=\linewidth]{figures/fig_example.pdf}
+  \caption{A written fix that no rule picks (E2B, click\_2680). None of the model's 32 reproduction tests is valid (fails on the original code and passes with a candidate that survives the checks), so CodeT keeps the agent's patch, which fails the held-out tests; none of the four alternative rules picks one of the 4 correct fixes either.}
   \label{fig:example}
 \end{figure}
 
