@@ -181,5 +181,6 @@ Model outputs were generated with Gemma 4 E2B/E4B (Apache-2.0).
 }
 ```
 
-The same data, in its competition-time form, is on Kaggle:
-[harshpatel1692/sound-swe-tasks-small-agents](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents).
+The same raw files, in the version cited in the competition, are on Kaggle:
+[harshpatel1692/sound-swe-tasks-small-agents](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents) (snapshots: [harshpatel1692/sound-swe-tasks-snapshots](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-snapshots)), with a
+CPU [reproduction notebook](https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction).

@@ -96,12 +96,12 @@ addEventListener('load', function () { setTimeout(function () {
     <div class="reveal">
       <p class="body">The Gemma 4 Developer Agent competition names navigation as an obstacle for small local models
       ("large codebases are hard to navigate") and ships code graphs and embeddings as agent tools. If finding the code is
-      the bottleneck, better retrieval should be where a 2&ndash;4B agent gains most.</p>
+      the bottleneck, better retrieval should be where an agent of this size (E2B, E4B: 2.3B and 4.5B effective parameters) gains most.</p>
       <p class="body">To resolve a task an agent must do three things: <strong>find</strong> the code, <strong>write</strong>
       a correct fix, and <strong>pick</strong> that fix among its attempts. I ask which of the three loses the most tasks. I
-      grade every candidate patch offline with each task's held-out tests, so every task lands in exactly one bin: solved by
-      the agent, added by test-time selection, written (some candidate passes) but not picked, or never written. Finding has no
-      bin of its own; an intervention sizes it.</p>
+      grade every candidate patch offline with each task's held-out tests, and put each task in a bin: solved by
+      the agent, added by test-time selection, written (some candidate passes) but not picked, or never written. Selection can
+      also lose an agent-solved task (one for E2B), so its bin is net. Finding has no bin of its own; an intervention sizes it.</p>
     </div>
     <div class="stats three reveal">
       <div class="stat"><div class="v">Find</div><div class="l">Does the agent edit where the reference fix is? Does handing it the right location help?</div></div>
@@ -235,12 +235,13 @@ addEventListener('load', function () { setTimeout(function () {
       <span data-k="find.E4B.missed.tasks">31</span> tasks for E4B and <span data-k="find.E2B.missed.reference_site">8</span> of
       <span data-k="find.E2B.missed.tasks">50</span> for E2B (agent's site: <span data-k="find.E4B.missed.agent_site">2</span> and
       <span data-k="find.E2B.missed.agent_site">0</span>): most mislocated tasks stay unwritten at the right place.</p>
-      <div class="callout"><p>Finding is at most a moderate loss: given a reference location, 72% (E4B) and 78% (E2B) of tasks
-      still get no correct edit.</p></div>
+      <div class="callout"><p>Finding is a measurable but modest loss next to writing: given one region of the reference fix, 72% (E4B)
+      and 78% (E2B) of tasks still get no correct edit among 8 samples. This is a lower bound on what finding costs; for E2B
+      the reference-site gain (+7) is as large as the gain from selection (+8).</p></div>
       <p class="body">Retrieval shows no detectable change either. As an agent tool, a BM25 locator moves E4B from 24 to 22 and E2B
-      from 8 to 12, within run-to-run variation. Adding graph-retrieved callers, callees and tests to the edit prompt moves the share
+      from 8 to 12 (+5/&minus;1, <em>p</em>&nbsp;=&nbsp;0.22): no detectable change at 100 tasks. Adding graph-retrieved callers, callees and tests to the edit prompt moves the share
       of correct edits from 20.8% to 20.0% (E4B) and 11.2% to 11.5% (E2B).</p>
-      <p class="cap">These libraries are small to mid-sized (median 32 source files, against 506 for the competition's public
+      <p class="cap">These libraries are small to mid-sized (median 31.5 source files, against 506 for the competition's public
       tasks); on larger repositories finding may cost more.</p>
     </div>
   </div>
@@ -460,7 +461,7 @@ addEventListener('load', function () { setTimeout(function () {
       patch; the multi-site split held on 344 further tasks; several failure modes can affect any offline, wheel-based evaluation.</p>
       <h3>Limitations</h3>
       <ul class="plain">
-        <li>Python only; 15 popular small to mid-sized libraries (median 32 source files, against 506 for the competition's public tasks) that Gemma 4 may have seen; two models of one family; one run per candidate pool.</li>
+        <li>Python only; 15 popular small to mid-sized libraries (median 31.5 source files, against 506 for the competition's public tasks) that Gemma 4 may have seen; two models of one family; one run per candidate pool.</li>
         <li><em>Unwritten</em> is an upper bound on the writing loss: no passing fix among about 50 candidates from these sources (76 tasks fell to 69 as E2B's pool grew), and about half of those tasks were sampled away from the reference fix.</li>
         <li>Passing the held-out tests is the only notion of correct; some tasks may be unsolvable from their text.</li>
         <li>Candidate sources and rules were developed against graded outcomes on the same 100 tasks.</li>
@@ -482,6 +483,7 @@ addEventListener('load', function () { setTimeout(function () {
       <a class="btn primary" href="paper.pdf">Paper (PDF)</a>
       <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">GitHub ↗</a>
       <a class="btn" href="https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks">Hugging Face dataset ↗</a>
+      <a class="btn" href="https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents">Kaggle dataset ↗</a>
       <a class="btn" href="https://huggingface.co/harshpatel2898">LoRA adapters ↗</a>
       <a class="btn" href="https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction">Kaggle notebook ↗</a>
     </div>

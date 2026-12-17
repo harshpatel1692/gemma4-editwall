@@ -9,6 +9,7 @@
 [![Site](https://img.shields.io/badge/walkthrough-gemma4--editwall.harshpatel.live-0a7.svg)](https://gemma4-editwall.harshpatel.live)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-sound--swe--tasks-ffcc4d.svg)](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks)
 [![Adapters](https://img.shields.io/badge/%F0%9F%A4%97%20LoRA-E4B%20adapters-ffcc4d.svg)](https://huggingface.co/harshpatel2898)
+[![Kaggle dataset](https://img.shields.io/badge/Kaggle-dataset-20beff.svg)](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents)
 [![Kaggle](https://img.shields.io/badge/Kaggle-notebook-20beff.svg)](https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction)
 [![License](https://img.shields.io/badge/license-Apache--2.0%20%2B%20CC--BY--4.0-lightgrey.svg)](LICENSE)
 
@@ -45,6 +46,10 @@ make test        # 452 unit tests on CPU
 Without `make`: `python scripts/download_data.py`, `python scripts/reproduce.py`, `python -m pytest tests/paper`
 (each Makefile target is one command; see `Makefile`).
 
+The same files are on Kaggle: `pip install kaggle six`, put your Kaggle API token in `~/.kaggle/kaggle.json`, then
+`python scripts/download_data.py --source kaggle`. Or run everything in the browser with the
+[Kaggle notebook](https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction), no install.
+
 Every number in the paper is checked against the result files by `make check`. What needs more than a CPU:
 
 | tier | what | needs | how |
@@ -63,10 +68,10 @@ patches and per-task results are in the dataset (`agent_runs`).
 
 | artifact | where |
 |---|---|
-| 444 execution-verified Python tasks (train 344 / test 100), the testbed funnel of 1,142 built tasks, call graphs | [🤗 sound-swe-tasks](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks) |
+| 444 execution-verified Python tasks (train 344 / test 100), the testbed funnel of 1,142 built tasks, call graphs | [🤗 sound-swe-tasks](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks) (Parquet + raw files) · [Kaggle](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents) (same raw files) |
 | 38,141 graded candidate fixes with their test-time signals (a patch-selection benchmark) | same, config `candidates` |
 | agent patches and results, fine-tuning data (SFT, self-distillation, DPO) | same, configs `agent_runs`, `sft`, `selfdistill`, `dpo` |
-| repository snapshots of all 444 tasks (15 GB) | [🤗 sound-swe-tasks-snapshots](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks-snapshots) |
+| repository snapshots of all 444 tasks (15 GB) | [🤗 sound-swe-tasks-snapshots](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks-snapshots) · [Kaggle](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-snapshots) |
 | the four E4B LoRA adapters of the fine-tuning study + an overfit sanity adapter | [🤗 harshpatel2898](https://huggingface.co/harshpatel2898) (`gemma-4-e4b-edit-lora-*`) |
 | code: task mining and verification, BM25 locator, Edit ReSampling, selection rules, trainers, analysis | this repo |
 

@@ -65,11 +65,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", default=os.environ.get("DATA", str(REPO / "data")))
     ap.add_argument("--run", action="append", required=True)
-    ap.add_argument("--rule", action="append", default=[], help="path.py:function (gets a record without grades, returns a label)")
+    ap.add_argument("--rule", action="append", default=[], help="a built-in rule name, or path.py:function (gets a record without grades, returns a label)")
     a = ap.parse_args()
     rules = dict(BUILTIN) if not a.rule else {"agent": BUILTIN["agent"]}
     for spec in a.rule:
-        rules[spec] = load_rule(spec)
+        if spec in BUILTIN:
+            rules[spec] = BUILTIN[spec]
+        elif ":" in spec:
+            rules[spec] = load_rule(spec)
+        else:
+            ap.error(f"--rule {spec!r}: give a built-in rule ({', '.join(BUILTIN)}) or path.py:function")
     for run in a.run:
         S = load(a.data, run); ids = sorted(S)
         oracle = sum(any(c.get("resolved") for c in S[i]["cands"]) for i in ids)

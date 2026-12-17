@@ -14,7 +14,8 @@ tags:
 The repository snapshots for the 444 tasks of
 [harshpatel2898/sound-swe-tasks](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks), released with the
 paper *Small Coding Agents Fail at the Edit, Not the Search*
-([code](https://github.com/harshpatel1692/gemma4-editwall)).
+([code](https://github.com/harshpatel1692/gemma4-editwall)). Also on Kaggle:
+[harshpatel1692/sound-swe-tasks-snapshots](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-snapshots).
 
 One `snapshots/<instance_id>.tgz` per task: the repository at the task's base commit, history cut at the merge base, in
 the format the Gemma 4 Developer Agent competition's harness reads. They are needed only to re-grade candidate fixes,
