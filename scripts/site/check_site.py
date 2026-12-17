@@ -141,7 +141,7 @@ words = len(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|noscript|pre)[\s\S]*?</\1>
 check(words < 1000, f"the page stays a short summary: {words} words of static text (< 1000)")
 
 # --- 4. assets, host, weight, leaks
-local = sorted({r.split("#")[0] for r in pg.refs if not re.match(r"^(https?:|mailto:|data:|#)", r) and r.split("#")[0]})
+local = sorted({re.split(r"[#?]", r)[0] for r in pg.refs if not re.match(r"^(https?:|mailto:|data:|#)", r) and re.split(r"[#?]", r)[0]})
 missing = [r for r in local if not (DOCS / r).exists()]
 check(missing in ([], ["paper.pdf"]), f"local assets exist: {local}" + (f" (missing {missing})" if missing else ""))
 if missing == ["paper.pdf"]:

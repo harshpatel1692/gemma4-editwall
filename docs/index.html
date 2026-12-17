@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
 <script>
 /* progressive enhancement: hide-for-animation only when JS runs, and reveal everything if app.js fails */
 document.documentElement.classList.add('js');
@@ -60,7 +60,7 @@ addEventListener('load', function () { setTimeout(function () {
 
 <header id="top" class="hero">
   <div class="wrap">
-    <a class="award reveal" href="https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/hackathon-winners"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Overall Best Paper &middot; Gemma 4 Developer Agent paper track (Kaggle, 2026) ↗</a>
+    <a class="award reveal" href="https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/hackathon-winners"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><span class="aw">Overall Best Paper</span> &middot; Gemma 4 Developer Agent paper track (Kaggle, 2026) <span class="aw-go">See the winners&nbsp;↗</span></span></a>
     <h1 class="reveal">Small coding agents fail at the edit, <span class="alt">not the search.</span></h1>
     <p class="hook reveal">They find the bug. They can't write the fix.</p>
     <p class="lead reveal">I graded every candidate patch that two small Gemma 4 models produced for 100 software tasks, about 50
@@ -321,6 +321,6 @@ make reproduce</pre>
 <script src="data/numbers.js"></script>
 <script src="data/select.js"></script>
 <script src="data/example.js"></script>
-<script src="app.js"></script>
+<script src="app.js?v=3"></script>
 </body>
 </html>
