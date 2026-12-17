@@ -58,7 +58,7 @@ for l in (TAB / "ft_compare.txt").read_text().splitlines():
 
 
 def ft_row(label, arm):
-    g = FT[arm]; p = "p < 0.001" if float(g[6]) < 0.001 else g[6]
+    g = FT[arm]; p = "<0.001" if float(g[6]) < 0.001 else g[6]
     return (f"{label} & {g[2]}% \\to {g[3]}% & {g[4]} / {g[5]} ({p}) & {g[7]}% \\to {g[8]}% & {g[9]} \\to {g[10]} & {g[11]} \\to {g[12]}\\\\")
 
 
@@ -74,10 +74,14 @@ def struct_row(m, label, key):
 
 
 def pool_row(m, pool, run):
-    x = P[run]; f, r, a = x["full"], x["resampled_only"], x["agent_runs_only"]
-    src = lambda d: f"{d['picked']} ({gl(d)}, {p3(d['p'])}) / {d['oracle']}"  # noqa: E731
+    x = P[run]; f = x["full"]
     return (f"{m} & {pool} & {f['cands_per_task']} & {f['agent']} & {f['picked']} & {gl(f)} ({p3(f['p'])}) & {f['oracle']} & {100 - f['oracle']} & "
-            f"{src(r)} & {src(a)} & {x['tests_per_task']:.0f} & {x['tasks_with_valid_test']}\\\\")
+            f"{x['tests_per_task']:.0f} & {x['tasks_with_valid_test']}\\\\")
+
+
+def pool_src_row(m, pool, run):
+    x = P[run]; src = lambda d: f"{d['picked']} & {gl(d)} ({p3(d['p'])}) & {d['oracle']}"  # noqa: E731
+    return f"{m} & {pool} & {src(x['resampled_only'])} & {src(x['agent_runs_only'])}\\\\"
 
 
 def rule_row(label, rule):
@@ -121,7 +125,7 @@ checks = [
     f"the agent's own patch solves {e4['agent']} tasks, test-time selection among the candidates adds {e4['added_by_selection']}, a further {e4['written_not_picked']} have a correct candidate that selection fails to pick, and {e4['never_written']} have no correct candidate at all. For E2B the four terms are {e2['agent']}, {e2['added_by_selection']}, {e2['written_not_picked']} and {e2['never_written']}",
     f"about {round((P['ers_e4b_v6']['full']['cands_per_task'] + P['ers_e2b_v7']['full']['cands_per_task']) / 2 / 10) * 10} per task, is graded offline",
     f"E4B pool B, about {round(P['ers_e4b_v6']['full']['cands_per_task'])} candidates per task; E2B pool C, about {round(P['ers_e2b_v7']['full']['cands_per_task'])}",
-    f"8 E4B samples include a correct edit on {RF['E4B']['reference_site']} of {RF['E4B']['tasks']} tasks, against {RF['E4B']['agent_site']} where the agent edited (E2B: {RF['E2B']['reference_site']} against {RF['E2B']['agent_site']} of {RF['E2B']['tasks']})",
+    f"8 E4B samples include a correct edit on {RF['E4B']['reference_site']} of {RF['E4B']['tasks']} tasks, against {RF['E4B']['agent_site']} where the agent edited; for E2B the figures are {RF['E2B']['reference_site']} against {RF['E2B']['agent_site']} of {RF['E2B']['tasks']}",
     f"taking E4B from {P['ers_e4b_v6']['full']['agent']} to {P['ers_e4b_v6']['full']['picked']} tasks without losing any" if P['ers_e4b_v6']['full']['lost'] == 0 else "E4B LOSES A TASK",
     f"E2B writes a correct fix for {S['E2B'][single]['written']} of the {S['E2B'][single]['tasks']} single-site tasks, nearly as many as E4B's {S['E4B'][single]['written']}, yet picks {S['E2B'][single]['picked']} where E4B picks {S['E4B'][single]['picked']}",
     f"E4B writes a correct fix for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% of single-site tasks but {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}% of multi-site ones; most resampled candidates edit one region, but the agents' own free-form patches show the same split, and it recurs on {TR['all']['tasks']} further tasks",
@@ -164,7 +168,7 @@ checks = [
     f"a correct edit on {RF['E4B']['missed']['reference_site']} of {RF['E4B']['missed']['tasks']} tasks for E4B and {RF['E2B']['missed']['reference_site']} of {RF['E2B']['missed']['tasks']} for E2B (agent's site: {RF['E4B']['missed']['agent_site']} and {RF['E2B']['missed']['agent_site']})",
     f"(E4B {RF['E4B']['overlapped']['agent_site']} to {RF['E4B']['overlapped']['reference_site']} of {RF['E4B']['overlapped']['tasks']}; E2B {RF['E2B']['overlapped']['agent_site']} to {RF['E2B']['overlapped']['reference_site']} of {RF['E2B']['overlapped']['tasks']})",
     f"The share of correct edits moves from {RF['E4B']['per_edit_agent_site']}% to {RF['E4B']['per_edit_reference_site']}% (E4B) and from {RF['E2B']['per_edit_agent_site']}% to {RF['E2B']['per_edit_reference_site']}% (E2B)",
-    *[f"{m} & {RF[m]['tasks']} & {RF[m]['agent_site']} & {RF[m]['reference_site']} & {RF[m]['overlapped']['tasks']}: {RF[m]['overlapped']['agent_site']} \\to {RF[m]['overlapped']['reference_site']} & {RF[m]['missed']['tasks']}: {RF[m]['missed']['agent_site']} \\to {RF[m]['missed']['reference_site']}\\\\" for m in ("E4B", "E2B")],
+    *[f"{m} & {RF[m]['tasks']} & {RF[m]['agent_site']} & {RF[m]['reference_site']} & {RF[m]['overlapped']['agent_site']} \\to {RF[m]['overlapped']['reference_site']} of {RF[m]['overlapped']['tasks']} & {RF[m]['missed']['agent_site']} \\to {RF[m]['missed']['reference_site']} of {RF[m]['missed']['tasks']}\\\\" for m in ("E4B", "E2B")],
     f"{pct(RF['E4B']['tasks'] - RF['E4B']['reference_site'], RF['E4B']['tasks'])}% (E4B) and {pct(RF['E2B']['tasks'] - RF['E2B']['reference_site'], RF['E2B']['tasks'])}% (E2B) of tasks still get no correct edit",
     f"E4B resolves {AG['runs']['e4b_loc']['resolved']} tasks instead of {AG['runs']['e4b_bf']['resolved']} (+{AG['runs']['e4b_loc']['paired']['only_run']}/-{AG['runs']['e4b_loc']['paired']['only_base']}, paired p = {AG['runs']['e4b_loc']['paired']['p']:.2f}) and E2B resolves {AG['runs']['e2b_loc']['resolved']} instead of {AG['runs']['e2b_bf']['resolved']} (+{AG['runs']['e2b_loc']['paired']['only_run']}/-{AG['runs']['e2b_loc']['paired']['only_base']}, p = {AG['runs']['e2b_loc']['paired']['p']:.2f})",
     f"moves the share of correct first-round edits from {GS['e4b']['without']}% to {GS['e4b']['with']}% (E4B) and from {GS['e2b']['without']}% to {GS['e2b']['with']}% (E2B)",
@@ -274,6 +278,7 @@ checks = [
     f"E4B baseline {RUN['agent_resolved']['e4b_bf']} and {RUN['agent_resolved']['e4b_bf_s2']}, E4B at temperature 1.0 {RUN['agent_resolved']['e4b_t1']} and {RUN['agent_resolved']['e4b_t1_s2']}; E2B baseline {RUN['agent_resolved']['e2b_bf']} and {RUN['agent_resolved']['e2b_bf_s2']}, E2B at temperature 1.0 {RUN['agent_resolved']['e2b_t1']} and {RUN['agent_resolved']['e2b_t1_s2']}",
     pool_row("E2B", "A", "ers_e2b_v4"), pool_row("E2B", "B", "ers_e2b_v6"), pool_row("E2B", "C", "ers_e2b_v7"),
     pool_row("E4B", "A", "ers_e4b_v4"), pool_row("E4B", "B", "ers_e4b_v6"),
+    *[pool_src_row(m, p_, r_) for m, p_, r_ in (("E2B", "A", "ers_e2b_v4"), ("E2B", "B", "ers_e2b_v6"), ("E2B", "C", "ers_e2b_v7"), ("E4B", "A", "ers_e4b_v4"), ("E4B", "B", "ers_e4b_v6"))],
     rule_row("CodeT", "codet"), rule_row("flip count", "full"), rule_row("CodeT+agreement", "combo"), rule_row("test score", "kimi"), rule_row("behavioural agreement", "mbr"),
     f"Written & {P['ers_e4b_v6']['full']['oracle']} & & {P['ers_e2b_v7']['full']['oracle']} &",
     f"(45 of 100 tasks)" if L["results"]["e2b_flagged"]["n"] == 45 and sum(1 for v in L["flags"].values() if v) == 45 else "LEAK FLAG COUNT FAILS",

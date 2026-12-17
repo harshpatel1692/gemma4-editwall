@@ -1,5 +1,5 @@
 {
- "# E4B samples include a correct edit on # of # tasks, against # where the agent edited (E2B: # against # of #)": "the 100 tasks, and sampling",
+ "# E4B samples include a correct edit on # of # tasks, against # where the agent edited; for E2B the figures are # against # of #": "the 100 tasks, and sampling",
  "# edits and # tests take about #\\,s per task on E4B (#\\,s on E2B), four more agent runs about # minutes": "greatly in cost. Sampling",
  "# resamples of the # test tasks (fixed seed)": "95% bootstrap intervals from",
  "# verify (fail with an empty patch, pass with the reference fix); after repairing the input-side failures of \\cref{tab:soundness}, # do": "a fresh cache, only",
