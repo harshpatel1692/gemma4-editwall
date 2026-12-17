@@ -262,3 +262,8 @@ print("\n12. A learned selector over the same test-time signals vs CodeT (arXiv 
 r = subprocess.run([sys.executable, str(CODE / "scripts/paper/learned_selector.py"), "--root", str(RUNS)],
                    capture_output=True, text=True, cwd="/tmp")
 print(r.stdout if r.returncode == 0 else r.stdout + r.stderr)
+
+print("\n13. The single- vs multi-site split by candidate source and on non-leak-flagged tasks (arXiv version; scripts/paper/site_split.py)\n")
+r = subprocess.run([sys.executable, str(CODE / "scripts/paper/site_split.py"), "--root", str(RUNS), "--tasks", str(D / "tasks.jsonl"),
+                    "--pool100", str(POOL100), "--leak", str(CODE / "paper/results/leak_check.json")], capture_output=True, text=True, cwd="/tmp")
+print(r.stdout if r.returncode == 0 else r.stdout + r.stderr)

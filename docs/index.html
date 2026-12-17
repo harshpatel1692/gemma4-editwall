@@ -365,7 +365,10 @@ addEventListener('load', function () { setTimeout(function () {
       (<span data-k="train.single.pct">62</span>%) and 35 of 205 multi-site tasks (<span data-k="train.multi.pct">17</span>%).</p>
       <div class="callout warm"><p>A caveat on what "unwritten" means. Each resampled edit rewrites one region, so for multi-site
       tasks missing a site and miswriting a coordinated change are not separated. <em>Unwritten</em> is an upper bound on the writing
-      loss: no passing fix among about 50 candidates from these sources.</p></div>
+      loss: no passing fix among about 50 candidates from these sources. The wall is not only a product of that sampler: the
+      patches of the five agent runs, free to touch any file, show the same split (E4B <span data-k="agentsplit.E4B.single.pct">51</span>%
+      vs <span data-k="agentsplit.E4B.multi.pct">16</span>%, E2B <span data-k="agentsplit.E2B.single.pct">31</span>% vs
+      <span data-k="agentsplit.E2B.multi.pct">4</span>%).</p></div>
       <p class="body">Other ways of sampling change little: revising an edit with its failing test output succeeds less often than a
       fresh sample (E4B: 17.1% of edits correct against 19.6%), and reasoning raises the share of correct edits from 20.2% to 23.2%.</p>
     </div>

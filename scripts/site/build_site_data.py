@@ -161,6 +161,12 @@ def main():
     tr = B["train_reference_site"]
     for key, name in (("all", "all"), ("single", "single-site fix (one block, one file)"), ("multi", "multi-site fix (several blocks or files)")):
         numbers["train"][key] = {**tr[name], "pct": round(100 * tr[name]["written"] / tr[name]["tasks"])}
+    # --- the same split from the five agent runs' free-form patches only (paper Section 7.1, scripts/paper/site_split.py)
+    SPL = json.loads((R / "paper/results/site_split.json").read_text())
+    numbers["agentsplit"] = {m: {k: {"written": SPL[m]["all tasks"]["five agent runs only"][g]["written"],
+                                     "tasks": SPL[m]["all tasks"]["five agent runs only"][g]["tasks"],
+                                     "pct": round(SPL[m]["all tasks"]["five agent runs only"][g]["pct"])}
+                                 for k, g in (("single", "single-site"), ("multi", "multi-site"))} for m in ("E4B", "E2B")}
     # --- fine-tuning arms (Table 4): share of correct edits from ft_mechanism.json, tasks written from the records
     for arm, base, run in FT_ARMS:
         w = {}

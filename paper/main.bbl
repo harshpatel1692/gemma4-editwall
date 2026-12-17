@@ -1,9 +1,16 @@
-\begin{thebibliography}{16}
+\begin{thebibliography}{29}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
   \providecommand{\doi}[1]{doi: #1}\else
   \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Aleithan et~al.(2024)Aleithan, Xue, Mohajer, Nnorom, Uddin, and
+  Wang]{aleithan2024swebenchplus}
+Reem Aleithan, Haoran Xue, Mohammad~Mahdi Mohajer, Elijah Nnorom, Gias Uddin,
+  and Song Wang.
+\newblock {SWE-Bench+}: Enhanced coding benchmark for {LLMs}, 2024.
+\newblock arXiv:2410.06992.
 
 \bibitem[Bellam(2026)]{bellam2026structural}
 Saurav Bellam.
@@ -53,16 +60,16 @@ Ryan Ehrlich, Bradley Brown, Jordan Juravsky, Ronald Clark, Christopher R{\'e},
 \bibitem[Gluzdov(2026)]{gluzdov2026kit}
 Gluzdov.
 \newblock Gemma 4 serving and {LoRA} verification kit.
-\newblock Kaggle dataset,
-  \url{https://www.kaggle.com/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit},
-  2026.
+\newblock Kaggle dataset (user dmitriigluzdov), 2026.
+\newblock URL
+  \url{https://www.kaggle.com/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit}.
 
 \bibitem[Henao(2026)]{henao2026budgetfit}
 Henao.
 \newblock Gemma 4 agent: Budget-fit single agent.
-\newblock Kaggle notebook,
-  \url{https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent},
-  2026.
+\newblock Kaggle notebook (user verracodeguacas), 2026.
+\newblock URL
+  \url{https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent}.
 
 \bibitem[Jain et~al.(2025)Jain, Singh, Shetty, Zheng, Sen, and
   Stoica]{jain2025r2egym}
@@ -97,6 +104,15 @@ Myeongsoo Kim, Dingmin Wang, Siwei Cui, Farima Farmahinifarahani, Terry~Yue
   the right code, 2026.
 \newblock arXiv:2603.24631.
 
+\bibitem[Ni et~al.(2023)Ni, Iyer, Radev, Stoyanov, Yih, Wang, and
+  Lin]{ni2023lever}
+Ansong Ni, Srini Iyer, Dragomir Radev, Ves Stoyanov, Wen-tau Yih, Sida~I. Wang,
+  and Xi~Victoria Lin.
+\newblock {LEVER}: Learning to verify language-to-code generation with
+  execution.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
+\newblock arXiv:2302.08468.
+
 \bibitem[Ouyang et~al.(2025)Ouyang, Yu, Ma, Xiao, Zhang, Jia, Han, Zhang, and
   Yu]{ouyang2025repograph}
 Siru Ouyang, Wenhao Yu, Kaixin Ma, Zilin Xiao, Zhihan Zhang, Mengzhao Jia,
@@ -115,6 +131,47 @@ Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr,
 \newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
 \newblock arXiv:2412.21139.
 
+\bibitem[Qi et~al.(2015)Qi, Long, Achour, and Rinard]{qi2015plausibility}
+Zichao Qi, Fan Long, Sara Achour, and Martin Rinard.
+\newblock An analysis of patch plausibility and correctness for
+  generate-and-validate patch generation systems.
+\newblock In \emph{Proceedings of the International Symposium on Software
+  Testing and Analysis (ISSTA)}, pages 24--36, 2015.
+\newblock \doi{10.1145/2771783.2771791}.
+
+\bibitem[Saha et~al.(2019)Saha, Saha, and Prasad]{saha2019hercules}
+Seemanta Saha, Ripon~K. Saha, and Mukul~R. Prasad.
+\newblock Harnessing evolution for multi-hunk program repair.
+\newblock In \emph{IEEE/ACM 41st International Conference on Software
+  Engineering (ICSE)}, pages 13--24, 2019.
+\newblock \doi{10.1109/ICSE.2019.00020}.
+
+\bibitem[Shi et~al.(2022)Shi, Fried, Ghazvininejad, Zettlemoyer, and
+  Wang]{shi2022mbrexec}
+Freda Shi, Daniel Fried, Marjan Ghazvininejad, Luke Zettlemoyer, and Sida~I.
+  Wang.
+\newblock Natural language to code translation with execution.
+\newblock In \emph{Conference on Empirical Methods in Natural Language
+  Processing (EMNLP)}, 2022.
+\newblock arXiv:2204.11454.
+
+\bibitem[Smith et~al.(2015)Smith, Barr, Le~Goues, and Brun]{smith2015cure}
+Edward~K. Smith, Earl~T. Barr, Claire Le~Goues, and Yuriy Brun.
+\newblock Is the cure worse than the disease? {O}verfitting in automated
+  program repair.
+\newblock In \emph{Proceedings of the 10th Joint Meeting on Foundations of
+  Software Engineering (ESEC/FSE)}, pages 532--543, 2015.
+\newblock \doi{10.1145/2786805.2786825}.
+
+\bibitem[Sobreira et~al.(2018)Sobreira, Durieux, Madeiral, Monperrus, and
+  de~Almeida~Maia]{sobreira2018dissection}
+Victor Sobreira, Thomas Durieux, Fernanda Madeiral, Martin Monperrus, and
+  Marcelo de~Almeida~Maia.
+\newblock Dissection of a bug dataset: Anatomy of 395 patches from {Defects4J}.
+\newblock In \emph{IEEE 25th International Conference on Software Analysis,
+  Evolution and Reengineering (SANER)}, pages 130--140, 2018.
+\newblock \doi{10.1109/SANER.2018.8330203}.
+
 \bibitem[Sunkaraneni et~al.(2026)Sunkaraneni, Beneventano, Neumarker, Poggio,
   and Galanti]{sunkaraneni2026amplification}
 Varun Sunkaraneni, Pierfrancesco Beneventano, Riccardo Neumarker, Tomaso
@@ -122,11 +179,62 @@ Varun Sunkaraneni, Pierfrancesco Beneventano, Riccardo Neumarker, Tomaso
 \newblock Inference-time amplification of weak reasoning models, 2026.
 \newblock arXiv:2605.14163.
 
+\bibitem[Wang et~al.(2025)Wang, Li, Song, Xu, Tang, Zhuge,
+  et~al.]{wang2025openhands}
+Xingyao Wang, Boxuan Li, Yufan Song, Frank~F. Xu, Xiangru Tang, Mingchen Zhuge,
+  et~al.
+\newblock {OpenHands}: An open platform for {AI} software developers as
+  generalist agents.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2407.16741.
+
 \bibitem[Xia et~al.(2025)Xia, Deng, Dunn, and Zhang]{xia2025agentless}
 Chunqiu~Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang.
 \newblock Agentless: Demystifying {LLM}-based software engineering agents.
 \newblock In \emph{Proceedings of the ACM International Conference on the
   Foundations of Software Engineering (FSE)}, 2025.
 \newblock arXiv:2407.01489.
+
+\bibitem[Yang et~al.(2024)Yang, Jimenez, Wettig, Lieret, Yao, Narasimhan, and
+  Press]{yang2024sweagent}
+John Yang, Carlos~E. Jimenez, Alexander Wettig, Kilian Lieret, Shunyu Yao,
+  Karthik Narasimhan, and Ofir Press.
+\newblock {SWE-agent}: Agent-computer interfaces enable automated software
+  engineering.
+\newblock In \emph{Advances in Neural Information Processing Systems
+  (NeurIPS)}, 2024.
+\newblock arXiv:2405.15793.
+
+\bibitem[Yang et~al.(2025)Yang, Lieret, Jimenez, Wettig, Khandpur, Zhang,
+  et~al.]{yang2025swesmith}
+John Yang, Kilian Lieret, Carlos~E. Jimenez, Alexander Wettig, Kabir Khandpur,
+  Yanzhe Zhang, et~al.
+\newblock {SWE-smith}: Scaling data for software engineering agents, 2025.
+\newblock arXiv:2504.21798.
+
+\bibitem[Zhang et~al.(2023)Zhang, Yu, Hashimoto, Lewis, Yih, Fried, and
+  Wang]{zhang2023coderreviewer}
+Tianyi Zhang, Tao Yu, Tatsunori~B. Hashimoto, Mike Lewis, Wen-tau Yih, Daniel
+  Fried, and Sida~I. Wang.
+\newblock Coder reviewer reranking for code generation.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
+\newblock arXiv:2211.16490.
+
+\bibitem[Zhang et~al.(2024)Zhang, Ruan, Fan, and
+  Roychoudhury]{zhang2024autocoderover}
+Yuntong Zhang, Haifeng Ruan, Zhiyu Fan, and Abhik Roychoudhury.
+\newblock {AutoCodeRover}: Autonomous program improvement.
+\newblock In \emph{Proceedings of the 33rd ACM SIGSOFT International Symposium
+  on Software Testing and Analysis (ISSTA)}, pages 1592--1604, 2024.
+\newblock \doi{10.1145/3650212.3680384}.
+\newblock arXiv:2404.05427.
+
+\bibitem[Zhong and Su(2015)]{zhong2015realfixes}
+Hao Zhong and Zhendong Su.
+\newblock An empirical study on real bug fixes.
+\newblock In \emph{IEEE/ACM 37th International Conference on Software
+  Engineering (ICSE)}, pages 913--923, 2015.
+\newblock \doi{10.1109/ICSE.2015.101}.
 
 \end{thebibliography}

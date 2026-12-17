@@ -1,0 +1,280 @@
+{
+ "E4B": {
+  "run": "ers_e4b_v6",
+  "all tasks": {
+   "all candidates": {
+    "single-site": {
+     "tasks": 49,
+     "written": 28,
+     "pct": 57.1
+    },
+    "multi-site": {
+     "tasks": 51,
+     "written": 9,
+     "pct": 17.6
+    },
+    "multi-file": {
+     "tasks": 26,
+     "written": 5,
+     "pct": 19.2
+    },
+    "single-file, several blocks": {
+     "tasks": 25,
+     "written": 4,
+     "pct": 16.0
+    }
+   },
+   "five agent runs only": {
+    "single-site": {
+     "tasks": 49,
+     "written": 25,
+     "pct": 51.0
+    },
+    "multi-site": {
+     "tasks": 51,
+     "written": 8,
+     "pct": 15.7
+    },
+    "multi-file": {
+     "tasks": 26,
+     "written": 5,
+     "pct": 19.2
+    },
+    "single-file, several blocks": {
+     "tasks": 25,
+     "written": 3,
+     "pct": 12.0
+    }
+   },
+   "resampled edits only": {
+    "single-site": {
+     "tasks": 49,
+     "written": 26,
+     "pct": 53.1
+    },
+    "multi-site": {
+     "tasks": 51,
+     "written": 7,
+     "pct": 13.7
+    },
+    "multi-file": {
+     "tasks": 26,
+     "written": 4,
+     "pct": 15.4
+    },
+    "single-file, several blocks": {
+     "tasks": 25,
+     "written": 3,
+     "pct": 12.0
+    }
+   }
+  },
+  "not leak-flagged": {
+   "all candidates": {
+    "single-site": {
+     "tasks": 30,
+     "written": 16,
+     "pct": 53.3
+    },
+    "multi-site": {
+     "tasks": 25,
+     "written": 4,
+     "pct": 16.0
+    },
+    "multi-file": {
+     "tasks": 15,
+     "written": 1,
+     "pct": 6.7
+    },
+    "single-file, several blocks": {
+     "tasks": 10,
+     "written": 3,
+     "pct": 30.0
+    }
+   },
+   "five agent runs only": {
+    "single-site": {
+     "tasks": 30,
+     "written": 14,
+     "pct": 46.7
+    },
+    "multi-site": {
+     "tasks": 25,
+     "written": 3,
+     "pct": 12.0
+    },
+    "multi-file": {
+     "tasks": 15,
+     "written": 1,
+     "pct": 6.7
+    },
+    "single-file, several blocks": {
+     "tasks": 10,
+     "written": 2,
+     "pct": 20.0
+    }
+   },
+   "resampled edits only": {
+    "single-site": {
+     "tasks": 30,
+     "written": 15,
+     "pct": 50.0
+    },
+    "multi-site": {
+     "tasks": 25,
+     "written": 3,
+     "pct": 12.0
+    },
+    "multi-file": {
+     "tasks": 15,
+     "written": 1,
+     "pct": 6.7
+    },
+    "single-file, several blocks": {
+     "tasks": 10,
+     "written": 2,
+     "pct": 20.0
+    }
+   }
+  }
+ },
+ "E2B": {
+  "run": "ers_e2b_v7",
+  "all tasks": {
+   "all candidates": {
+    "single-site": {
+     "tasks": 49,
+     "written": 26,
+     "pct": 53.1
+    },
+    "multi-site": {
+     "tasks": 51,
+     "written": 5,
+     "pct": 9.8
+    },
+    "multi-file": {
+     "tasks": 26,
+     "written": 4,
+     "pct": 15.4
+    },
+    "single-file, several blocks": {
+     "tasks": 25,
+     "written": 1,
+     "pct": 4.0
+    }
+   },
+   "five agent runs only": {
+    "single-site": {
+     "tasks": 49,
+     "written": 15,
+     "pct": 30.6
+    },
+    "multi-site": {
+     "tasks": 51,
+     "written": 2,
+     "pct": 3.9
+    },
+    "multi-file": {
+     "tasks": 26,
+     "written": 2,
+     "pct": 7.7
+    },
+    "single-file, several blocks": {
+     "tasks": 25,
+     "written": 0,
+     "pct": 0.0
+    }
+   },
+   "resampled edits only": {
+    "single-site": {
+     "tasks": 49,
+     "written": 23,
+     "pct": 46.9
+    },
+    "multi-site": {
+     "tasks": 51,
+     "written": 4,
+     "pct": 7.8
+    },
+    "multi-file": {
+     "tasks": 26,
+     "written": 3,
+     "pct": 11.5
+    },
+    "single-file, several blocks": {
+     "tasks": 25,
+     "written": 1,
+     "pct": 4.0
+    }
+   }
+  },
+  "not leak-flagged": {
+   "all candidates": {
+    "single-site": {
+     "tasks": 30,
+     "written": 15,
+     "pct": 50.0
+    },
+    "multi-site": {
+     "tasks": 25,
+     "written": 1,
+     "pct": 4.0
+    },
+    "multi-file": {
+     "tasks": 15,
+     "written": 1,
+     "pct": 6.7
+    },
+    "single-file, several blocks": {
+     "tasks": 10,
+     "written": 0,
+     "pct": 0.0
+    }
+   },
+   "five agent runs only": {
+    "single-site": {
+     "tasks": 30,
+     "written": 7,
+     "pct": 23.3
+    },
+    "multi-site": {
+     "tasks": 25,
+     "written": 1,
+     "pct": 4.0
+    },
+    "multi-file": {
+     "tasks": 15,
+     "written": 1,
+     "pct": 6.7
+    },
+    "single-file, several blocks": {
+     "tasks": 10,
+     "written": 0,
+     "pct": 0.0
+    }
+   },
+   "resampled edits only": {
+    "single-site": {
+     "tasks": 30,
+     "written": 14,
+     "pct": 46.7
+    },
+    "multi-site": {
+     "tasks": 25,
+     "written": 0,
+     "pct": 0.0
+    },
+    "multi-file": {
+     "tasks": 15,
+     "written": 0,
+     "pct": 0.0
+    },
+    "single-file, several blocks": {
+     "tasks": 10,
+     "written": 0,
+     "pct": 0.0
+    }
+   }
+  }
+ }
+}

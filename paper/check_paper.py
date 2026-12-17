@@ -119,10 +119,10 @@ checks = [
     f"8 E4B samples include a correct edit on {RF['E4B']['reference_site']} of {RF['E4B']['tasks']} tasks, against {RF['E4B']['agent_site']} where the agent edited (E2B: {RF['E2B']['reference_site']} against {RF['E2B']['agent_site']} of {RF['E2B']['tasks']})",
     f"lifts E4B from {P['ers_e4b_v6']['full']['agent']} to {P['ers_e4b_v6']['full']['picked']} tasks, none lost ({P['ers_e4b_v6']['resampled_only']['picked']} without other agent runs)",
     f"of {S['E2B'][single]['tasks']} single-site (one-block) fixes it writes {S['E2B'][single]['written']} against E4B's {S['E4B'][single]['written']} but picks {S['E2B'][single]['picked']} against {S['E4B'][single]['picked']}",
-    f"E4B writes a correct fix for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% of single-site tasks but {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}% of multi-site ones, a split that recurs on {TR['all']['tasks']} further tasks",
+    f"E4B writes a correct fix for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% of single-site tasks but {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}% of multi-site ones; most resampled candidates edit one region, but the agents' own free-form patches show the same split, and it recurs on {TR['all']['tasks']} further tasks",
     f"We release {RUN['tasks']['n']} execution-verified tasks, {B['counts']['distinct_patches']:,} graded candidate patches",
     # ---- introduction, figure 1
-    f"single-site fixes are written for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% (E4B) of tasks, multi-site fixes for {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}%; the split recurs on {TR['all']['tasks']} training tasks",
+    f"single-site fixes are written for {pct(S['E4B'][single]['written'], S['E4B'][single]['tasks'])}% (E4B) of tasks, multi-site fixes for {pct(S['E4B'][multi]['written'], S['E4B'][multi]['tasks'])}%; the split holds for the agents' own unconstrained patches and on tasks without a leak flag, and recurs on {TR['all']['tasks']} training tasks",
     f"E2B's selection gain is net ({P['ers_e2b_v7']['full']['gained']} gained, {P['ers_e2b_v7']['full']['lost']} lost)",
     # ---- section 3: pool
     f"From {pt['candidates_all']:,} merged pull requests in {len(PF['funnel'])} permissively licensed Python libraries",
@@ -155,22 +155,22 @@ checks = [
     + ", ".join(f"{pct(rsz['E4B'][t]['site_overlaps'], rsz['E4B'][t]['tasks'])}%" for t in thirds[:2]) + f" and {pct(rsz['E4B'][thirds[2]]['site_overlaps'], rsz['E4B'][thirds[2]]['tasks'])}% of tasks, and E2B's on "
     + ", ".join(f"{pct(rsz['E2B'][t]['site_overlaps'], rsz['E2B'][t]['tasks'])}%" for t in thirds[:2]) + f" and {pct(rsz['E2B'][thirds[2]]['site_overlaps'], rsz['E2B'][thirds[2]]['tasks'])}%",
     *[f"{t.split()[0]} & {rsz['E4B'][t]['tasks']} & {rsz['E4B'][t]['median_files']} & {rsz['E4B'][t]['site_overlaps']} ({pct(rsz['E4B'][t]['site_overlaps'], rsz['E4B'][t]['tasks'])}%) & {rsz['E4B'][t]['written']} & {rsz['E2B'][t]['site_overlaps']} ({pct(rsz['E2B'][t]['site_overlaps'], rsz['E2B'][t]['tasks'])}%) & {rsz['E2B'][t]['written']}\\\\" for t in thirds],
-    f"from {RF['E4B']['agent_site']} to {RF['E4B']['reference_site']} of {RF['E4B']['tasks']} for E4B ({100 - RF['E4B']['tasks']} tomlkit tasks not graded) and from {RF['E2B']['agent_site']} to {RF['E2B']['reference_site']} of {RF['E2B']['tasks']} for E2B",
+    f"from {RF['E4B']['agent_site']} to {RF['E4B']['reference_site']} of {RF['E4B']['tasks']} for E4B ({100 - RF['E4B']['tasks']} tomlkit tasks were not graded in that run) and from {RF['E2B']['agent_site']} to {RF['E2B']['reference_site']} of {RF['E2B']['tasks']} for E2B",
     f"a correct edit on {RF['E4B']['missed']['reference_site']} of {RF['E4B']['missed']['tasks']} tasks for E4B and {RF['E2B']['missed']['reference_site']} of {RF['E2B']['missed']['tasks']} for E2B (agent's site: {RF['E4B']['missed']['agent_site']} and {RF['E2B']['missed']['agent_site']})",
     f"(E4B {RF['E4B']['overlapped']['agent_site']} to {RF['E4B']['overlapped']['reference_site']} of {RF['E4B']['overlapped']['tasks']}; E2B {RF['E2B']['overlapped']['agent_site']} to {RF['E2B']['overlapped']['reference_site']} of {RF['E2B']['overlapped']['tasks']})",
     f"The share of correct edits moves from {RF['E4B']['per_edit_agent_site']}% to {RF['E4B']['per_edit_reference_site']}% (E4B) and from {RF['E2B']['per_edit_agent_site']}% to {RF['E2B']['per_edit_reference_site']}% (E2B)",
     *[f"{m} & {RF[m]['tasks']} & {RF[m]['agent_site']} & {RF[m]['reference_site']} & {RF[m]['overlapped']['tasks']}: {RF[m]['overlapped']['agent_site']} \\to {RF[m]['overlapped']['reference_site']} & {RF[m]['missed']['tasks']}: {RF[m]['missed']['agent_site']} \\to {RF[m]['missed']['reference_site']}\\\\" for m in ("E4B", "E2B")],
     f"{pct(RF['E4B']['tasks'] - RF['E4B']['reference_site'], RF['E4B']['tasks'])}% (E4B) and {pct(RF['E2B']['tasks'] - RF['E2B']['reference_site'], RF['E2B']['tasks'])}% (E2B) of tasks still get no correct edit",
-    f"moves E4B from {AG['runs']['e4b_bf']['resolved']} to {AG['runs']['e4b_loc']['resolved']} resolved tasks and E2B from {AG['runs']['e2b_bf']['resolved']} to {AG['runs']['e2b_loc']['resolved']}, within run-to-run variation (paired p = {AG['runs']['e4b_loc']['paired']['p']:.2f} and {AG['runs']['e2b_loc']['paired']['p']:.2f})",
-    f"moves the share of correct edits from {GS['e4b']['without']}% to {GS['e4b']['with']}% (E4B) and from {GS['e2b']['without']}% to {GS['e2b']['with']}% (E2B)",
+    f"moves E4B from {AG['runs']['e4b_bf']['resolved']} to {AG['runs']['e4b_loc']['resolved']} resolved tasks (+{AG['runs']['e4b_loc']['paired']['only_run']}/-{AG['runs']['e4b_loc']['paired']['only_base']}, paired p = {AG['runs']['e4b_loc']['paired']['p']:.2f}) and E2B from {AG['runs']['e2b_bf']['resolved']} to {AG['runs']['e2b_loc']['resolved']} (+{AG['runs']['e2b_loc']['paired']['only_run']}/-{AG['runs']['e2b_loc']['paired']['only_base']}, p = {AG['runs']['e2b_loc']['paired']['p']:.2f}): no detectable change at n = 100",
+    f"moves the share of correct first-round edits from {GS['e4b']['without']}% to {GS['e4b']['with']}% (E4B) and from {GS['e2b']['without']}% to {GS['e2b']['with']}% (E2B)",
     f"and {float(GA[8][2].rstrip('%')):.0f}% of ``calls'' edges are class-membership links",
     # ---- section 6: pick (Table 2 and text)
     f"Agent's patch & 1 & {e2['agent']} / {e2['agent']} & {e4['agent']} / {e4['agent']}\\\\",
-    f"+ 24 resampled edits (E4B: 28) & {round(P['ers_e2b_v4']['resampled_only']['cands_per_task'])}--{round(P['ers_e4b_v4']['resampled_only']['cands_per_task'])} & {pair(P['ers_e2b_v4']['resampled_only'])} & {pair(P['ers_e4b_v4']['resampled_only'])}\\\\",
-    f"Five agent runs' patches, no resampled edit & {round(P['ers_e2b_v4']['agent_runs_only']['cands_per_task'])}--{round(P['ers_e4b_v4']['agent_runs_only']['cands_per_task'])} & {pair(P['ers_e2b_v4']['agent_runs_only'])} & {pair(P['ers_e4b_v4']['agent_runs_only'])}\\\\",
-    f"A: 24--28 resampled edits + five agent runs & {round(P['ers_e2b_v4']['full']['cands_per_task'])}--{round(P['ers_e4b_v4']['full']['cands_per_task'])} & {pair(P['ers_e2b_v4']['full'])} & {pair(P['ers_e4b_v4']['full'])}\\\\",
-    f"{P['ers_e2b_v6']['tests_per_task']:.0f}--{P['ers_e4b_v6']['tests_per_task']:.0f} tests & {round(P['ers_e2b_v6']['full']['cands_per_task'])}--{round(P['ers_e4b_v6']['full']['cands_per_task'])} & {pair(P['ers_e2b_v6']['full'])} & {pair(P['ers_e4b_v6']['full'])}\\\\",
-    f"B without other agent runs & {round(P['ers_e2b_v6']['resampled_only']['cands_per_task'])}--{round(P['ers_e4b_v6']['resampled_only']['cands_per_task'])} & {pair(P['ers_e2b_v6']['resampled_only'])} & {pair(P['ers_e4b_v6']['resampled_only'])}\\\\",
+    f"+ 24 resampled edits (E4B: 28) & {round(P['ers_e2b_v4']['resampled_only']['cands_per_task'])} / {round(P['ers_e4b_v4']['resampled_only']['cands_per_task'])} & {pair(P['ers_e2b_v4']['resampled_only'])} & {pair(P['ers_e4b_v4']['resampled_only'])}\\\\",
+    f"Five agent runs' patches, no resampled edit & {round(P['ers_e2b_v4']['agent_runs_only']['cands_per_task'])} / {round(P['ers_e4b_v4']['agent_runs_only']['cands_per_task'])} & {pair(P['ers_e2b_v4']['agent_runs_only'])} & {pair(P['ers_e4b_v4']['agent_runs_only'])}\\\\",
+    f"A: 24--28 resampled edits + five agent runs & {round(P['ers_e2b_v4']['full']['cands_per_task'])} / {round(P['ers_e4b_v4']['full']['cands_per_task'])} & {pair(P['ers_e2b_v4']['full'])} & {pair(P['ers_e4b_v4']['full'])}\\\\",
+    f"{P['ers_e2b_v6']['tests_per_task']:.0f}--{P['ers_e4b_v6']['tests_per_task']:.0f} tests & {round(P['ers_e2b_v6']['full']['cands_per_task'])} / {round(P['ers_e4b_v6']['full']['cands_per_task'])} & {pair(P['ers_e2b_v6']['full'])} & {pair(P['ers_e4b_v6']['full'])}\\\\",
+    f"B without other agent runs & {round(P['ers_e2b_v6']['resampled_only']['cands_per_task'])} / {round(P['ers_e4b_v6']['resampled_only']['cands_per_task'])} & {pair(P['ers_e2b_v6']['resampled_only'])} & {pair(P['ers_e4b_v6']['resampled_only'])}\\\\",
     f"C: B + 8 whole-file edits & {round(P['ers_e2b_v7']['full']['cands_per_task'])} & {pair(P['ers_e2b_v7']['full'])} & not run\\\\",
     f"resampled edits alone give {gl(P['ers_e2b_v4']['resampled_only'])} on E2B and {gl(P['ers_e4b_v4']['resampled_only'])} on E4B; five agent runs' patches alone {gl(P['ers_e2b_v4']['agent_runs_only'])} and {gl(P['ers_e4b_v4']['agent_runs_only'])}; both together (pool A) {gl(P['ers_e2b_v4']['full'])} and {gl(P['ers_e4b_v4']['full'])} (p < 0.05 except {gl(P['ers_e4b_v4']['resampled_only'])})"
     if all(P[r][k]["p"] < 0.05 for r in ("ers_e2b_v4", "ers_e4b_v4") for k in ("full", "agent_runs_only")) and P["ers_e2b_v4"]["resampled_only"]["p"] < 0.05 <= P["ers_e4b_v4"]["resampled_only"]["p"] else "P-VALUE CLAIM FAILS",
@@ -196,7 +196,8 @@ checks = [
     f"(E4B solves {S['E4B'][single]['agent']} and {S['E4B'][multi]['agent']}; E2B {S['E2B'][single]['agent']} and {S['E2B'][multi]['agent']})",
     *[struct_row(m, lab, key) for m in ("E4B", "E2B") for lab, key in (("single-site", single), ("multi-site", multi), ("at most 10 changed lines", bins[0]), ("11--40 changed lines", bins[1]), ("more than 40 changed lines", bins[2]))],
     f"E4B writes a correct edit for {TR[single]['written']} of {TR[single]['tasks']} single-site tasks ({pct(TR[single]['written'], TR[single]['tasks'])}%) and {TR[multi]['written']} of {TR[multi]['tasks']} multi-site tasks ({pct(TR[multi]['written'], TR[multi]['tasks'])}%); by size, {TR[bins[0]]['written']} of {TR[bins[0]]['tasks']} tasks with at most 10 changed lines ({pct(TR[bins[0]]['written'], TR[bins[0]]['tasks'])}%), {TR[bins[1]]['written']} of {TR[bins[1]]['tasks']} with 11--40 ({pct(TR[bins[1]]['written'], TR[bins[1]]['tasks'])}%) and {TR[bins[2]]['written']} of {TR[bins[2]]['tasks']} with more than 40 ({pct(TR[bins[2]]['written'], TR[bins[2]]['tasks'])}%)",
-    f"(E4B: {RV['revised']}% of edits correct against {RV['fresh']}%)",
+    f"(E4B agent-site run: {RV['revised']}% of revised edits correct against {RV['fresh']}% of fresh second-round edits)",
+    f"Base shares without reasoning differ by about one point across runs and edit rounds ({min(RV['fresh'], GS['e4b']['without'], RF['E4B']['per_edit_agent_site'], FR['ers_e4b_ft_base_nothink']['correct_pct_of_sampled'])}--{max(RV['fresh'], GS['e4b']['without'], RF['E4B']['per_edit_agent_site'], FR['ers_e4b_ft_base_nothink']['correct_pct_of_sampled'])}%)",
     f"reasoning raises the share of correct edits from {FR['ers_e4b_ft_base_nothink']['correct_pct_of_sampled']}% to {FR['ers_e4b_ft_base_think']['correct_pct_of_sampled']}%",
     f"add three written tasks for E2B ({P['ers_e2b_v6']['full']['oracle']} to {P['ers_e2b_v7']['full']['oracle']}) and one picked task ({P['ers_e2b_v6']['full']['picked']} to {P['ers_e2b_v7']['full']['picked']})"
     if P["ers_e2b_v7"]["full"]["oracle"] - P["ers_e2b_v6"]["full"]["oracle"] == 3 and P["ers_e2b_v7"]["full"]["picked"] - P["ers_e2b_v6"]["full"]["picked"] == 1 else "POOL C CLAIM FAILS",
@@ -222,7 +223,7 @@ checks = [
     # ---- discussion, limitations
     f"returns {P['ers_e4b_v4']['resampled_only']['gained']} to {P['ers_e2b_v4']['resampled_only']['gained']} tasks, adding four more agent runs {min(NET)} to {max(NET)}",
     f"(26 against 28)" if (S["E2B"][single]["written"], S["E4B"][single]["written"]) == (26, 28) else "SINGLE-SITE CLAIM FAILS",
-    f"(median {round(RS['test_split']['median_files'] + 0.01)} source files, against {RS['competition_public']['median_files']} for the competition's public tasks)",
+    f"(median {RS['test_split']['median_files']} source files, against {RS['competition_public']['median_files']} for the competition's public tasks)",
     f"({100 - P['ers_e2b_v4']['full']['oracle']} tasks fell to {100 - P['ers_e2b_v7']['full']['oracle']} as E2B's pool grew)",
     f"({L['results']['e2b_flagged']['n']} tasks: E2B +{L['results']['e2b_flagged']['gained']} on pool A; the other {L['results']['e2b_unflagged']['n']}: +{L['results']['e2b_unflagged']['gained']})",
     # ---- availability, appendix D.5
@@ -241,7 +242,7 @@ checks = [
     f"(608 snapshots)" if sum(gc.values()) == pt["gold_fails"] == 608 else "GOLD-FAIL TOTAL FAILS",
     *[f"& {v}\\\\" for v in gc.values()],
     *[f"& {SP[k]['keep']} & {SP[k]['gold_fails']} & {SP[k]['passes_without_fix']}\\\\" for k in ("V1 stale wheel cache", "V2 public wheels, fresh cache", "V3 per-repo wheels")],
-    f"& +{SP['V4 repair (+python-multipart, Flask/Werkzeug pins)']['keep']} & {SP['V4 repair (+python-multipart, Flask/Werkzeug pins)']['gold_fails']} & 0\\\\",
+    f"& +{SP['V4 repair (+python-multipart, Flask/Werkzeug pins)']['keep']} of {SP['V4 repair (+python-multipart, Flask/Werkzeug pins)']['keep'] + SP['V4 repair (+python-multipart, Flask/Werkzeug pins)']['gold_fails']} & {SP['V4 repair (+python-multipart, Flask/Werkzeug pins)']['gold_fails']} & 0\\\\",
     f"Final: Docker-sound {SP['docker_sound']}; subprocess-sound {SP['subprocess_sound']}; in both {SP['overlap']}.",
     f"39 tasks verify; with the public wheels and a fresh cache, 12 (36 pass" if (SP["V1 stale wheel cache"]["keep"], SP["V2 public wheels, fresh cache"]["keep"], SP["V2 public wheels, fresh cache"]["passes_without_fix"]) == (39, 12, 36) else "PUBLIC FUNNEL FAILS",
     f"test extras added), {SP['V3 per-repo wheels']['keep']}; a targeted repair of 25 remaining failures adds {SP['V4 repair (+python-multipart, Flask/Werkzeug pins)']['keep']}, for {SP['docker_sound']} Docker-sound tasks",
@@ -338,6 +339,46 @@ checks += [
     f"E4B writes {CI['E4B']['written_pct_single_site']['point']}% {iv(CI['E4B']['written_pct_single_site'])} of single-site and {CI['E4B']['written_pct_multi_site']['point']}% {iv(CI['E4B']['written_pct_multi_site'])} of multi-site tasks, a difference of {iv(CI['E4B']['written_pct_difference'])} points that excludes zero, as it does for E2B ({CI['E2B']['written_pct_single_site']['point']}% {iv(CI['E2B']['written_pct_single_site'])} against {CI['E2B']['written_pct_multi_site']['point']}% {iv(CI['E2B']['written_pct_multi_site'])}; difference {iv(CI['E2B']['written_pct_difference'])})"
     if all(CI[m]["written_pct_difference"]["ci95"][0] > 0 for m in ("E4B", "E2B")) else "CI EXCLUDES-ZERO CLAIM FAILS",
     f"(E4B's {CI['E4B']['budget']['added_by_selection']['point']} tasks added by selection: {iv(CI['E4B']['budget']['added_by_selection'])})",
+]
+# ---- review round: site split by candidate source (results/site_split.json) and other new statements
+SSJ = J("site_split")
+def ss(m, sub_, src, kind):
+    d = SSJ[m][sub_][src][kind]; return d
+def ssf(m, sub_, src, kind):
+    d = ss(m, sub_, src, kind); return f"{d['written']}/{d['tasks']} ({d['pct']}%)"
+def ssn(m, sub_, src, kind):
+    d = ss(m, sub_, src, kind); return f"{d['written']}/{d['tasks']}"
+def ss_row(m, label, sub_, src):
+    return (f"& {label} & {ssf(m, sub_, src, 'single-site')} & {ssf(m, sub_, src, 'multi-site')} & {ssn(m, sub_, src, 'multi-file')} & "
+            f"{ssn(m, sub_, src, 'single-file, several blocks')}\\\\")
+def ss_txt(m, sub_, src, kind):
+    d = ss(m, sub_, src, kind); return f"{d['written']} of {d['tasks']}"
+AT, NL = "all tasks", "not leak-flagged"
+SR, MR, A_, AR, RE = "single-site", "multi-site", "all candidates", "five agent runs only", "resampled edits only"
+checks += [
+    "SITE SPLIT/BUDGET MISMATCH" if any((ss(m, AT, A_, SR)["written"], ss(m, AT, A_, MR)["written"]) != (S[m][single]["written"], S[m][multi]["written"]) for m in ("E4B", "E2B"))
+    or any(ss(m, NL, A_, SR)["tasks"] + ss(m, NL, A_, MR)["tasks"] != L["results"]["e2b_unflagged"]["n"] for m in ("E4B", "E2B")) else "\\label{tab:sitesplit}",
+    *[ss_row(m, lab, sub_, src).replace("& ", (m + " & ") if lab == "all" else "& ", 1) for m in ("E4B", "E2B") for lab, sub_, src in
+      (("all", AT, A_), ("five agent runs", AT, AR), ("resampled edits", AT, RE), ("all, not leak-flagged", NL, A_))],
+    f"The patches of the five agent runs, which can touch any file and any number of places, show the same split: E4B writes {ss_txt('E4B', AT, AR, SR)} single-site tasks ({ss('E4B', AT, AR, SR)['pct']}%) against {ss_txt('E4B', AT, AR, MR)} multi-site tasks ({ss('E4B', AT, AR, MR)['pct']}%), E2B {ss_txt('E2B', AT, AR, SR)} ({ss('E2B', AT, AR, SR)['pct']}%) against {ss_txt('E2B', AT, AR, MR)} ({ss('E2B', AT, AR, MR)['pct']}%)",
+    f"The resampled edits alone give {ss_txt('E4B', AT, RE, SR)} ({ss('E4B', AT, RE, SR)['pct']}%) against {ss_txt('E4B', AT, RE, MR)} ({ss('E4B', AT, RE, MR)['pct']}%) for E4B and {ss_txt('E2B', AT, RE, SR)} ({ss('E2B', AT, RE, SR)['pct']}%) against {ss_txt('E2B', AT, RE, MR)} ({ss('E2B', AT, RE, MR)['pct']}%) for E2B",
+    f"with all candidates, E4B writes {ss_txt('E4B', AT, A_, 'multi-file')} multi-file and {ss_txt('E4B', AT, A_, 'single-file, several blocks')} single-file multi-block tasks, E2B {ss_txt('E2B', AT, A_, 'multi-file')} and {ss_txt('E2B', AT, A_, 'single-file, several blocks')}",
+    f"On the {L['results']['e2b_unflagged']['n']} tasks whose statement was not leak-flagged (\\cref{{app:runs}}), the split remains: {ss_txt('E4B', NL, A_, SR)} ({ss('E4B', NL, A_, SR)['pct']}%) against {ss_txt('E4B', NL, A_, MR)} ({ss('E4B', NL, A_, MR)['pct']}%) for E4B, and {ss_txt('E2B', NL, A_, SR)} ({ss('E2B', NL, A_, SR)['pct']}%) against {ss_txt('E2B', NL, A_, MR)} ({ss('E2B', NL, A_, MR)['pct']}%) for E2B",
+    # find: net rescue, reference-site gain vs selection gain (E2B)
+    f"a net rescue of {RF['E4B']['missed']['reference_site'] - RF['E4B']['missed']['agent_site']} and {RF['E2B']['missed']['reference_site'] - RF['E2B']['missed']['agent_site']} tasks",
+    f"For E2B the net gain at the reference site (+{RF['E2B']['reference_site'] - RF['E2B']['agent_site']} tasks) is as large as the net gain from selection on pool C (+{P['ers_e2b_v7']['full']['gained'] - P['ers_e2b_v7']['full']['lost']})",
+    f"Selection can also lose an agent-solved task (one E2B task)" if (P["ers_e2b_v7"]["full"]["lost"], P["ers_e4b_v6"]["full"]["lost"]) == (1, 0) else "LOST-TASK CLAIM FAILS",
+    f"E4B's agent count is {P['ers_e4b_v6']['full']['agent']}, not the {AG['runs']['e4b_bf']['resolved']} of its baseline run",
+    # pools: E4B pool A tests 10 = 8 + 2 reasoning-sample tests
+    f"hence 28 edits and {P['ers_e4b_v4']['tests_per_task']:.0f} tests" if P["ers_e4b_v4"]["tests_per_task"] == P["ers_e2b_v4"]["tests_per_task"] + 2 else "POOL A TEST COUNT FAILS",
+    # repeats
+    "two agent configurations per model (the baseline and temperature 1.0) were repeated with a second seed" if all(r in RUN["agent_resolved"] for r in ("e4b_bf_s2", "e4b_t1_s2", "e2b_bf_s2", "e2b_t1_s2")) and sum(r.endswith("_s2") for r in RUN["agent_resolved"]) == 4 else "REPEAT CLAIM FAILS",
+    # learned selector, transfer result named
+    f"Trained on E2B's candidates, the selector picks {LS['E4B']['learned_transfer_from_E2B']} on E4B, one more than CodeT" if LS["E4B"]["learned_transfer_from_E2B"] == LS["E4B"]["codet"] + 1 else "TRANSFER CLAIM FAILS",
+    # figure 2 caption
+    f"Building the task pool: {pt['candidates_all']:,} mined pull requests, {pt['built']:,} built snapshots, {pt['kept_stage4']} verified on the first pass, {pt['kept_final']} after one automatic environment-repair pass",
+    # DPO last epoch served although epoch 2 had the best held-out accuracy
+    "the adapter after the last epoch was served rather than the one with the best held-out accuracy" if float(acc2) > float(acc3) else "DPO EPOCH CLAIM FAILS",
 ]
 bad = [c for c in checks if c not in T]
 for c in bad:
