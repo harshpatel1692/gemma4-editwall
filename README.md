@@ -42,6 +42,9 @@ make reproduce   # the error budget, Tables 2-4, all Section 5-8 numbers, Figure
 make test        # 452 unit tests on CPU
 ```
 
+Without `make`: `python scripts/download_data.py`, `python scripts/reproduce.py`, `python -m pytest tests/paper`
+(each Makefile target is one command; see `Makefile`).
+
 Every number in the paper is checked against the result files by `make check`. What needs more than a CPU:
 
 | tier | what | needs | how |

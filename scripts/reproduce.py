@@ -13,7 +13,7 @@ REPO = Path(__file__).resolve().parents[1]
 def find_data():
     """The data root (tasks.jsonl, results/): $DATA, else ./data (make data), else a Kaggle input mount."""
     if os.environ.get("DATA"):
-        return Path(os.environ["DATA"])
+        return Path(os.environ["DATA"]).resolve()
     if (REPO / "data/tasks.jsonl").exists():
         return REPO / "data"
     hits = sorted(Path("/kaggle/input").glob("**/tasks.jsonl"), key=lambda p: len(p.parts)) if Path("/kaggle/input").exists() else []
