@@ -1,0 +1,2 @@
+12b_bf gemma-4-12b-it-qat-w4a16-ct pool100 2 --no-graph-tools
+12b_loc gemma-4-12b-it-qat-w4a16-ct pool100 2 --no-graph-tools --locate

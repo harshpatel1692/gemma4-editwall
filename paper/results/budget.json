@@ -1,0 +1,565 @@
+{
+ "pools": {
+  "ers_e2b_v4": {
+   "model": "E2B",
+   "pool": "A",
+   "full": {
+    "n": 100,
+    "agent": 8,
+    "picked": 18,
+    "gained": 10,
+    "lost": 0,
+    "p": 0.002,
+    "oracle": 24,
+    "cands_per_task": 19.1
+   },
+   "resampled_only": {
+    "n": 100,
+    "agent": 8,
+    "picked": 14,
+    "gained": 6,
+    "lost": 0,
+    "p": 0.0312,
+    "oracle": 19,
+    "cands_per_task": 17.0
+   },
+   "agent_runs_only": {
+    "n": 100,
+    "agent": 8,
+    "picked": 16,
+    "gained": 8,
+    "lost": 0,
+    "p": 0.0078,
+    "oracle": 17,
+    "cands_per_task": 2.8
+   },
+   "tasks_with_valid_test": 13,
+   "tests_per_task": 8
+  },
+  "ers_e2b_v6": {
+   "model": "E2B",
+   "pool": "B",
+   "full": {
+    "n": 100,
+    "agent": 8,
+    "picked": 15,
+    "gained": 8,
+    "lost": 1,
+    "p": 0.0391,
+    "oracle": 28,
+    "cands_per_task": 40.2
+   },
+   "resampled_only": {
+    "n": 100,
+    "agent": 8,
+    "picked": 13,
+    "gained": 6,
+    "lost": 1,
+    "p": 0.125,
+    "oracle": 24,
+    "cands_per_task": 38.1
+   },
+   "agent_runs_only": {
+    "n": 100,
+    "agent": 8,
+    "picked": 16,
+    "gained": 8,
+    "lost": 0,
+    "p": 0.0078,
+    "oracle": 17,
+    "cands_per_task": 2.8
+   },
+   "tasks_with_valid_test": 27,
+   "tests_per_task": 32
+  },
+  "ers_e2b_v7": {
+   "model": "E2B",
+   "pool": "C",
+   "full": {
+    "n": 100,
+    "agent": 8,
+    "picked": 16,
+    "gained": 9,
+    "lost": 1,
+    "p": 0.0215,
+    "oracle": 31,
+    "cands_per_task": 46.4
+   },
+   "resampled_only": {
+    "n": 100,
+    "agent": 8,
+    "picked": 14,
+    "gained": 7,
+    "lost": 1,
+    "p": 0.0703,
+    "oracle": 27,
+    "cands_per_task": 44.3
+   },
+   "agent_runs_only": {
+    "n": 100,
+    "agent": 8,
+    "picked": 16,
+    "gained": 8,
+    "lost": 0,
+    "p": 0.0078,
+    "oracle": 17,
+    "cands_per_task": 2.8
+   },
+   "tasks_with_valid_test": 27,
+   "tests_per_task": 32
+  },
+  "ers_e4b_v4": {
+   "model": "E4B",
+   "pool": "A",
+   "full": {
+    "n": 100,
+    "agent": 23,
+    "picked": 29,
+    "gained": 6,
+    "lost": 0,
+    "p": 0.0312,
+    "oracle": 35,
+    "cands_per_task": 28.8
+   },
+   "resampled_only": {
+    "n": 100,
+    "agent": 23,
+    "picked": 26,
+    "gained": 3,
+    "lost": 0,
+    "p": 0.25,
+    "oracle": 31,
+    "cands_per_task": 25.8
+   },
+   "agent_runs_only": {
+    "n": 100,
+    "agent": 23,
+    "picked": 29,
+    "gained": 6,
+    "lost": 0,
+    "p": 0.0312,
+    "oracle": 33,
+    "cands_per_task": 3.9
+   },
+   "tasks_with_valid_test": 29,
+   "tests_per_task": 10.0
+  },
+  "ers_e4b_v6": {
+   "model": "E4B",
+   "pool": "B",
+   "full": {
+    "n": 100,
+    "agent": 23,
+    "picked": 30,
+    "gained": 7,
+    "lost": 0,
+    "p": 0.0156,
+    "oracle": 37,
+    "cands_per_task": 51.4
+   },
+   "resampled_only": {
+    "n": 100,
+    "agent": 23,
+    "picked": 29,
+    "gained": 6,
+    "lost": 0,
+    "p": 0.0312,
+    "oracle": 35,
+    "cands_per_task": 48.4
+   },
+   "agent_runs_only": {
+    "n": 100,
+    "agent": 23,
+    "picked": 30,
+    "gained": 7,
+    "lost": 0,
+    "p": 0.0156,
+    "oracle": 33,
+    "cands_per_task": 3.9
+   },
+   "tasks_with_valid_test": 48,
+   "tests_per_task": 34.0
+  }
+ },
+ "structure": {
+  "E4B": {
+   "all": {
+    "tasks": 100,
+    "agent": 23,
+    "added_by_selection": 7,
+    "written_not_picked": 7,
+    "never_written": 63,
+    "written": 37,
+    "picked": 30
+   },
+   "single-site fix (one block, one file)": {
+    "tasks": 49,
+    "agent": 18,
+    "added_by_selection": 3,
+    "written_not_picked": 7,
+    "never_written": 21,
+    "written": 28,
+    "picked": 21
+   },
+   "multi-site fix (several blocks or files)": {
+    "tasks": 51,
+    "agent": 5,
+    "added_by_selection": 4,
+    "written_not_picked": 0,
+    "never_written": 42,
+    "written": 9,
+    "picked": 9
+   },
+   "at most 10 changed lines": {
+    "tasks": 41,
+    "agent": 17,
+    "added_by_selection": 4,
+    "written_not_picked": 6,
+    "never_written": 14,
+    "written": 27,
+    "picked": 21
+   },
+   "11-40 changed lines": {
+    "tasks": 33,
+    "agent": 4,
+    "added_by_selection": 2,
+    "written_not_picked": 1,
+    "never_written": 26,
+    "written": 7,
+    "picked": 6
+   },
+   "more than 40 changed lines": {
+    "tasks": 26,
+    "agent": 2,
+    "added_by_selection": 1,
+    "written_not_picked": 0,
+    "never_written": 23,
+    "written": 3,
+    "picked": 3
+   }
+  },
+  "E2B": {
+   "all": {
+    "tasks": 100,
+    "agent": 8,
+    "added_by_selection": 8,
+    "written_not_picked": 15,
+    "never_written": 69,
+    "written": 31,
+    "picked": 16
+   },
+   "single-site fix (one block, one file)": {
+    "tasks": 49,
+    "agent": 7,
+    "added_by_selection": 6,
+    "written_not_picked": 13,
+    "never_written": 23,
+    "written": 26,
+    "picked": 13
+   },
+   "multi-site fix (several blocks or files)": {
+    "tasks": 51,
+    "agent": 1,
+    "added_by_selection": 2,
+    "written_not_picked": 2,
+    "never_written": 46,
+    "written": 5,
+    "picked": 3
+   },
+   "at most 10 changed lines": {
+    "tasks": 41,
+    "agent": 7,
+    "added_by_selection": 6,
+    "written_not_picked": 11,
+    "never_written": 17,
+    "written": 24,
+    "picked": 13
+   },
+   "11-40 changed lines": {
+    "tasks": 33,
+    "agent": 0,
+    "added_by_selection": 1,
+    "written_not_picked": 4,
+    "never_written": 28,
+    "written": 5,
+    "picked": 1
+   },
+   "more than 40 changed lines": {
+    "tasks": 26,
+    "agent": 1,
+    "added_by_selection": 1,
+    "written_not_picked": 0,
+    "never_written": 24,
+    "written": 2,
+    "picked": 2
+   }
+  }
+ },
+ "rules": {
+  "E4B": {
+   "codet": {
+    "n": 100,
+    "agent": 23,
+    "picked": 30,
+    "gained": 7,
+    "lost": 0,
+    "p": 0.0156,
+    "oracle": 37,
+    "cands_per_task": 51.4
+   },
+   "full": {
+    "n": 100,
+    "agent": 23,
+    "picked": 30,
+    "gained": 10,
+    "lost": 3,
+    "p": 0.0923,
+    "oracle": 37,
+    "cands_per_task": 51.4
+   },
+   "combo": {
+    "n": 100,
+    "agent": 23,
+    "picked": 29,
+    "gained": 9,
+    "lost": 3,
+    "p": 0.146,
+    "oracle": 37,
+    "cands_per_task": 51.4
+   },
+   "kimi": {
+    "n": 100,
+    "agent": 23,
+    "picked": 29,
+    "gained": 9,
+    "lost": 3,
+    "p": 0.146,
+    "oracle": 37,
+    "cands_per_task": 51.4
+   },
+   "mbr": {
+    "n": 100,
+    "agent": 23,
+    "picked": 26,
+    "gained": 6,
+    "lost": 3,
+    "p": 0.5078,
+    "oracle": 37,
+    "cands_per_task": 51.4
+   }
+  },
+  "E2B": {
+   "codet": {
+    "n": 100,
+    "agent": 8,
+    "picked": 16,
+    "gained": 9,
+    "lost": 1,
+    "p": 0.0215,
+    "oracle": 31,
+    "cands_per_task": 46.4
+   },
+   "full": {
+    "n": 100,
+    "agent": 8,
+    "picked": 17,
+    "gained": 10,
+    "lost": 1,
+    "p": 0.0117,
+    "oracle": 31,
+    "cands_per_task": 46.4
+   },
+   "combo": {
+    "n": 100,
+    "agent": 8,
+    "picked": 18,
+    "gained": 11,
+    "lost": 1,
+    "p": 0.0063,
+    "oracle": 31,
+    "cands_per_task": 46.4
+   },
+   "kimi": {
+    "n": 100,
+    "agent": 8,
+    "picked": 17,
+    "gained": 10,
+    "lost": 1,
+    "p": 0.0117,
+    "oracle": 31,
+    "cands_per_task": 46.4
+   },
+   "mbr": {
+    "n": 100,
+    "agent": 8,
+    "picked": 16,
+    "gained": 9,
+    "lost": 1,
+    "p": 0.0215,
+    "oracle": 31,
+    "cands_per_task": 46.4
+   }
+  }
+ },
+ "counts": {
+  "runs": 19,
+  "candidate_records": 38141,
+  "distinct_patches": 13829,
+  "distinct_correct": 1315,
+  "graded_both_ways": 1
+ },
+ "time": {
+  "E2B": {
+   "edits8_tests4": 33.0,
+   "second_round": 92.1,
+   "agent_median": 132.2,
+   "agent_mean": 167.7,
+   "four_other_runs_mean_sum": 543.1
+  },
+  "E4B": {
+   "edits8_tests4": 27.0,
+   "second_round": 41.8,
+   "agent_median": 121.1,
+   "agent_mean": 134.8,
+   "four_other_runs_mean_sum": 647.7
+  }
+ },
+ "find": {
+  "E4B": {
+   "site": {
+    "overlaps the reference fix": 61,
+    "same file, elsewhere": 23,
+    "other file": 16
+   },
+   "never_written": {
+    "overlaps the reference fix": 31,
+    "same file, elsewhere": 19,
+    "other file": 13
+   },
+   "reference_site": {
+    "tasks": 85,
+    "agent_site": 22,
+    "reference_site": 24,
+    "overlapped": {
+     "tasks": 54,
+     "agent_site": 20,
+     "reference_site": 17
+    },
+    "missed": {
+     "tasks": 31,
+     "agent_site": 2,
+     "reference_site": 7
+    },
+    "per_edit_agent_site": 20.7,
+    "per_edit_reference_site": 21.8
+   }
+  },
+  "E2B": {
+   "site": {
+    "overlaps the reference fix": 50,
+    "same file, elsewhere": 25,
+    "other file": 25
+   },
+   "never_written": {
+    "overlaps the reference fix": 29,
+    "same file, elsewhere": 19,
+    "other file": 21
+   },
+   "reference_site": {
+    "tasks": 100,
+    "agent_site": 15,
+    "reference_site": 22,
+    "overlapped": {
+     "tasks": 50,
+     "agent_site": 15,
+     "reference_site": 14
+    },
+    "missed": {
+     "tasks": 50,
+     "agent_site": 0,
+     "reference_site": 8
+    },
+    "per_edit_agent_site": 11.2,
+    "per_edit_reference_site": 13.5
+   }
+  }
+ },
+ "repo_size": {
+  "competition_public": {
+   "tasks": 129,
+   "median_files": 506,
+   "median_lines": 34761
+  },
+  "test_split": {
+   "tasks": 100,
+   "median_files": 31.5,
+   "median_lines": 9592.5
+  },
+  "E4B": {
+   "smallest third": {
+    "tasks": 33,
+    "median_files": 14,
+    "site_overlaps": 19,
+    "written": 13
+   },
+   "middle third": {
+    "tasks": 34,
+    "median_files": 31.5,
+    "site_overlaps": 18,
+    "written": 9
+   },
+   "largest third": {
+    "tasks": 33,
+    "median_files": 106,
+    "site_overlaps": 24,
+    "written": 15
+   }
+  },
+  "E2B": {
+   "smallest third": {
+    "tasks": 33,
+    "median_files": 14,
+    "site_overlaps": 17,
+    "written": 11
+   },
+   "middle third": {
+    "tasks": 34,
+    "median_files": 31.5,
+    "site_overlaps": 13,
+    "written": 7
+   },
+   "largest third": {
+    "tasks": 33,
+    "median_files": 106,
+    "site_overlaps": 20,
+    "written": 13
+   }
+  }
+ },
+ "train_reference_site": {
+  "all": {
+   "tasks": 344,
+   "written": 121
+  },
+  "single-site fix (one block, one file)": {
+   "tasks": 139,
+   "written": 86
+  },
+  "multi-site fix (several blocks or files)": {
+   "tasks": 205,
+   "written": 35
+  },
+  "at most 10 changed lines": {
+   "tasks": 145,
+   "written": 86
+  },
+  "11-40 changed lines": {
+   "tasks": 124,
+   "written": 28
+  },
+  "more than 40 changed lines": {
+   "tasks": 75,
+   "written": 7
+  }
+ }
+}

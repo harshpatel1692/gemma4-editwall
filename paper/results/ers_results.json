@@ -1,0 +1,598 @@
+{
+ "ers_e2b_agent": {
+  "n": 100,
+  "selected_codet_own_edits": 14,
+  "oracle_own_edits": 19,
+  "rewrite_correct_per_sampled_pct": 10.3,
+  "agent": 8,
+  "selected_full": 15,
+  "selected_codet": 14,
+  "oracle_any": 19,
+  "rewrite_pass1": 14.9,
+  "candidates_per_task": 17.0,
+  "stage_agent": {
+   "selected": 8,
+   "oracle": 8
+  },
+  "stage_r1": {
+   "selected": 13,
+   "oracle": 15
+  },
+  "stage_m": {
+   "selected": 14,
+   "oracle": 18
+  },
+  "stage_r": {
+   "selected": 14,
+   "oracle": 19
+  }
+ },
+ "ers_e2b_gold": {
+  "n": 100,
+  "selected_codet_own_edits": 14,
+  "oracle_own_edits": 22,
+  "rewrite_correct_per_sampled_pct": null,
+  "agent": 8,
+  "selected_full": 17,
+  "selected_codet": 14,
+  "oracle_any": 23,
+  "rewrite_pass1": 18.4,
+  "candidates_per_task": 6.6
+ },
+ "ers_e2b_graph": {
+  "n": 100,
+  "selected_codet_own_edits": 13,
+  "oracle_own_edits": 16,
+  "rewrite_correct_per_sampled_pct": null,
+  "agent": 8,
+  "selected_full": 14,
+  "selected_codet": 13,
+  "oracle_any": 16,
+  "rewrite_pass1": 16.5,
+  "candidates_per_task": 6.3
+ },
+ "ers_e2b_v4": {
+  "n": 100,
+  "selected_codet_own_edits": 14,
+  "oracle_own_edits": 19,
+  "rewrite_correct_per_sampled_pct": 10.3,
+  "agent": 8,
+  "selected_full": 18,
+  "selected_codet": 18,
+  "oracle_any": 24,
+  "rewrite_pass1": 15.0,
+  "candidates_per_task": 19.1,
+  "stage_agent": {
+   "selected": 8,
+   "oracle": 8
+  },
+  "stage_r1": {
+   "selected": 13,
+   "oracle": 15
+  },
+  "stage_m": {
+   "selected": 14,
+   "oracle": 18
+  },
+  "stage_r": {
+   "selected": 14,
+   "oracle": 19
+  },
+  "stage_a": {
+   "selected": 18,
+   "oracle": 24
+  }
+ },
+ "ers_e2b_v5": {
+  "n": 100,
+  "selected_codet_own_edits": 13,
+  "oracle_own_edits": 19,
+  "rewrite_correct_per_sampled_pct": 10.3,
+  "agent": 8,
+  "selected_full": 17,
+  "selected_codet": 17,
+  "oracle_any": 24,
+  "rewrite_pass1": 14.9,
+  "candidates_per_task": 20.5,
+  "stage_agent": {
+   "selected": 8,
+   "oracle": 8
+  },
+  "stage_r1": {
+   "selected": 12,
+   "oracle": 15
+  },
+  "stage_m": {
+   "selected": 13,
+   "oracle": 18
+  },
+  "stage_r": {
+   "selected": 13,
+   "oracle": 19
+  },
+  "stage_a": {
+   "selected": 17,
+   "oracle": 24
+  },
+  "stage_t": {
+   "selected": 17,
+   "oracle": 24
+  }
+ },
+ "ers_e2b_v6": {
+  "n": 100,
+  "selected_codet_own_edits": 13,
+  "oracle_own_edits": 24,
+  "rewrite_correct_per_sampled_pct": 10.3,
+  "agent": 8,
+  "selected_full": 15,
+  "selected_codet": 15,
+  "oracle_any": 28,
+  "rewrite_pass1": 14.9,
+  "candidates_per_task": 40.2,
+  "stage_agent": {
+   "selected": 8,
+   "oracle": 8
+  },
+  "stage_r1": {
+   "selected": 12,
+   "oracle": 15
+  },
+  "stage_m": {
+   "selected": 13,
+   "oracle": 18
+  },
+  "stage_r": {
+   "selected": 13,
+   "oracle": 19
+  },
+  "stage_a": {
+   "selected": 17,
+   "oracle": 24
+  },
+  "stage_t": {
+   "selected": 16,
+   "oracle": 27
+  }
+ },
+ "ers_e2b_v7": {
+  "n": 100,
+  "selected_codet_own_edits": 14,
+  "oracle_own_edits": 27,
+  "rewrite_correct_per_sampled_pct": 10.3,
+  "agent": 8,
+  "selected_full": 17,
+  "selected_codet": 16,
+  "oracle_any": 31,
+  "rewrite_pass1": 15.0,
+  "candidates_per_task": 46.4,
+  "stage_agent": {
+   "selected": 8,
+   "oracle": 8
+  },
+  "stage_r1": {
+   "selected": 12,
+   "oracle": 15
+  },
+  "stage_m": {
+   "selected": 13,
+   "oracle": 18
+  },
+  "stage_r": {
+   "selected": 13,
+   "oracle": 19
+  },
+  "stage_a": {
+   "selected": 17,
+   "oracle": 24
+  },
+  "stage_t": {
+   "selected": 16,
+   "oracle": 27
+  }
+ },
+ "ers_e4b_agent": {
+  "n": 100,
+  "selected_codet_own_edits": 24,
+  "oracle_own_edits": 28,
+  "rewrite_correct_per_sampled_pct": 19.2,
+  "agent": 23,
+  "selected_full": 23,
+  "selected_codet": 24,
+  "oracle_any": 31,
+  "rewrite_pass1": 20.9,
+  "candidates_per_task": 22.6,
+  "stage_agent": {
+   "selected": 23,
+   "oracle": 23
+  },
+  "stage_r1": {
+   "selected": 24,
+   "oracle": 30
+  },
+  "stage_m": {
+   "selected": 24,
+   "oracle": 30
+  },
+  "stage_r": {
+   "selected": 24,
+   "oracle": 31
+  }
+ },
+ "ers_e4b_dpo": {
+  "n": 100,
+  "selected_codet_own_edits": 26,
+  "oracle_own_edits": 28,
+  "rewrite_correct_per_sampled_pct": 23.0,
+  "agent": 24,
+  "selected_full": 25,
+  "selected_codet": 26,
+  "oracle_any": 31,
+  "rewrite_pass1": 24.1,
+  "candidates_per_task": 8.5
+ },
+ "ers_e4b_ft_base_nothink": {
+  "n": 100,
+  "selected_codet_own_edits": 26,
+  "oracle_own_edits": 27,
+  "rewrite_correct_per_sampled_pct": 20.2,
+  "agent": 23,
+  "selected_full": 25,
+  "selected_codet": 26,
+  "oracle_any": 30,
+  "rewrite_pass1": 21.9,
+  "candidates_per_task": 8.3
+ },
+ "ers_e4b_ft_base_think": {
+  "n": 100,
+  "selected_codet_own_edits": 26,
+  "oracle_own_edits": 30,
+  "rewrite_correct_per_sampled_pct": 23.2,
+  "agent": 24,
+  "selected_full": 25,
+  "selected_codet": 26,
+  "oracle_any": 32,
+  "rewrite_pass1": 24.3,
+  "candidates_per_task": 8.5
+ },
+ "ers_e4b_ft_dpo": {
+  "n": 100,
+  "selected_codet_own_edits": 26,
+  "oracle_own_edits": 27,
+  "rewrite_correct_per_sampled_pct": 23.4,
+  "agent": 24,
+  "selected_full": 26,
+  "selected_codet": 26,
+  "oracle_any": 30,
+  "rewrite_pass1": 24.4,
+  "candidates_per_task": 8.6
+ },
+ "ers_e4b_ft_gold": {
+  "n": 100,
+  "selected_codet_own_edits": 23,
+  "oracle_own_edits": 22,
+  "rewrite_correct_per_sampled_pct": 13.2,
+  "agent": 24,
+  "selected_full": 18,
+  "selected_codet": 23,
+  "oracle_any": 28,
+  "rewrite_pass1": 16.4,
+  "candidates_per_task": 7.3
+ },
+ "ers_e4b_ft_sd_nothink": {
+  "n": 100,
+  "selected_codet_own_edits": 26,
+  "oracle_own_edits": 24,
+  "rewrite_correct_per_sampled_pct": 18.0,
+  "agent": 23,
+  "selected_full": 24,
+  "selected_codet": 26,
+  "oracle_any": 29,
+  "rewrite_pass1": 20.5,
+  "candidates_per_task": 7.9
+ },
+ "ers_e4b_ft_sd_think": {
+  "n": 100,
+  "selected_codet_own_edits": 27,
+  "oracle_own_edits": 29,
+  "rewrite_correct_per_sampled_pct": 23.8,
+  "agent": 24,
+  "selected_full": 28,
+  "selected_codet": 27,
+  "oracle_any": 32,
+  "rewrite_pass1": 24.6,
+  "candidates_per_task": 8.6
+ },
+ "ers_e4b_gold": {
+  "n": 85,
+  "selected_codet_own_edits": 24,
+  "oracle_own_edits": 24,
+  "rewrite_correct_per_sampled_pct": null,
+  "agent": 21,
+  "selected_full": 22,
+  "selected_codet": 24,
+  "oracle_any": 30,
+  "rewrite_pass1": 23.1,
+  "candidates_per_task": 8.4
+ },
+ "ers_e4b_graph": {
+  "n": 100,
+  "selected_codet_own_edits": 25,
+  "oracle_own_edits": 26,
+  "rewrite_correct_per_sampled_pct": null,
+  "agent": 24,
+  "selected_full": 23,
+  "selected_codet": 25,
+  "oracle_any": 30,
+  "rewrite_pass1": 22.3,
+  "candidates_per_task": 8.1
+ },
+ "ers_e4b_kto": {
+  "n": 100,
+  "selected_codet_own_edits": 25,
+  "oracle_own_edits": 27,
+  "rewrite_correct_per_sampled_pct": 22.6,
+  "agent": 24,
+  "selected_full": 25,
+  "selected_codet": 25,
+  "oracle_any": 30,
+  "rewrite_pass1": 23.9,
+  "candidates_per_task": 8.4
+ },
+ "ers_e4b_selfgen": {
+  "n": 344,
+  "selected_codet_own_edits": 12,
+  "oracle_own_edits": 110,
+  "rewrite_correct_per_sampled_pct": 21.9,
+  "agent": 0,
+  "selected_full": 79,
+  "selected_codet": 12,
+  "oracle_any": 110,
+  "rewrite_pass1": 22.9,
+  "candidates_per_task": 7.7
+ },
+ "ers_e4b_selfgen2": {
+  "n": 344,
+  "selected_codet_own_edits": 0,
+  "oracle_own_edits": 118,
+  "rewrite_correct_per_sampled_pct": 21.1,
+  "agent": 0,
+  "selected_full": 72,
+  "selected_codet": 0,
+  "oracle_any": 118,
+  "rewrite_pass1": 22.2,
+  "candidates_per_task": 15.2
+ },
+ "ers_e4b_sft": {
+  "n": 100,
+  "selected_codet_own_edits": 25,
+  "oracle_own_edits": 23,
+  "rewrite_correct_per_sampled_pct": 13.5,
+  "agent": 24,
+  "selected_full": 22,
+  "selected_codet": 25,
+  "oracle_any": 28,
+  "rewrite_pass1": 16.5,
+  "candidates_per_task": 7.4
+ },
+ "ers_e4b_sft2": {
+  "n": 100,
+  "selected_codet_own_edits": 24,
+  "oracle_own_edits": 24,
+  "rewrite_correct_per_sampled_pct": 16.6,
+  "agent": 24,
+  "selected_full": 18,
+  "selected_codet": 24,
+  "oracle_any": 28,
+  "rewrite_pass1": 19.1,
+  "candidates_per_task": 7.8
+ },
+ "ers_e4b_sft3": {
+  "n": 100,
+  "selected_codet_own_edits": 28,
+  "oracle_own_edits": 29,
+  "rewrite_correct_per_sampled_pct": 22.8,
+  "agent": 24,
+  "selected_full": 28,
+  "selected_codet": 28,
+  "oracle_any": 33,
+  "rewrite_pass1": 23.8,
+  "candidates_per_task": 8.5
+ },
+ "ers_e4b_sft4": {
+  "n": 100,
+  "selected_codet_own_edits": 25,
+  "oracle_own_edits": 28,
+  "rewrite_correct_per_sampled_pct": 19.9,
+  "agent": 24,
+  "selected_full": 24,
+  "selected_codet": 25,
+  "oracle_any": 31,
+  "rewrite_pass1": 22.9,
+  "candidates_per_task": 7.8
+ },
+ "ers_e4b_sft5": {
+  "n": 100,
+  "selected_codet_own_edits": 24,
+  "oracle_own_edits": 9,
+  "rewrite_correct_per_sampled_pct": 2.0,
+  "agent": 23,
+  "selected_full": 23,
+  "selected_codet": 24,
+  "oracle_any": 25,
+  "rewrite_pass1": 16.7,
+  "candidates_per_task": 1.8
+ },
+ "ers_e4b_think": {
+  "n": 100,
+  "selected_codet_own_edits": 25,
+  "oracle_own_edits": 24,
+  "rewrite_correct_per_sampled_pct": 22.2,
+  "agent": 24,
+  "selected_full": 26,
+  "selected_codet": 25,
+  "oracle_any": 28,
+  "rewrite_pass1": 27.7,
+  "candidates_per_task": 4.1
+ },
+ "ers_e4b_v4": {
+  "n": 100,
+  "selected_codet_own_edits": 26,
+  "oracle_own_edits": 28,
+  "rewrite_correct_per_sampled_pct": 19.2,
+  "agent": 23,
+  "selected_full": 27,
+  "selected_codet": 29,
+  "oracle_any": 35,
+  "rewrite_pass1": 20.9,
+  "candidates_per_task": 28.8,
+  "stage_agent": {
+   "selected": 23,
+   "oracle": 23
+  },
+  "stage_r1": {
+   "selected": 25,
+   "oracle": 30
+  },
+  "stage_m": {
+   "selected": 25,
+   "oracle": 30
+  },
+  "stage_r": {
+   "selected": 25,
+   "oracle": 31
+  },
+  "stage_a": {
+   "selected": 29,
+   "oracle": 35
+  },
+  "stage_t": {
+   "selected": 29,
+   "oracle": 35
+  }
+ },
+ "ers_e4b_v5": {
+  "n": 100,
+  "selected_codet_own_edits": 25,
+  "oracle_own_edits": 28,
+  "rewrite_correct_per_sampled_pct": 19.2,
+  "agent": 23,
+  "selected_full": 26,
+  "selected_codet": 28,
+  "oracle_any": 35,
+  "rewrite_pass1": 20.9,
+  "candidates_per_task": 29.1,
+  "stage_agent": {
+   "selected": 23,
+   "oracle": 23
+  },
+  "stage_r1": {
+   "selected": 25,
+   "oracle": 30
+  },
+  "stage_m": {
+   "selected": 25,
+   "oracle": 30
+  },
+  "stage_r": {
+   "selected": 25,
+   "oracle": 31
+  },
+  "stage_a": {
+   "selected": 28,
+   "oracle": 35
+  },
+  "stage_t": {
+   "selected": 28,
+   "oracle": 35
+  }
+ },
+ "ers_e4b_v6": {
+  "n": 100,
+  "selected_codet_own_edits": 29,
+  "oracle_own_edits": 33,
+  "rewrite_correct_per_sampled_pct": 19.2,
+  "agent": 23,
+  "selected_full": 30,
+  "selected_codet": 30,
+  "oracle_any": 37,
+  "rewrite_pass1": 20.9,
+  "candidates_per_task": 51.4,
+  "stage_agent": {
+   "selected": 23,
+   "oracle": 23
+  },
+  "stage_r1": {
+   "selected": 26,
+   "oracle": 30
+  },
+  "stage_m": {
+   "selected": 26,
+   "oracle": 30
+  },
+  "stage_r": {
+   "selected": 27,
+   "oracle": 31
+  },
+  "stage_a": {
+   "selected": 30,
+   "oracle": 35
+  },
+  "stage_t": {
+   "selected": 30,
+   "oracle": 35
+  }
+ },
+ "matched_e2b": {
+  "agent_loc": {
+   "n": 100,
+   "selected_codet_own_edits": 13,
+   "oracle_own_edits": 15,
+   "rewrite_correct_per_sampled_pct": null,
+   "agent": 8,
+   "selected_full": 14,
+   "selected_codet": 13,
+   "oracle_any": 15,
+   "rewrite_pass1": 15.5,
+   "candidates_per_task": 6.5
+  },
+  "gold_loc": {
+   "n": 100,
+   "selected_codet_own_edits": 14,
+   "oracle_own_edits": 22,
+   "rewrite_correct_per_sampled_pct": null,
+   "agent": 8,
+   "selected_full": 17,
+   "selected_codet": 14,
+   "oracle_any": 23,
+   "rewrite_pass1": 18.4,
+   "candidates_per_task": 6.6
+  }
+ },
+ "matched_e4b": {
+  "agent_loc": {
+   "n": 85,
+   "selected_codet_own_edits": 21,
+   "oracle_own_edits": 22,
+   "rewrite_correct_per_sampled_pct": null,
+   "agent": 21,
+   "selected_full": 21,
+   "selected_codet": 21,
+   "oracle_any": 26,
+   "rewrite_pass1": 22.4,
+   "candidates_per_task": 8.3
+  },
+  "gold_loc": {
+   "n": 85,
+   "selected_codet_own_edits": 24,
+   "oracle_own_edits": 24,
+   "rewrite_correct_per_sampled_pct": null,
+   "agent": 21,
+   "selected_full": 22,
+   "selected_codet": 24,
+   "oracle_any": 30,
+   "rewrite_pass1": 23.1,
+   "candidates_per_task": 8.4
+  }
+ }
+}

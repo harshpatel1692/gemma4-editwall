@@ -1,0 +1,2 @@
+e4b_t1 gemma-4-e4b-it-qat-w4a16-ct pool100 2 --no-graph-tools --temperature 1.0
+e4b_long gemma-4-e4b-it-qat-w4a16-ct pool100 2 --no-graph-tools --minutes 16 --calls 56

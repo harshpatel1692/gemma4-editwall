@@ -1,0 +1,275 @@
+{
+ "ers_e2b_v7": {
+  "n": 100,
+  "oracle": 31,
+  "codet": 16,
+  "misses": 15,
+  "counts": {
+   "no_valid_test": 10,
+   "correct_pass_none": 2,
+   "gate_removed": 1,
+   "wrong_group_wins": 1,
+   "group_tie": 0,
+   "within_group": 1
+  },
+  "no_useful_test_signal": 13,
+  "tasks": {
+   "anyio_699": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "click_2680": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "click_3681": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "jsonschema_1224": {
+    "cause": "correct_pass_none",
+    "detail": "4 valid tests, correct candidates pass none"
+   },
+   "marshmallow_2861": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "marshmallow_2874": {
+    "cause": "wrong_group_wins",
+    "detail": "best (252, 12) vs best correct (176, 11)"
+   },
+   "marshmallow_2902": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "tenacity_605": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "tomlkit_516": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "tomlkit_600": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "typer_1018": {
+    "cause": "within_group",
+    "detail": "winning group has 3 candidates, 1 correct"
+   },
+   "typer_815": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "werkzeug_2971": {
+    "cause": "gate_removed",
+    "detail": "no correct candidate survives the gates"
+   },
+   "werkzeug_3164": {
+    "cause": "correct_pass_none",
+    "detail": "1 valid tests, correct candidates pass none"
+   },
+   "werkzeug_3238": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   }
+  }
+ },
+ "ers_e4b_v6": {
+  "n": 100,
+  "oracle": 37,
+  "codet": 30,
+  "misses": 7,
+  "counts": {
+   "no_valid_test": 3,
+   "correct_pass_none": 0,
+   "gate_removed": 0,
+   "wrong_group_wins": 1,
+   "group_tie": 0,
+   "within_group": 3
+  },
+  "no_useful_test_signal": 6,
+  "tasks": {
+   "click_2728": {
+    "cause": "within_group",
+    "detail": "winning group has 45 candidates, 3 correct"
+   },
+   "click_3728": {
+    "cause": "no_valid_test",
+    "detail": "34 tests, none valid"
+   },
+   "starlette_3720": {
+    "cause": "within_group",
+    "detail": "winning group has 53 candidates, 52 correct"
+   },
+   "textual_6019": {
+    "cause": "no_valid_test",
+    "detail": "34 tests, none valid"
+   },
+   "textual_6160": {
+    "cause": "within_group",
+    "detail": "winning group has 22 candidates, 12 correct"
+   },
+   "tomlkit_516": {
+    "cause": "no_valid_test",
+    "detail": "33 tests, none valid"
+   },
+   "tomlkit_600": {
+    "cause": "wrong_group_wins",
+    "detail": "best (28, 4) vs best correct (2, 1)"
+   }
+  }
+ },
+ "ers_e2b_v6": {
+  "n": 100,
+  "oracle": 28,
+  "codet": 15,
+  "misses": 13,
+  "counts": {
+   "no_valid_test": 8,
+   "correct_pass_none": 2,
+   "gate_removed": 1,
+   "wrong_group_wins": 1,
+   "group_tie": 0,
+   "within_group": 1
+  },
+  "no_useful_test_signal": 11,
+  "tasks": {
+   "anyio_699": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "click_2680": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "click_3681": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "jsonschema_1224": {
+    "cause": "correct_pass_none",
+    "detail": "4 valid tests, correct candidates pass none"
+   },
+   "marshmallow_2861": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "marshmallow_2874": {
+    "cause": "wrong_group_wins",
+    "detail": "best (252, 12) vs best correct (143, 11)"
+   },
+   "marshmallow_2902": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "tomlkit_516": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "tomlkit_600": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "typer_1018": {
+    "cause": "within_group",
+    "detail": "winning group has 3 candidates, 1 correct"
+   },
+   "typer_815": {
+    "cause": "no_valid_test",
+    "detail": "32 tests, none valid"
+   },
+   "werkzeug_2971": {
+    "cause": "gate_removed",
+    "detail": "no correct candidate survives the gates"
+   },
+   "werkzeug_3164": {
+    "cause": "correct_pass_none",
+    "detail": "1 valid tests, correct candidates pass none"
+   }
+  }
+ },
+ "ers_e2b_v4": {
+  "n": 100,
+  "oracle": 24,
+  "codet": 18,
+  "misses": 6,
+  "counts": {
+   "no_valid_test": 5,
+   "correct_pass_none": 1,
+   "gate_removed": 0,
+   "wrong_group_wins": 0,
+   "group_tie": 0,
+   "within_group": 0
+  },
+  "no_useful_test_signal": 6,
+  "tasks": {
+   "anyio_699": {
+    "cause": "no_valid_test",
+    "detail": "8 tests, none valid"
+   },
+   "jsonschema_1224": {
+    "cause": "correct_pass_none",
+    "detail": "1 valid tests, correct candidates pass none"
+   },
+   "marshmallow_2902": {
+    "cause": "no_valid_test",
+    "detail": "8 tests, none valid"
+   },
+   "tomlkit_516": {
+    "cause": "no_valid_test",
+    "detail": "8 tests, none valid"
+   },
+   "tomlkit_600": {
+    "cause": "no_valid_test",
+    "detail": "8 tests, none valid"
+   },
+   "typer_815": {
+    "cause": "no_valid_test",
+    "detail": "8 tests, none valid"
+   }
+  }
+ },
+ "ers_e4b_v4": {
+  "n": 100,
+  "oracle": 35,
+  "codet": 29,
+  "misses": 6,
+  "counts": {
+   "no_valid_test": 5,
+   "correct_pass_none": 0,
+   "gate_removed": 0,
+   "wrong_group_wins": 0,
+   "group_tie": 0,
+   "within_group": 1
+  },
+  "no_useful_test_signal": 6,
+  "tasks": {
+   "marshmallow_2150": {
+    "cause": "no_valid_test",
+    "detail": "10 tests, none valid"
+   },
+   "starlette_3720": {
+    "cause": "no_valid_test",
+    "detail": "10 tests, none valid"
+   },
+   "textual_6019": {
+    "cause": "no_valid_test",
+    "detail": "10 tests, none valid"
+   },
+   "textual_6160": {
+    "cause": "within_group",
+    "detail": "winning group has 13 candidates, 5 correct"
+   },
+   "tomlkit_516": {
+    "cause": "no_valid_test",
+    "detail": "9 tests, none valid"
+   },
+   "tomlkit_600": {
+    "cause": "no_valid_test",
+    "detail": "10 tests, none valid"
+   }
+  }
+ }
+}

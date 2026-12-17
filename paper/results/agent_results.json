@@ -1,0 +1,164 @@
+{
+ "runs": {
+  "e2b_bf": {
+   "n": 100,
+   "resolved": 8,
+   "patch fails tests": 60,
+   "empty patch": 14,
+   "no submit, no patch": 0,
+   "context overflow (32K)": 17,
+   "time limit": 1,
+   "tool-call cap": 0,
+   "gpu_hours_est": 2.33
+  },
+  "e2b_loc": {
+   "n": 100,
+   "resolved": 12,
+   "patch fails tests": 46,
+   "empty patch": 12,
+   "no submit, no patch": 0,
+   "context overflow (32K)": 29,
+   "time limit": 1,
+   "tool-call cap": 0,
+   "gpu_hours_est": 2.52,
+   "paired": {
+    "n": 100,
+    "only_base": 1,
+    "only_run": 5,
+    "p": 0.21875
+   }
+  },
+  "e2b_nothink": {
+   "n": 100,
+   "resolved": 7,
+   "patch fails tests": 28,
+   "empty patch": 31,
+   "no submit, no patch": 7,
+   "context overflow (32K)": 24,
+   "time limit": 0,
+   "tool-call cap": 3,
+   "gpu_hours_est": 1.81,
+   "paired": {
+    "n": 100,
+    "only_base": 4,
+    "only_run": 3,
+    "p": 1.0
+   }
+  },
+  "e2b_t1": {
+   "n": 100,
+   "resolved": 11,
+   "patch fails tests": 61,
+   "empty patch": 19,
+   "no submit, no patch": 7,
+   "context overflow (32K)": 1,
+   "time limit": 1,
+   "tool-call cap": 0,
+   "gpu_hours_est": 1.42,
+   "paired": {
+    "n": 100,
+    "only_base": 3,
+    "only_run": 6,
+    "p": 0.5078125
+   }
+  },
+  "e2b_long": {
+   "n": 100,
+   "resolved": 12,
+   "patch fails tests": 51,
+   "empty patch": 13,
+   "no submit, no patch": 2,
+   "context overflow (32K)": 22,
+   "time limit": 0,
+   "tool-call cap": 0,
+   "gpu_hours_est": 1.8,
+   "paired": {
+    "n": 100,
+    "only_base": 0,
+    "only_run": 4,
+    "p": 0.125
+   }
+  },
+  "e4b_bf": {
+   "n": 100,
+   "resolved": 24,
+   "patch fails tests": 55,
+   "empty patch": 7,
+   "no submit, no patch": 3,
+   "context overflow (32K)": 10,
+   "time limit": 0,
+   "tool-call cap": 1,
+   "gpu_hours_est": 1.87
+  },
+  "e4b_loc": {
+   "n": 100,
+   "resolved": 22,
+   "patch fails tests": 58,
+   "empty patch": 4,
+   "no submit, no patch": 0,
+   "context overflow (32K)": 11,
+   "time limit": 5,
+   "tool-call cap": 0,
+   "gpu_hours_est": 2.71,
+   "paired": {
+    "n": 100,
+    "only_base": 6,
+    "only_run": 4,
+    "p": 0.75390625
+   }
+  },
+  "e4b_nothink": {
+   "n": 100,
+   "resolved": 19,
+   "patch fails tests": 61,
+   "empty patch": 7,
+   "no submit, no patch": 0,
+   "context overflow (32K)": 7,
+   "time limit": 5,
+   "tool-call cap": 1,
+   "gpu_hours_est": 2.92,
+   "paired": {
+    "n": 100,
+    "only_base": 9,
+    "only_run": 4,
+    "p": 0.266845703125
+   }
+  },
+  "e4b_t1": {
+   "n": 100,
+   "resolved": 28,
+   "patch fails tests": 61,
+   "empty patch": 5,
+   "no submit, no patch": 2,
+   "context overflow (32K)": 4,
+   "time limit": 0,
+   "tool-call cap": 0,
+   "gpu_hours_est": 1.63,
+   "paired": {
+    "n": 100,
+    "only_base": 5,
+    "only_run": 9,
+    "p": 0.4239501953125
+   }
+  },
+  "e4b_long": {
+   "n": 100,
+   "resolved": 27,
+   "patch fails tests": 52,
+   "empty patch": 8,
+   "no submit, no patch": 1,
+   "context overflow (32K)": 12,
+   "time limit": 0,
+   "tool-call cap": 0,
+   "gpu_hours_est": 1.74,
+   "paired": {
+    "n": 100,
+    "only_base": 5,
+    "only_run": 8,
+    "p": 0.5810546875
+   }
+  }
+ },
+ "e2b_any": 17,
+ "e4b_any": 34
+}

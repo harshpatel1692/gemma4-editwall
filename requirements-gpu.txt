@@ -1,0 +1,6 @@
+# GPU: Edit ReSampling generation and the LoRA trainers, as run for the paper (see ENVIRONMENT.md, FINETUNING.md).
+# Run inside vllm/vllm-openai:v0.19.1 with the competition's vllm-0.19.1 wheel installed over it (LoRA on Gemma 4).
+transformers==5.13.1
+peft>=0.17
+accelerate>=1.0
+torch>=2.6

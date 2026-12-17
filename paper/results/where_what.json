@@ -1,0 +1,161 @@
+{
+ "e2b_bf": {
+  "failed_with_patch": 61,
+  "wrong file": 21,
+  "right definition": 26,
+  "right file, other definition": 14,
+  "right_definition_share": 0.426,
+  "ran_tests": {
+   "resolved_no": 7,
+   "unresolved_yes": 27,
+   "unresolved_no": 65,
+   "resolved_yes": 1
+  }
+ },
+ "e2b_bf_s2": {
+  "failed_with_patch": 53,
+  "patch file missing": 53,
+  "right_definition_share": 0.0,
+  "ran_tests": {}
+ },
+ "e2b_loc": {
+  "failed_with_patch": 54,
+  "right definition": 22,
+  "wrong file": 20,
+  "right file, other definition": 12,
+  "right_definition_share": 0.407,
+  "ran_tests": {
+   "resolved_no": 7,
+   "resolved_yes": 5,
+   "unresolved_no": 62,
+   "unresolved_yes": 26
+  }
+ },
+ "e2b_long": {
+  "failed_with_patch": 56,
+  "wrong file": 22,
+  "right definition": 19,
+  "right file, other definition": 14,
+  "only tests / new files": 1,
+  "right_definition_share": 0.339,
+  "ran_tests": {
+   "resolved_no": 6,
+   "unresolved_no": 62,
+   "unresolved_yes": 26,
+   "resolved_yes": 6
+  }
+ },
+ "e2b_nothink": {
+  "failed_with_patch": 28,
+  "right definition": 6,
+  "right file, other definition": 10,
+  "wrong file": 12,
+  "right_definition_share": 0.214,
+  "ran_tests": {
+   "resolved_yes": 7,
+   "unresolved_yes": 48,
+   "unresolved_no": 45
+  }
+ },
+ "e2b_t1": {
+  "failed_with_patch": 62,
+  "right definition": 23,
+  "wrong file": 23,
+  "right file, other definition": 16,
+  "right_definition_share": 0.371,
+  "ran_tests": {
+   "resolved_no": 4,
+   "unresolved_yes": 33,
+   "unresolved_no": 56,
+   "resolved_yes": 7
+  }
+ },
+ "e2b_t1_s2": {
+  "failed_with_patch": 63,
+  "patch file missing": 63,
+  "right_definition_share": 0.0,
+  "ran_tests": {}
+ },
+ "e4b_bf": {
+  "failed_with_patch": 64,
+  "right definition": 34,
+  "wrong file": 12,
+  "right file, other definition": 18,
+  "right_definition_share": 0.531,
+  "ran_tests": {
+   "resolved_yes": 22,
+   "unresolved_no": 15,
+   "unresolved_yes": 61,
+   "resolved_no": 2
+  }
+ },
+ "e4b_bf_s2": {
+  "failed_with_patch": 71,
+  "patch file missing": 71,
+  "right_definition_share": 0.0,
+  "ran_tests": {}
+ },
+ "e4b_loc": {
+  "failed_with_patch": 74,
+  "wrong file": 16,
+  "right definition": 36,
+  "right file, other definition": 22,
+  "right_definition_share": 0.486,
+  "ran_tests": {
+   "resolved_yes": 21,
+   "unresolved_yes": 64,
+   "unresolved_no": 14,
+   "resolved_no": 1
+  }
+ },
+ "e4b_long": {
+  "failed_with_patch": 62,
+  "wrong file": 12,
+  "right definition": 35,
+  "right file, other definition": 15,
+  "right_definition_share": 0.565,
+  "ran_tests": {
+   "resolved_yes": 25,
+   "unresolved_yes": 60,
+   "unresolved_no": 13,
+   "resolved_no": 2
+  }
+ },
+ "e4b_nothink": {
+  "failed_with_patch": 67,
+  "wrong file": 20,
+  "right definition": 31,
+  "right file, other definition": 16,
+  "right_definition_share": 0.463,
+  "ran_tests": {
+   "resolved_yes": 18,
+   "resolved_no": 1,
+   "unresolved_no": 28,
+   "unresolved_yes": 53
+  }
+ },
+ "e4b_t1": {
+  "failed_with_patch": 63,
+  "right definition": 28,
+  "wrong file": 12,
+  "right file, other definition": 23,
+  "right_definition_share": 0.444,
+  "ran_tests": {
+   "resolved_yes": 25,
+   "unresolved_yes": 52,
+   "unresolved_no": 20,
+   "resolved_no": 3
+  }
+ },
+ "e4b_t1_s2": {
+  "failed_with_patch": 72,
+  "patch file missing": 72,
+  "right_definition_share": 0.0,
+  "ran_tests": {}
+ },
+ "grid": {
+  "failed_with_patch": 0,
+  "right_definition_share": null,
+  "ran_tests": {}
+ }
+}

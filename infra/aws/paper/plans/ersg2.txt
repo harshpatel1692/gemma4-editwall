@@ -1,0 +1,3 @@
+# ERS generation, E2B: agent-localized (main), gold-localized (oracle location)
+ers_e2b_agent gemma-4-e2b-it-qat-w4a16-ct pool100 4 --n 8 --m 4 --agent-runs runs/paper/grid/e2b_bf
+ers_e2b_gold gemma-4-e2b-it-qat-w4a16-ct pool100 4 --n 8 --m 4 --loc gold --agent-runs runs/paper/grid/e2b_bf

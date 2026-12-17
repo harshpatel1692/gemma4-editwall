@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this code or data, please cite the paper."
+title: "Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks"
+authors:
+  - family-names: Patel
+    given-names: Harsh
+date-released: 2026-12-17
+license: Apache-2.0
+repository-code: "https://github.com/harshpatel1692/gemma4-editwall"
+url: "https://gemma4-editwall.harshpatel.live"
+type: software
+preferred-citation:
+  type: article
+  title: "Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks"
+  authors:
+    - family-names: Patel
+      given-names: Harsh
+  year: 2026
+  url: "https://github.com/harshpatel1692/gemma4-editwall"

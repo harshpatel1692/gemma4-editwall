@@ -1,0 +1,1 @@
+ers_e2b_think8 gemma-4-e2b-it-qat-w4a16-ct pool100 4 --think --n 8 --m 8 --max-tokens 8192 --agent-runs runs/paper/grid/e2b_bf

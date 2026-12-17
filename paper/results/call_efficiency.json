@@ -1,0 +1,30 @@
+{
+ "e2b_bf": {
+  "tasks": 100,
+  "median_calls": 8.0,
+  "duplicate_call_share_pct": 24.3,
+  "tasks_with_duplicates": 69,
+  "read_whole_pct": 78.6,
+  "grep_unscoped_pct": 36.7,
+  "cat_whole_file": 0,
+  "ranged_shell_reads": 0,
+  "median_observation_chars": 769,
+  "p90_observation_chars": 5759,
+  "median_final_prompt_tokens": 13985.0,
+  "context_overflow": 17
+ },
+ "e4b_bf": {
+  "tasks": 100,
+  "median_calls": 12.0,
+  "duplicate_call_share_pct": 9.2,
+  "tasks_with_duplicates": 52,
+  "read_whole_pct": 29.6,
+  "grep_unscoped_pct": 15.8,
+  "cat_whole_file": 1,
+  "ranged_shell_reads": 0,
+  "median_observation_chars": 714.0,
+  "p90_observation_chars": 5690,
+  "median_final_prompt_tokens": 15709.5,
+  "context_overflow": 10
+ }
+}

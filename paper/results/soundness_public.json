@@ -1,0 +1,37 @@
+{
+ "V1 stale wheel cache": {
+  "keep": 39,
+  "gold_fails": 86,
+  "passes_without_fix": 4
+ },
+ "V2 public wheels, fresh cache": {
+  "keep": 12,
+  "gold_fails": 81,
+  "passes_without_fix": 36
+ },
+ "V3 per-repo wheels": {
+  "keep": 93,
+  "gold_fails": 34,
+  "passes_without_fix": 2
+ },
+ "V4 repair (+python-multipart, Flask/Werkzeug pins)": {
+  "gold_fails": 14,
+  "keep": 11
+ },
+ "subprocess backend (Kaggle env)": {
+  "keep": 101,
+  "passes_without_fix": 3,
+  "gold_fails": 24,
+  "flaky": 1
+ },
+ "docker_sound": 104,
+ "subprocess_sound": 101,
+ "overlap": 97,
+ "agent_s24": {
+  "raw_resolved": 3,
+  "raw_n": 24,
+  "regraded_resolved": 7,
+  "sound_n": 22,
+  "regraded_with_patch": 19
+ }
+}

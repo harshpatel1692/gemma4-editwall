@@ -1,0 +1,88 @@
+{
+ "runs": {
+  "ers_e4b_ft_base_nothink": {
+   "tasks": 100,
+   "edits": 800,
+   "usable_pct": 92.4,
+   "distinct_per_task": 5.55,
+   "median_size": 3,
+   "one_two_line_pct": 40.1,
+   "new_identifier_pct_failed": 62.4,
+   "new_identifier_pct_correct": 16.7,
+   "correct_pct_of_sampled": 20.2,
+   "median_size_correct": 2.0
+  },
+  "ers_e4b_ft_gold": {
+   "tasks": 100,
+   "edits": 800,
+   "usable_pct": 80.9,
+   "distinct_per_task": 5.64,
+   "median_size": 4,
+   "one_two_line_pct": 35.9,
+   "new_identifier_pct_failed": 68.4,
+   "new_identifier_pct_correct": 19.8,
+   "correct_pct_of_sampled": 13.2,
+   "median_size_correct": 2.0
+  },
+  "ers_e4b_ft_sd_nothink": {
+   "tasks": 100,
+   "edits": 800,
+   "usable_pct": 87.8,
+   "distinct_per_task": 5.52,
+   "median_size": 2.0,
+   "one_two_line_pct": 50.7,
+   "new_identifier_pct_failed": 45.7,
+   "new_identifier_pct_correct": 13.9,
+   "correct_pct_of_sampled": 18.0,
+   "median_size_correct": 2.0
+  },
+  "ers_e4b_ft_base_think": {
+   "tasks": 100,
+   "edits": 800,
+   "usable_pct": 95.6,
+   "distinct_per_task": 5,
+   "median_size": 3,
+   "one_two_line_pct": 49.0,
+   "new_identifier_pct_failed": 49.4,
+   "new_identifier_pct_correct": 16.1,
+   "correct_pct_of_sampled": 23.2,
+   "median_size_correct": 2.0
+  },
+  "ers_e4b_ft_sd_think": {
+   "tasks": 100,
+   "edits": 800,
+   "usable_pct": 96.4,
+   "distinct_per_task": 5,
+   "median_size": 3,
+   "one_two_line_pct": 48.4,
+   "new_identifier_pct_failed": 50.9,
+   "new_identifier_pct_correct": 16.3,
+   "correct_pct_of_sampled": 23.8,
+   "median_size_correct": 2.0
+  },
+  "ers_e4b_ft_dpo": {
+   "tasks": 100,
+   "edits": 800,
+   "usable_pct": 95.9,
+   "distinct_per_task": 5.08,
+   "median_size": 3,
+   "one_two_line_pct": 47.2,
+   "new_identifier_pct_failed": 50.0,
+   "new_identifier_pct_correct": 16.6,
+   "correct_pct_of_sampled": 23.4,
+   "median_size_correct": 2
+  }
+ },
+ "targets": {
+  "edit_sft_v2.jsonl": {
+   "examples": 428,
+   "median_size": 5.0,
+   "one_two_line_pct": 31.8
+  },
+  "selfdistill_nothink_v2.jsonl": {
+   "examples": 481,
+   "median_size": 2,
+   "one_two_line_pct": 50.9
+  }
+ }
+}

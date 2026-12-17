@@ -1,0 +1,1 @@
+ers_e4b_selfgen2 --grade-only --shard 2/3

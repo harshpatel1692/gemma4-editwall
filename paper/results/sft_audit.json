@@ -1,0 +1,50 @@
+{
+ "base": {
+  "edits": 800,
+  "format_pct": 99.4,
+  "applies_pct": 91.2,
+  "noop": 44,
+  "near_copy": 58,
+  "distinct_per_prompt": 5.36,
+  "median_changed_lines": 4.0,
+  "correct_pct_of_all": 20.8,
+  "invented_ident_pct_failed": 69.3,
+  "invented_ident_pct_correct": 39.2
+ },
+ "SFT gentle": {
+  "edits": 800,
+  "format_pct": 99.8,
+  "applies_pct": 87.0,
+  "noop": 49,
+  "near_copy": 71,
+  "distinct_per_prompt": 5.74,
+  "median_changed_lines": 4.0,
+  "correct_pct_of_all": 16.6,
+  "invented_ident_pct_failed": 66.1,
+  "invented_ident_pct_correct": 38.3
+ },
+ "SFT strong": {
+  "edits": 800,
+  "format_pct": 100.0,
+  "applies_pct": 81.8,
+  "noop": 34,
+  "near_copy": 26,
+  "distinct_per_prompt": 5.78,
+  "median_changed_lines": 5.0,
+  "correct_pct_of_all": 13.5,
+  "invented_ident_pct_failed": 82.4,
+  "invented_ident_pct_correct": 37.0
+ },
+ "SFT strong, changed-lines loss": {
+  "edits": 800,
+  "format_pct": 10.4,
+  "applies_pct": 12.0,
+  "noop": 0,
+  "near_copy": 1,
+  "distinct_per_prompt": 0.95,
+  "median_changed_lines": 42.5,
+  "correct_pct_of_all": 2.0,
+  "invented_ident_pct_failed": 90.0,
+  "invented_ident_pct_correct": 68.8
+ }
+}

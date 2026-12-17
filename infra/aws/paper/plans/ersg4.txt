@@ -1,0 +1,4 @@
+# ERS generation, E4B: agent-localized (main), gold-localized (oracle location), thinking variant
+ers_e4b_agent gemma-4-e4b-it-qat-w4a16-ct pool100 4 --n 8 --m 4 --agent-runs runs/paper/grid/e4b_bf
+ers_e4b_gold gemma-4-e4b-it-qat-w4a16-ct pool100 4 --n 8 --m 4 --loc gold --agent-runs runs/paper/grid/e4b_bf
+ers_e4b_think gemma-4-e4b-it-qat-w4a16-ct pool100 4 --n 4 --m 2 --think --agent-runs runs/paper/grid/e4b_bf

@@ -1,0 +1,4 @@
+ers_e4b_ft_gold vs ers_e4b_ft_base_nothink (n=100): correct/sampled 20.2% -> 13.2% (tasks better 2 worse 18, p=0.000) | usable 92% -> 81% | CodeT 26 -> 23 (only base 3, only arm 0) | oracle own 27 -> 22
+ers_e4b_ft_sd_nothink vs ers_e4b_ft_base_nothink (n=100): correct/sampled 20.2% -> 18.0% (tasks better 4 worse 13, p=0.049) | usable 92% -> 88% | CodeT 26 -> 26 (only base 1, only arm 1) | oracle own 27 -> 24
+ers_e4b_ft_sd_think vs ers_e4b_ft_base_think (n=100): correct/sampled 23.2% -> 23.8% (tasks better 7 worse 5, p=0.774) | usable 96% -> 96% | CodeT 26 -> 27 (only base 0, only arm 1) | oracle own 30 -> 29
+ers_e4b_ft_dpo vs ers_e4b_ft_base_think (n=100): correct/sampled 23.2% -> 23.4% (tasks better 6 worse 6, p=1.000) | usable 96% -> 96% | CodeT 26 -> 26 (only base 0, only arm 0) | oracle own 30 -> 27

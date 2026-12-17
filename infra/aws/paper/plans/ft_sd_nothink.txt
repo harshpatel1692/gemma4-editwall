@@ -1,0 +1,4 @@
+DATA=sft/selfdistill_nothink_v2.jsonl
+TRAINER=sft
+TARGS="--lr 1e-4 --alpha 16 --epochs 2 --max-len 4096 --val 25"
+GEN="--n 8 --m 4 --max-tokens 4096"

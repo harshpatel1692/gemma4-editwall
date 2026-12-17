@@ -1,0 +1,2 @@
+12b_nothink gemma-4-12b-it-qat-w4a16-ct pool100 2 --no-graph-tools --thinking 0
+12b_long gemma-4-12b-it-qat-w4a16-ct pool100 2 --no-graph-tools --minutes 16 --calls 56

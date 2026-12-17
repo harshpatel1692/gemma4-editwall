@@ -1,0 +1,1 @@
+ers_e4b_selfgen gemma-4-e4b-it-qat-w4a16-ct train344 4 --think --n 8 --m 0 --loc gold --keep-reasoning --max-tokens 8192

@@ -1,0 +1,17 @@
+ALL       n=444  function exact @1 157 @5 288 @10 325 | lenient @5 321 @10 349 | file @1 291 @3 390 @5 411 | gold in new file only 0
+anyio     n=  3  function exact @1   2 @5   3 @10   3 | lenient @5   3 @10   3 | file @1   3 @3   3 @5   3 | gold in new file only 0
+attrs     n= 36  function exact @1  15 @5  29 @10  31 | lenient @5  29 @10  31 | file @1  29 @3  34 @5  35 | gold in new file only 0
+click     n=104  function exact @1  37 @5  71 @10  77 | lenient @5  75 @10  81 | file @1  81 @3 100 @5 101 | gold in new file only 0
+jinja     n=  9  function exact @1   1 @5   7 @10   8 | lenient @5   9 @10   9 | file @1   4 @3   7 @5   8 | gold in new file only 0
+jsonschema n=  3  function exact @1   2 @5   2 @10   3 | lenient @5   2 @10   3 | file @1   1 @3   3 @5   3 | gold in new file only 0
+markdown  n=  7  function exact @1   3 @5   6 @10   6 | lenient @5   6 @10   6 | file @1   4 @3   6 @5   6 | gold in new file only 0
+marshmallow n= 36  function exact @1  14 @5  25 @10  29 | lenient @5  30 @10  33 | file @1  25 @3  36 @5  36 | gold in new file only 0
+pygments  n= 16  function exact @1   3 @5   9 @10   9 | lenient @5  10 @10  10 | file @1   7 @3   9 @5  10 | gold in new file only 0
+starlette n=  6  function exact @1   6 @5   6 @10   6 | lenient @5   6 @10   6 | file @1   4 @3   4 @5   6 | gold in new file only 0
+structlog n= 20  function exact @1   7 @5  11 @10  13 | lenient @5  17 @10  18 | file @1  12 @3  18 @5  20 | gold in new file only 0
+tenacity  n= 34  function exact @1   9 @5  19 @10  24 | lenient @5  24 @10  27 | file @1  25 @3  30 @5  31 | gold in new file only 0
+textual   n= 19  function exact @1   4 @5  10 @10  14 | lenient @5  10 @10  14 | file @1   7 @3  13 @5  15 | gold in new file only 0
+tomlkit   n= 73  function exact @1  21 @5  39 @10  45 | lenient @5  47 @10  49 | file @1  46 @3  66 @5  70 | gold in new file only 0
+typer     n= 32  function exact @1  10 @5  19 @10  22 | lenient @5  19 @10  22 | file @1  13 @3  23 @5  26 | gold in new file only 0
+werkzeug  n= 46  function exact @1  23 @5  32 @10  35 | lenient @5  34 @10  37 | file @1  30 @3  38 @5  41 | gold in new file only 0
+time per task (index+rank, host): median 0.36s max 5.65s; units median 694; total 264s

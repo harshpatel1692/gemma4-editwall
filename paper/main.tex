@@ -1,0 +1,787 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{fvextra}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage[capitalise,noabbrev]{cleveref}
+\usepackage{xurl}
+
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\setlength{\tabcolsep}{4pt}
+\setlist{itemsep=2pt,topsep=4pt}
+\renewcommand{\floatpagefraction}{0.8}
+\setlength{\emergencystretch}{2em}
+
+\title{Small Coding Agents Fail at the Edit, Not the Search\\[4pt]
+\large An Error Budget for Gemma 4 on Grader-Faithful Software Tasks}
+\author{Harsh Patel\\Independent researcher}
+\date{}
+
+\begin{document}
+\maketitle
+\begingroup\renewcommand{\thefootnote}{}\footnotetext{A shorter version of this work received the Overall Best Paper award in the Gemma 4 Developer Agent paper track on Kaggle (2026).}\endgroup
+
+\begin{abstract}
+Small local coding agents are expected to fail at navigation. We measure where Gemma 4 E2B and E4B lose tasks on 15 small to mid-sized Python libraries. Grading every candidate patch for 100 test tasks offline with each task's held-out tests gives an \emph{error budget}: the E4B agent solves 23 tasks, test-time selection adds 7, another 7 have a correct fix that selection misses among about 51 candidates, and 63 have none (E2B, about 46 candidates: 8, 8, 15, 69).
+\emph{Finding costs least:} at a reference-fix location, 8 E4B samples include a correct edit on 24 of 85 tasks, against 22 where the agent edited (E2B: 22 against 15 of 100).
+\emph{Picking is partly recoverable:} agreement with tests the model writes itself lifts E4B from 23 to 30 tasks, none lost (29 without other agent runs); E2B's tests rarely discriminate: of 49 single-site (one-block) fixes it writes 26 against E4B's 28 but picks 13 against 21.
+\emph{Writing is the wall:} E4B writes a correct fix for 57\% of single-site tasks but 18\% of multi-site ones, a split that recurs on 344 further tasks, and LoRA fine-tuning of E4B on a few hundred examples does not raise edit correctness.
+Along the way we document seven silent failure modes of the competition's offline evaluation kit, and a silent train/serve mismatch in our own LoRA trainer for Gemma 4's sliding-window layers that two cheap checks expose. We release 444 execution-verified tasks, 13,829 graded candidate patches as a selection benchmark, call graphs, training data and code; a CPU notebook recomputes the budget.
+\end{abstract}
+
+% ======================================================================
+\section{Introduction}
+\label{sec:intro}
+
+The Gemma 4 Developer Agent competition on Kaggle names navigation as an obstacle for small local models (``large codebases are hard to navigate'') and ships code graphs and embeddings as agent tools. A concurrent study \citep{bellam2026structural} finds that such tools raise function-level localization for Gemma 4 E2B and E4B by 7--8 points and leaves open whether that helps repair. We measure the repair end on smaller libraries: \emph{where do these models lose tasks?}
+
+We answer with an \emph{error budget} (\cref{fig:budget}). To resolve a task an agent must \emph{find} the code, \emph{write} a correct fix and \emph{pick} it among its attempts. We grade every candidate patch offline with each task's held-out tests, so each task lands in exactly one bin: solved by the agent; added by test-time selection; \emph{written} (some candidate passes) but not picked; or unwritten. Finding has no bin of its own; an intervention sizes it (\cref{sec:find}).
+
+The budget is lopsided. For both models, the largest loss is that no candidate among about 50 is correct, and that loss concentrates on tasks whose reference fix touches several blocks or files. Selection among candidates recovers a few tasks and is then limited by the tests the model can write. Moving the edit to the reference fix's location rescues few tasks, and neither retrieval in the agent nor graph context in the edit prompt changes measurable outcomes.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{A grader-faithful testbed} (\cref{sec:testbed}): 444 tasks from 15 permissively licensed Python libraries, each failing with an empty patch and passing twice with its reference fix under the competition's unmodified grader, and seven silent failure modes of the kit's offline environment, each with a measured effect.
+  \item \textbf{An error budget} for Gemma 4 E2B and E4B (\cref{sec:method,sec:find,sec:pick,sec:write}) built from exhaustively graded candidate pools, with paired comparisons and an analysis of why written fixes are not picked.
+  \item \textbf{The multi-site wall} (\cref{sec:write}): single-site fixes are written for 57\% (E4B) of tasks, multi-site fixes for 18\%; the split recurs on 344 training tasks sampled at the reference location.
+  \item \textbf{A negative fine-tuning result with a mechanism} (\cref{sec:ft}): SFT on reference fixes, self-distillation and DPO on E4B do not raise edit correctness; adapters learn the size and shape of their targets. A train/serve check exposed a silent sliding-window mask bug in our LoRA trainer.
+  \item \textbf{Released artifacts} (\cref{sec:availability}): tasks, verification reports, call graphs, agent patches, every candidate with its test-time signals and grade (a selection benchmark, \cref{app:benchmark}), training data, the dated experiment log and code.
+\end{itemize}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig4_budget.png}
+  \caption{Error budget on the 100 test tasks, largest candidate pool per model (\cref{tab:pools}: E4B pool B, E2B pool C), split by reference fix: single-site (one changed block in one file) or multi-site. E2B's selection gain is net (9 gained, 1 lost).}
+  \label{fig:budget}
+\end{figure}
+
+% ======================================================================
+\section{Related work}
+\label{sec:related}
+
+\paragraph{Benchmarks and environments.} SWE-bench \citep{jimenez2024swebench} grades issue resolution with tests, and its oracle-retrieval setting already showed that the right files are far from enough. Benchmarks and training environments such as R2E-Gym \citep{jain2025r2egym} and SWE-Gym \citep{pan2025swegym} ship prebuilt container images; the competition's kit instead rebuilds each environment offline from wheels, which is where tasks silently break (\cref{sec:soundness}).
+
+\paragraph{Localization.} RepoGraph \citep{ouyang2025repograph} and LocAgent \citep{chen2025locagent} report downstream gains from better localization for large models, and \citet{bellam2026structural} reports localization gains from structural tools for small models including Gemma 4 E2B and E4B. We measure how many tasks localization costs at the repair end. \citet{kim2026coherence} find that capable code agents often fail after reaching the right code; we observe the same for 2--4B models.
+
+\paragraph{Sampling and selection.} Agentless \citep{xia2025agentless} samples repairs and validates them with generated reproduction tests; CodeT \citep{chen2023codet} picks among generated programs by dual agreement with generated tests; AssertFlip \citep{khatib2025assertflip} writes tests that pass on buggy code and then inverts them. The gap between what repeated sampling writes and what selection picks is documented for larger models \citep{brown2024monkeys,ehrlich2025codemonkeys,sunkaraneni2026amplification}, and generated tests are known to discriminate weakly \citep{jain2025r2egym}. Our Edit ReSampling (ERS) recombines these known parts; what is new is the full account at 2--4B parameters, with every candidate graded and released.
+
+\paragraph{Fine-tuning.} Trajectory-scale fine-tuning lifts larger open models \citep{pan2025swegym}. A public kit for this competition reports no significant gain from E4B adapters trained on the model's own successful attempts \citep{gluzdov2026kit}; we study a narrower edit-level regime and add a mechanism.
+
+% ======================================================================
+\section{A testbed verified with the competition's kit}
+\label{sec:testbed}
+
+\subsection{The task pool}
+\label{sec:pool}
+
+We use the competition's grader unmodified (fresh snapshot, injected wheels, no network) and repair only its inputs. From 1,923 merged pull requests in 16 permissively licensed Python libraries (click, werkzeug, tomlkit, attrs, \ldots; none among the competition's four), each changing source and tests in at most 5 files and 300 lines, we built 1,142 snapshots with history cut at the merge base, resolved wheels per repository (Python 3.13, the repository's own package removed), verified, and ran one automatic environment-repair pass (\cref{fig:testbed}). The first verification kept 406 tasks; the repair pass (missing build backends and dependencies) raised this to \textbf{444 tasks} from 15 of the libraries (one library kept none) that fail with an empty patch and pass twice with the reference fix. Of the 1,142 built snapshots, 90 pass with an empty patch and 608 fail with the reference fix; per-repository counts and causes are in \cref{app:pool}. Problem statements are the linked issue (47\%) or, when there is none, the pull-request title and body; statements were not audited.
+% TODO-EPLUS: statement audit -- manual or automatic audit of the 444 problem statements (leakage of the fix, solvability from the text); report per-task flags and re-split the budget by audit outcome.
+
+A 100-task \textbf{test split}, stratified by repository (seed 20261108), serves the agent experiments; the other 344 tasks are training data. The libraries are small to mid-sized: the test split's snapshots have a median of 31.5 non-test source files and 9,592.5 lines, against 506 files and 34,761 lines for the competition's public tasks. Gemma 4 may have seen these libraries and their fixes during pre-training.
+% TODO-EPLUS: post-cutoff fresh tasks -- mine pull requests merged after the Gemma 4 training cutoff from the same 15 libraries, verify with the same pipeline, and rerun the budget on them.
+% TODO-EPLUS: larger repositories -- add libraries closer to the competition's size (median 506 source files) and rerun the Find analysis per size bin.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig3_testbed.png}
+  \caption{Building the task pool.}
+  \label{fig:testbed}
+\end{figure}
+
+\subsection{Seven silent failure modes}
+\label{sec:soundness}
+
+On the competition's 129 public tasks with the public wheel directory (Docker backend, fresh cache), 12 verify (fail with an empty patch, pass with the reference fix); after repairing the input-side failures of \cref{tab:soundness}, 104 do. The failure modes concern the kit as a local testbed; we make no claim about the hidden scorer. Each one is silent: no error is raised, and a task either cannot pass or passes without a fix.
+
+\begin{table}[t]
+\centering
+\caption{Silent failure modes of the kit's offline environment (snapshots: our 1,142; public tasks: the competition's 129).}
+\label{tab:soundness}
+\small
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}LL@{}}
+\toprule
+Failure & Mechanism & Measured effect\\
+\midrule
+Own-package shadowing & the repository's own release, present in the wheel directory, replaces the editable checkout & 36 of 129 public tasks pass with an empty patch\\
+Name-keyed cache & unpacked wheels are cached under a fixed name & a stale cache verifies 39 public tasks, a fresh one 12\\
+Sandbox leak & the starter notebook's subprocess sandbox sees host packages & verdict differs from Docker's on 11 public tasks\\
+Version drift & only the newest version of each package is injected & 15 snapshots break\\
+Silent editable install & \texttt{pip install -e . 2>/dev/null || true} & package and plugins absent, no error\\
+Missing submodules & snapshots omit git submodules & 27 snapshots break\\
+Async plugin disabled & pytest runs with \texttt{-p no:anyio} & 326 snapshots can never pass\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+The last row is the largest single loss in our funnel: every snapshot whose tests rely on the anyio pytest plugin fails with its reference fix. The sandbox-leak count is the symmetric difference of the two backends' verified sets (104 Docker-sound, 101 subprocess-sound, 97 in both). \Cref{app:pool} gives the stage-by-stage public-task funnel.
+
+% ======================================================================
+\section{Method}
+\label{sec:method}
+
+\subsection{Models, serving and the agent}
+\label{sec:setup}
+
+We study the two smallest Gemma 4 models \citep{gemma4}, E2B and E4B (the int4 checkpoints the competition serves), served by vLLM 0.19.1 with the competition scorer's flags on one 24\,GB GPU in the kit's Docker sandbox. The agent is the public Budget-Fit configuration \citep{henao2026budgetfit} (at most 8 minutes and 28 tool calls per task) without the competition's graph and embedding tools, which exist only for the competition's own repositories.
+
+Each model's first run is its \emph{baseline}: E4B resolves 24 tasks and E2B 8; one repeat run each gives 20 and 13. One E4B task (starlette\_3720) was graded both ways across repeated gradings of the same patch; paired analyses count it as unresolved, so their E4B baseline is 23. Agent variants (BM25 locator, reasoning off, temperature 1.0, doubled budget) and their failure categories are in \cref{app:runs}.
+
+\subsection{Edit ReSampling (ERS)}
+\label{sec:ers}
+
+ERS (\cref{fig:ers}) applies sampled repair with test-based validation, as in Agentless \citep{xia2025agentless}, at the agent's own edit site, and picks with CodeT's agreement rule \citep{chen2023codet}.
+
+\begin{enumerate}
+  \item \emph{Find once:} the region is the innermost definition(s) the agent's patch changed (at most 160 lines); if the agent left no patch, the top BM25 hit.
+  \item \emph{Resample:} the same model sees the issue, the file's imports and that region, and samples $N$ SEARCH/REPLACE edits and $M$ pytest reproduction tests (prompts in \cref{app:prompts}).
+  \item \emph{Check without held-out tests:} a candidate must apply, compile and break no existing test that mentions the edited module (the related-test check); a reproduction test is \emph{valid} if it fails on the original code and passes with some candidate.
+  \item \emph{Pick:} group candidates by the set of valid tests they pass; take the group maximizing tests passed $\times$ group size and, in it, the agent's patch or else the most frequent edit. With no valid test, keep the agent's patch; this default is why few agent-solved tasks are lost.
+  \item \emph{Grade:} every candidate is graded with the unmodified grader; a task is \textbf{written} if any candidate resolves it, \textbf{picked} if the chosen one does.
+\end{enumerate}
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig0_ers_pipeline.png}
+  \caption{The ERS pipeline.}
+  \label{fig:ers}
+\end{figure}
+
+\subsection{Candidate pools}
+\label{sec:pools}
+
+The pool always holds the agent's patch and may hold those of other agent runs. The first round samples 8 edits and 4 tests; a second round adds 8 revisions of the two best first-round edits given their failing test output, 8 fresh edits and 4 more tests, i.e.\ 24 resampled edits and 8 tests per task (E4B additionally has edits sampled with reasoning on, 28 in total). We report three nested pools:
+\begin{itemize}
+  \item \textbf{Pool A}: the agent's patch, 24--28 resampled edits and the patches of the four other agent runs (five agent runs in all).
+  \item \textbf{Pool B}: pool A plus 24 edits conditioned on a stated root-cause hypothesis or sampled with reasoning on, and more reproduction tests (32--34 per task), some written to pass on the current code and then inverted \citep{khatib2025assertflip}.
+  \item \textbf{Pool C} (E2B only): pool B plus 8 whole-file edits.
+\end{itemize}
+Candidate labels in the released records are listed in \cref{app:prompts}.
+
+\subsection{Selection rules}
+\label{sec:rules}
+
+CodeT (above) is the primary rule. Four alternative rules, used as sensitivity checks, see the same test-time signals: \emph{flip count} (lexicographic: passes the related-test check, number of reproduction tests it turns from failing to passing, size of its identical-patch cluster, agent's patch); \emph{CodeT+agreement} (CodeT's group score, then behavioural agreement with other candidates, then cluster size, then shorter diff); \emph{test score} (fraction of valid tests passed plus fraction of previously passing related tests still passing); and \emph{behavioural agreement} (how often a candidate's per-test outcome signature matches the other candidates' on tests whose outcome varies). No rule reads a held-out grade; a unit test checks this for the built-in rules.
+
+Before any E4B output of pool B existed, we recorded in the experiment log that CodeT would again be the rule for that run, after the rules tied within one task on E2B's pool B (\cref{app:audit}).
+
+\subsection{Statistics and notation}
+\label{sec:stats}
+
+All comparisons are paired on the same 100 tasks: ``+7/$-$0, $p = 0.016$'' means seven tasks gained, none lost, with a two-sided exact sign test on the discordant tasks. We give $p$ only for selection against the agent run inside its own pool. Between independent runs the test overstates significance: two identical E4B agent runs at temperature 1.0 resolve 28 and 19 tasks, $p = 0.022$. Every reported number comes from one run per configuration.
+% TODO-EPLUS: repeat-seed confidence intervals -- rerun the agent baselines and ERS pools A/B with further seeds and report means with bootstrap confidence intervals for every budget bin.
+
+A fix is \emph{single-site} if the reference fix changes one contiguous block in one file, and \emph{multi-site} otherwise (several blocks or files). ``Share of correct edits'' is the fraction of sampled edits (including unusable ones) that the grader resolves.
+
+% ======================================================================
+\section{Find: the smallest term}
+\label{sec:find}
+
+\subsection{The agents usually reach the right code}
+
+The site ERS resamples, where the agent edited, overlaps the reference fix on 61 of 100 tasks for E4B and 50 for E2B (\cref{tab:site}). Among the baseline run's unresolved attempts that produced a patch, E4B edits a definition the reference fix changes in 34 of 64 (53\%; right file 81\%), and E2B in 26 of 61 (43\%; right file 66\%). Like capable agents \citep{kim2026coherence}, these models often fail after reaching the right code.
+
+Site overlap does not fall with repository size on these libraries: splitting the test split into thirds by source-file count (medians 14, 31.5 and 106 files), E4B's site overlaps the reference fix on 58\%, 53\% and 73\% of tasks, and E2B's on 52\%, 38\% and 61\% (\cref{app:runs}). The largest third is still far smaller than the competition's repositories.
+
+\begin{table}[t]
+\centering
+\caption{The resampling site (agent's edit site, BM25 fallback) relative to the reference fix, 100 test tasks. Right: the same split for the tasks no candidate solves.}
+\label{tab:site}
+\small
+\begin{tabularx}{\linewidth}{@{}l>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}X>{\centering\arraybackslash}p{5.2cm}@{}}
+\toprule
+Model & Overlaps reference fix & Same file, elsewhere & Other file & Unwritten tasks: overlaps / elsewhere / other file\\
+\midrule
+E4B & 61 & 23 & 16 & 31 / 19 / 13 of 63\\
+E2B & 50 & 25 & 25 & 29 / 19 / 21 of 69\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{The reference location rescues few tasks}
+\label{sec:refsite}
+
+Sampling 8 edits at one region of the reference fix instead of at the agent's site (same tasks, same sampler) raises the tasks with at least one correct edit from 22 to 24 of 85 for E4B (15 tomlkit tasks not graded) and from 15 to 22 of 100 for E2B (\cref{tab:refsite}). Where the agent's site had missed the fix, the reference site yields a correct edit on 7 of 31 tasks for E4B and 8 of 50 for E2B (agent's site: 2 and 0): most mislocated tasks stay unwritten at the right place. Where the agent's site already overlapped the fix, moving to the reference region changes little (E4B 20 to 17 of 54; E2B 15 to 14 of 50). The share of correct edits moves from 20.7\% to 21.8\% (E4B) and from 11.2\% to 13.5\% (E2B).
+
+Finding is therefore at most a moderate loss: given a reference location, 72\% (E4B) and 78\% (E2B) of tasks still get no correct edit among 8 samples. This oracle hands the sampler a single region of the reference fix; on multi-site tasks it therefore does not separate a missed site from a miswritten change (\cref{sec:write}).
+
+\begin{table}[t]
+\centering
+\caption{Tasks with at least one correct edit among 8 samples, at the agent's site vs.\ at one region of the reference fix (same tasks, same sampler).}
+\label{tab:refsite}
+\small
+\begin{tabularx}{\linewidth}{@{}lccc>{\centering\arraybackslash}X>{\centering\arraybackslash}X@{}}
+\toprule
+Model & Tasks & Agent's site & Reference site & Site overlapped: tasks, agent $\to$ ref. & Site missed: tasks, agent $\to$ ref.\\
+\midrule
+E4B & 85 & 22 & 24 & 54: 20 $\to$ 17 & 31: 2 $\to$ 7\\
+E2B & 100 & 15 & 22 & 50: 15 $\to$ 14 & 50: 0 $\to$ 8\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Retrieval: no detectable change}
+\label{sec:retrieval}
+
+As an agent tool, a BM25 locator moves E4B from 24 to 22 resolved tasks and E2B from 8 to 12, within run-to-run variation (paired $p = 0.75$ and $0.22$). Adding graph-retrieved callers, callees (including \texttt{self.} and \texttt{super()} calls) and tests from our call graphs (\cref{app:graphs}) to the edit prompt moves the share of correct edits from 20.8\% to 20.0\% (E4B) and from 11.2\% to 11.5\% (E2B). A static audit of the competition's public graphs (\cref{app:pool}) shows omissions our released graphs fill: \texttt{self.m()} and \texttt{super().m()} calls and async definitions are not recorded, and 41\% of ``calls'' edges are class-membership links.
+
+% ======================================================================
+\section{Pick: partly recoverable}
+\label{sec:pick}
+
+\subsection{Selection recovers tasks from either candidate source}
+
+\begin{table}[t]
+\centering
+\caption{Tasks picked / written, of 100, by candidate pool (CodeT selection; tests are those of the pool). Per-pool sign tests are in \cref{app:runs}.}
+\label{tab:pools}
+\small
+\begin{tabularx}{\linewidth}{@{}Lccc@{}}
+\toprule
+Candidate pool & Mean candidates per task (E2B--E4B) & E2B & E4B\\
+\midrule
+Agent's patch & 1 & 8 / 8 & 23 / 23\\
++ 24 resampled edits (E4B: 28) & 17--26 & 14 / 19 & 26 / 31\\
+Five agent runs' patches, no resampled edit & 3--4 & 16 / 17 & 29 / 33\\
+A: 24--28 resampled edits + five agent runs & 19--29 & 18 / 24 & 29 / 35\\
+B: A + 24 hypothesis-conditioned and reasoning edits, 32--34 tests & 40--51 & 15 / 28 & 30 / 37\\
+B without other agent runs & 38--48 & 13 / 24 & 29 / 35\\
+C: B + 8 whole-file edits & 46 & 16 / 31 & not run\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+In \cref{tab:pools}, resampled edits alone give +6/$-$0 on E2B and +3/$-$0 on E4B; five agent runs' patches alone +8/$-$0 and +6/$-$0; both together (pool A) +10/$-$0 and +6/$-$0 (p < 0.05 except +3/$-$0). Resampled edits are cheap: 24 edits and 8 tests take about 70 s per task on E4B (125 s on E2B), four more agent runs about 10 minutes.
+
+Pool B takes E4B from 23 to 30 (+7/$-$0, $p = 0.016$), 29 without other agent runs; the four alternative rules reach 26--30 and each loses three agent-solved tasks (\cref{app:runs}). The CodeT rule for this run was recorded before any of its output existed (\cref{sec:rules}), but pool B contains pool A: it is a repeat on a larger pool, not an independent confirmation, and pool A had already given 29.
+
+\subsection{Larger pools raise what is written, not what is picked}
+\label{sec:plateau}
+
+From pool A to C, E2B writes a correct fix for 24, 28, then 31 tasks while it picks 18, 15, then 16. The added fixes sit on tasks where its tests cannot recognize them (\cref{fig:example}): with 32 tests per task, only 27 of 100 tasks have a valid one (E4B, 34 tests: 48). In 13 of 15 misses on E2B and 6 of 7 on E4B the tests do not separate correct from wrong candidates (\cref{tab:misses}, rows 1--3), and the alternative rules pick no more than 18 of E2B's 31. Such written--picked gaps \citep{brown2024monkeys,ehrlich2025codemonkeys,sunkaraneni2026amplification} and weakly discriminating generated tests \citep{jain2025r2egym} are known; at 2--4B parameters they already limit a 50-candidate pool.
+
+On single-site fixes the two models differ in picking, not writing: E2B writes 26 and picks 13, E4B writes 28 and picks 21.
+% TODO-EPLUS: learned verifier on graded candidates -- train a verifier on the released graded candidates of the training tasks only, evaluate on the selection benchmark (Appendix F) under the no-peeking rule, and add it as a row to the selection-rule table (Appendix D).
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=\linewidth]{figures/fig5_example.png}
+  \caption{A written fix that no rule picks (E2B, click\_2680).}
+  \label{fig:example}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Why a written fix is not picked.}
+\label{tab:misses}
+\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Cause & E2B, pool C (15 misses) & E4B, pool B (7 misses)\\
+\midrule
+No valid test & 10 & 3\\
+Correct candidates pass no valid test & 2 & 0\\
+Winning group mixes correct and wrong candidates & 1 & 3\\
+A group without a correct candidate scores higher & 1 & 1\\
+Related-test check removes every correct candidate & 1 & 0\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% ======================================================================
+\section{Write: the wall}
+\label{sec:write}
+
+\subsection{Multi-site fixes are rarely written}
+
+For 63 (E4B) and 69 (E2B) of 100 tasks, no candidate among about 50 passes. When the reference fix is one changed block in one file (49 tasks; \cref{fig:budget}), E4B writes a correct fix for 28 (57\%) and E2B for 26 (53\%); when it spans several blocks or files (51 tasks), for 9 (18\%) and 5 (10\%). Multi-site tasks make up 42 of E4B's 63 unwritten tasks and 46 of E2B's 69. The agent alone, free to edit anywhere, splits likewise (E4B solves 18 and 5; E2B 7 and 1). The size of the reference fix gives the same picture (\cref{tab:structure}).
+
+\begin{table}[t]
+\centering
+\caption{Budget by the structure of the reference fix (E4B pool B, E2B pool C). Agent: solved by the agent; +sel.: added by selection (net); missed: written, not picked; unwritten: no correct candidate. Changed lines are counted per changed block as the larger of lines removed and added.}
+\label{tab:structure}
+\small
+\begin{tabular}{@{}llcccccc@{}}
+\toprule
+Model & Reference fix & Tasks & Agent & +sel. & Missed & Unwritten & Written \%\\
+\midrule
+E4B & single-site & 49 & 18 & 3 & 7 & 21 & 57\\
+    & multi-site & 51 & 5 & 4 & 0 & 42 & 18\\
+    & at most 10 changed lines & 41 & 17 & 4 & 6 & 14 & 66\\
+    & 11--40 changed lines & 33 & 4 & 2 & 1 & 26 & 21\\
+    & more than 40 changed lines & 26 & 2 & 1 & 0 & 23 & 12\\
+\midrule
+E2B & single-site & 49 & 7 & 6 & 13 & 23 & 53\\
+    & multi-site & 51 & 1 & 2 & 2 & 46 & 10\\
+    & at most 10 changed lines & 41 & 7 & 6 & 11 & 17 & 59\\
+    & 11--40 changed lines & 33 & 0 & 1 & 4 & 28 & 15\\
+    & more than 40 changed lines & 26 & 1 & 1 & 0 & 24 & 8\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{The split recurs on 344 further tasks}
+\label{sec:replication}
+
+The split recurs on the 344 training tasks, on which neither the candidate sources nor the selection rules were developed: with 24 reasoning-enabled samples at one region of the reference fix, E4B writes a correct edit for 86 of 139 single-site tasks (62\%) and 35 of 205 multi-site tasks (17\%); by size, 86 of 145 tasks with at most 10 changed lines (59\%), 28 of 124 with 11--40 (23\%) and 7 of 75 with more than 40 (9\%).
+
+Each resampled edit rewrites one region, so for multi-site tasks this replication, like \cref{sec:refsite}, does not separate missing a site from miswriting a coordinated change. The agent's own patches can edit anywhere and show the same split, but they too are a single attempt per run.
+% TODO-EPLUS: all-reference-sites oracle on multi-site tasks -- give the sampler every region of the reference fix at once (all files and blocks) on the 51 multi-site test tasks and the 205 multi-site training tasks, and report written counts against the single-region numbers above; this separates a missed site from a miswritten coordinated change.
+
+\subsection{Other ways of sampling change little}
+
+Revising an edit with its failing test output succeeds less often than a fresh sample (E4B: 17.1\% of edits correct against 19.6\%), and reasoning raises the share of correct edits from 20.2\% to 23.2\% (\cref{tab:ft}, base rows). Whole-file edits with the issue's example executed on the current code (pool C) add three written tasks for E2B (28 to 31) and one picked task (15 to 16).
+
+% ======================================================================
+\section{Fine-tuning does not move the wall}
+\label{sec:ft}
+
+\subsection{Setup}
+
+We trained LoRA adapters (rank 16; learning rate $10^{-4}$, two epochs; DPO: $\beta = 0.1$, three epochs) on the dequantized E4B weights, served them on the competition's int4 checkpoint, and compared each arm per task with a base run using the same regions, prompts and sampling (8 samples $\times$ 100 tasks). Training data come only from the 344 training tasks and from built non-test tasks; a guard removes the test tasks and 8 training tasks whose issue text recurs in a test task. The arms are:
+\begin{itemize}
+  \item \textbf{SFT on reference fixes}: one (edit prompt $\to$ reference SEARCH/REPLACE edit) pair per built non-test task whose reference hunks all fall inside one region (427 edits that fit in 4,096 tokens).
+  \item \textbf{SFT on own correct edits} (self-distillation): the model's own grader-verified correct edits from 24 reasoning samples per training task at the reference region (481 examples, at most 6 per task), with the reasoning stripped or kept.
+  \item \textbf{DPO on own graded edits}: chosen = a correct own edit, rejected = an incorrect own edit of the same prompt (186 pairs, at most 4 per task).
+\end{itemize}
+Prompts are byte-identical to the ERS edit prompt, so each adapter is trained on exactly what it is served. E2B was not fine-tuned. Full settings are in \cref{app:ft}.
+
+\subsection{Results}
+
+No arm raises correctness beyond noise, and SFT on reference fixes lowers it (\cref{tab:ft}). DPO learns its preference (held-out pair accuracy 0.53 $\to$ 0.68) without writing more correct edits.
+
+\begin{table}[t]
+\centering
+\caption{Fine-tuning arms on E4B, base $\to$ adapter (reasoning off in rows 1--2, on in rows 3--4). Own edits: the base model's grader-verified correct edits. Correct edits: share of sampled edits that are correct. Better/worse: tasks whose share of correct edits rises/falls (sign test). Written: tasks with a correct edit among the 8 samples; CodeT: tasks picked among the agent's patch and the 8 edits.}
+\label{tab:ft}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lccccc@{}}
+\toprule
+Arm (training data) & Correct edits & Better / worse ($p$) & Usable & CodeT & Written\\
+\midrule
+SFT on reference fixes (427 edits) & 20.2\% $\to$ 13.2\% & 2 / 18 ($p < 0.001$) & 92\% $\to$ 81\% & 26 $\to$ 23 & 27 $\to$ 22\\
+SFT on own correct edits, reasoning stripped (481) & 20.2\% $\to$ 18.0\% & 4 / 13 (0.049) & 92\% $\to$ 88\% & 26 $\to$ 26 & 27 $\to$ 24\\
+SFT on own correct edits with reasoning (481) & 23.2\% $\to$ 23.8\% & 7 / 5 (0.774) & 96\% $\to$ 96\% & 26 $\to$ 27 & 30 $\to$ 29\\
+DPO on own graded edits (186 pairs) & 23.2\% $\to$ 23.4\% & 6 / 6 (1.000) & 96\% $\to$ 96\% & 26 $\to$ 26 & 30 $\to$ 27\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Mechanism: adapters learn the shape of their targets}
+
+Adapters learn the shape of their targets (\cref{tab:ftmech}). The reference edits are larger than the base model's correct edits (median 5 changed lines against 2), so SFT on them yields larger edits that more often introduce names absent from the prompt (62\% $\to$ 68\% of failed edits): the adapter imitates maintainer-sized fixes that use context the model cannot see. The model's own correct edits are tiny (median 2 lines), and that adapter under-edits (one- or two-line edits 40\% $\to$ 51\%) unless the reasoning is kept. Diversity does not collapse (5.55 distinct edits per task for the base model, 5.64 and 5.52 for the two no-reasoning SFT arms). Capacity is not the limit: a deliberately overfit adapter reproduces its training edits (\cref{sec:sanity}).
+
+The regime is narrow: a few hundred edit-level examples, trained at reference regions and evaluated at the agent's sites. Trajectory-scale fine-tuning does lift larger models \citep{pan2025swegym}.
+
+\begin{table}[t]
+\centering
+\caption{What fine-tuning changes about the edits (E4B, 100 test tasks, 8 first-round edits per task). Size: changed lines (per changed block, the larger of lines removed and added). New name: the edit introduces an identifier absent from the prompt.}
+\label{tab:ftmech}
+\footnotesize
+\begin{tabularx}{\linewidth}{@{}Lcccccc@{}}
+\toprule
+Run & Usable & Distinct & Median & 1--2-line & Failed edits & Correct\\
+ & \% & per task & size & edits \% & new name \% & \%\\
+\midrule
+Base, no reasoning & 92.4 & 5.55 & 3 & 40.1 & 62.4 & 20.2\\
+SFT on reference fixes & 80.9 & 5.64 & 4 & 35.9 & 68.4 & 13.2\\
+SFT on own edits, reasoning stripped & 87.8 & 5.52 & 2 & 50.7 & 45.7 & 18.0\\
+Base, with reasoning & 95.6 & 5.00 & 3 & 49.0 & 49.4 & 23.2\\
+SFT on own edits with reasoning & 96.4 & 5.00 & 3 & 48.4 & 50.9 & 23.8\\
+DPO on own graded edits & 95.9 & 5.08 & 3 & 47.2 & 50.0 & 23.4\\
+\midrule
+\multicolumn{7}{@{}l}{Training targets: reference fixes median 5 lines (31.8\% 1--2-line); own correct edits median 2 (50.9\%).}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{A train/serve check worth copying}
+\label{sec:sanity}
+
+Our trainer first registered a custom attention function with transformers 5.13.1 without a mask builder, so Gemma 4's 35 sliding-window layers saw the full sequence in training but a window when served: per-token log-likelihoods differed by up to 0.48 nats between the training forward pass and the served model. Two checks catch this. First, compare training and served log-likelihoods on identical token ids (within 0.001 after the fix, for the base model and every adapter). Second, overfit a small adapter on purpose (52 short own edits, 8 epochs): it then reproduces its training edits in 90\% of samples, against 15\% for the base model. Every fine-tuning number in this paper comes from the fixed pipeline; the earlier adapters were discarded (\cref{app:audit}).
+
+% ======================================================================
+\section{Discussion and implications}
+\label{sec:discussion}
+
+For Gemma 4 E2B and E4B on libraries of this size, the error budget is lopsided. Finding the code costs the fewest tasks, so retrieval targets the smallest term. Picking is partly recoverable: a minute or two of resampling per task returns 3 to 6 tasks, adding four more agent runs 6 to 10; the rest is bounded by the tests the model can write. Most tasks are lost because no candidate is correct, above all for multi-site fixes, and a few hundred fine-tuning examples do not change that for E4B.
+
+This suggests an order of work for a 2--4B agent on code bases of this size: select among cheap resampled edits before adding navigation tools; invest in test writing, since E2B already writes nearly as many single-site fixes as E4B (26 against 28) and loses half of them at the pick; and treat multi-site fixes as the place where training, scaffolding or graph tools would have to help. Whether the order holds on repositories the size of the competition's is open (\cref{sec:limitations}).
+
+What transfers beyond these models: the budget needs only a grader and stored candidates; ERS needs only an agent's patch; the multi-site split held on 344 further tasks; and several of the failure modes in \cref{tab:soundness} can affect any offline, wheel-based evaluation.
+
+% ======================================================================
+\section{Limitations}
+\label{sec:limitations}
+
+\begin{itemize}
+  \item \textbf{Scope.} Python only; 15 popular small to mid-sized libraries (median 32 source files, against 506 for the competition's public tasks) that Gemma 4 may have seen. Our Find result is a statement about libraries of this size and does not show that navigation is cheap on large repositories.
+  \item \textbf{Models.} Two models of one family; we make no claim about other families or sizes.
+  % TODO-EPLUS: second model family -- rerun the agent baseline, ERS pools A/B and the reference-site test with a second open model family of similar size.
+  \item \textbf{One run per pool.} Every number comes from one run per configuration; agent runs at $n = 100$ vary by several tasks between identical repeats (\cref{sec:stats}). Pool B contains pool A, so E4B's pool-B result is a repeat on a larger pool, not an independent confirmation.
+  \item \textbf{The reference-location test hands one region.} On multi-site tasks a missed site and a miswritten change are not separated (\cref{sec:refsite,sec:replication}); the Find term is measured as rescue by one region, not by a full oracle localization.
+  \item \textbf{Unwritten is an upper bound} on the writing loss: it means no passing fix among about 50 candidates from these sources (76 tasks fell to 69 as E2B's pool grew), and about half of those tasks were sampled away from the reference fix (\cref{tab:site}).
+  \item \textbf{Correctness.} Passing the held-out tests is our only notion of correct; some tasks may be unsolvable from their text, and statements were not audited.
+  \item \textbf{Development on the test split.} Candidate sources and rules were developed against graded outcomes on the same 100 tasks; the 344-task replication (\cref{sec:replication}) is the only check on tasks not used for development.
+  \item \textbf{Leakage.} Selection gains concentrate where the statement names code the fix introduces (45 tasks: E2B +6 on pool A; the other 55: +4).
+  \item \textbf{Fine-tuning regime.} A few hundred edit-level examples on one model; trajectory-level training and larger data are not tested.
+\end{itemize}
+
+% ======================================================================
+\section{Data and code availability}
+\label{sec:availability}
+
+\begin{itemize}
+  \item Code, paper sources and the scripts behind every table: \url{https://github.com/harshpatel1692/gemma4-editwall}.
+  \item Tasks, verification reports, call graphs, agent patches, every candidate with its test-time signals and grade (38,141 candidate records, 13,829 distinct graded patches), training data, the fine-tuning recipe and the dated experiment log: \url{https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks}; also on Kaggle: \url{https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents}.
+  \item Repository snapshots: \url{https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks-snapshots} and \url{https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-snapshots}.
+  \item LoRA adapters: \url{https://huggingface.co/harshpatel2898}.
+  \item A CPU notebook that recomputes the budget and the tables from the dataset: \url{https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction}.
+  \item Project site: \url{https://gemma4-editwall.harshpatel.live}.
+\end{itemize}
+Numbers that need the competition's data (public-task funnel, graph audit), the snapshots (repository sizes, where failed patches land) or a GPU (train/serve check, overfit test, DPO pair accuracy) ship as result files with the scripts that produced them. Code and results are released under Apache-2.0; task texts and snapshots keep their repositories' licenses (\cref{app:pool}). No competition data is redistributed. A script in the repository checks every number group stated in this paper against the result files.
+
+\section*{Acknowledgements}
+We thank Kaggle and the Gemma team for organizing the Gemma 4 Developer Agent competition and for its evaluation kit, and the maintainers and contributors of the upstream repositories whose pull requests make up the task pool, and of the public Budget-Fit agent configuration we build on.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+% ======================================================================
+\clearpage
+\appendix
+
+\section{Task pool, soundness and the competition's code graphs}
+\label{app:pool}
+
+\subsection{Pool funnel per repository}
+
+\Cref{tab:funnel} lists the funnel per repository. ``Kept, first pass'' is the first verification; ``kept'' is after the automatic repair pass (missing build backends and dependencies supplied as wheels, then re-verification). encode/httpcore kept no task, so the pool covers 15 libraries.
+
+\begin{table}[H]
+\centering
+\caption{Pool funnel (16 repositories). Passes w/o fix: passes with an empty patch; fix fails: fails with the reference fix (after repair).}
+\label{tab:funnel}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}lrrrrrrl@{}}
+\toprule
+Repository & Mined & Built & Kept, first pass & Kept & Passes w/o fix & Fix fails & License\\
+\midrule
+Textualize/textual & 604 & 120 & 19 & 19 & 5 & 96 & MIT\\
+agronholm/anyio & 207 & 190 & 1 & 3 & 0 & 187 & MIT\\
+encode/httpcore & 23 & 7 & 0 & 0 & 0 & 7 & --\\
+encode/starlette & 237 & 176 & 6 & 6 & 2 & 168 & BSD-3-Clause\\
+executablebooks/markdown-it-py & 16 & 10 & 7 & 7 & 0 & 3 & MIT\\
+fastapi/typer & 70 & 60 & 32 & 32 & 1 & 27 & MIT\\
+hynek/structlog & 70 & 54 & 15 & 20 & 5 & 29 & MIT or Apache-2.0\\
+jd/tenacity & 48 & 42 & 9 & 34 & 8 & 0 & Apache-2.0\\
+marshmallow-code/marshmallow & 74 & 63 & 31 & 36 & 22 & 5 & MIT\\
+pallets/click & 158 & 137 & 103 & 104 & 12 & 21 & BSD-3-Clause\\
+pallets/jinja & 25 & 12 & 9 & 9 & 1 & 2 & BSD-3-Clause\\
+pallets/werkzeug & 140 & 88 & 46 & 46 & 13 & 29 & BSD-3-Clause\\
+pygments/pygments & 30 & 20 & 16 & 16 & 3 & 1 & BSD-2-Clause\\
+python-attrs/attrs & 83 & 53 & 36 & 36 & 9 & 8 & MIT\\
+python-jsonschema/jsonschema & 11 & 6 & 3 & 3 & 1 & 2 & MIT\\
+python-poetry/tomlkit & 127 & 104 & 73 & 73 & 8 & 23 & MIT\\
+\midrule
+Total & 1923 & 1142 & 406 & 444 & 90 & 608 & \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[H]
+\centering
+\caption{Why the reference fix still fails after repair (608 snapshots).}
+\label{tab:goldfail}
+\small
+\begin{tabular}{@{}lr@{}}
+\toprule
+Cause & Snapshots\\
+\midrule
+async plugin disabled by the grader (\texttt{-p no:anyio}) & 326\\
+other & 67\\
+fixture / plugin missing & 54\\
+assertion failure (behaviour differs) & 43\\
+missing module & 37\\
+no tests collected & 29\\
+missing repository file / submodule & 27\\
+dependency version drift (import, attribute or type errors) & 15\\
+test timeout & 10\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Soundness funnel on the competition's public tasks}
+
+\Cref{tab:public} repeats the verification on the competition's 129 public tasks, changing one input at a time. With a stale unpacked-wheel cache reused from another wheel directory, 39 tasks verify; with the public wheels and a fresh cache, 12 (36 pass with an empty patch because the repository's own released package shadows the editable workspace); with per-repository wheels (own distribution removed, test extras added), 93; a targeted repair of 25 remaining failures adds 11, for 104 Docker-sound tasks. Under the starter notebook's subprocess backend 101 tasks are sound, 97 of them in both sets.
+
+\begin{table}[H]
+\centering
+\caption{Soundness funnel, 129 public tasks (Docker backend unless noted).}
+\label{tab:public}
+\small
+\begin{tabularx}{\linewidth}{@{}lLccc@{}}
+\toprule
+Stage & Change & Kept & Fix fails & Passes w/o fix\\
+\midrule
+V1 & public wheels; name-keyed unpacked-wheel cache reused from another wheel directory & 39 & 86 & 4\\
+V2 & public wheels, fresh cache; the repository's own released package shadows the editable workspace & 12 & 81 & 36\\
+V3 & per-repository wheels: own distribution removed, test extras added & 93 & 34 & 2\\
+V4 & targeted repair of 25 failures (python-multipart; Flask/Werkzeug pins) & +11 & 14 & 0\\
+\midrule
+\multicolumn{5}{@{}l}{Final: Docker-sound 104; subprocess-sound 101; in both 97.}\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Audit of the competition's code graphs and embeddings}
+
+We audited the code graphs and embeddings the competition ships for its 129 public tasks (127 distinct graph files) against an AST reference model of each repository. Findings:
+\begin{itemize}
+  \item \textbf{Edge direction carries no information.} Every edge record is stored in both directions (reciprocity 1.000 in every graph), so callers and callees cannot be told apart.
+  \item \textbf{Method calls through \texttt{self} and \texttt{super()} are absent.} Of 10,857 reference call edges of the form \texttt{self.m()} or \texttt{cls.m()} and 2,017 of the form \texttt{super().m()}, none is linked (recall 0.0\%). Bare-name calls are linked at 71.8\% (91.7\% when both endpoints are graph nodes); module-qualified calls at 100.0\%.
+  \item \textbf{Async definitions are absent.} 0 of 49,059 async definitions have a header-verified node; of the 531 definitions changed by the public tasks' reference fixes, 59 are async and none is in the graph.
+  \item \textbf{``Calls'' edges are mostly not calls.} Of 125,085 undirected ``calls'' pairs between non-test definitions, 41.4\% link a class to its own member, 9.0\% a class to a base class, and 46.2\% correspond to a resolved call.
+  \item \textbf{Localization.} For function-level localization of the reference fix, BM25 finds a changed definition in the top 1/5/10 for 40/76/89 of 129 tasks; appending graph neighbours of the top-5 BM25 seeds gives 40/76/89 (+6/$-$6 tasks at 10); the same with our AST call graph gives 40/76/90.
+  \item \textbf{Embeddings.} Within a file, the median pairwise cosine similarity of embedding vectors is 0.850 (0.023 after mean-centring), and 15.8\% of vectors are exact duplicates beyond the first of their group. Using one changed definition as the query, another changed definition is in the embedding top-10 for 21 of 52 tasks, against 34 for the 10 nearest definitions in the same file and 38 for BM25.
+\end{itemize}
+
+\section{Our call graphs}
+\label{app:graphs}
+
+For the 444 pool tasks we release typed, directed call graphs built from the AST of each snapshot: 823,800 nodes (38,876 async definitions), 583,335 call edges, 473,092 containment edges and 76,755 inheritance edges. Call edges are typed by how the callee is resolved: bare names 338,983, \texttt{self.}/\texttt{cls.} 104,758, \texttt{super()} 15,653, class attributes 14,753 and module-qualified 109,188. Calls through \texttt{self} and \texttt{super()} are 20.6\% of all call edges, the share missing from the competition's graphs. The graph-context experiment of \cref{sec:retrieval} uses these graphs.
+
+\section{ERS prompts and candidate labels}
+\label{app:prompts}
+
+All prompts are system prompts sent with the issue text, the file's imports and the region (path, line range and code). Reasoning-enabled sampling prefixes the system prompt with Gemma 4's thinking token \texttt{<|think|>}.
+
+\paragraph{Edit prompt.}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]
+You are an expert Python developer fixing a GitHub issue. You are shown the code region that must change. Reply with one or more SEARCH/REPLACE edits and nothing else, in exactly this format:
+<<<<<<< SEARCH
+<lines copied exactly from the region>
+=======
+<replacement lines>
+>>>>>>> REPLACE
+Each SEARCH block must copy contiguous lines of the region verbatim, including indentation, and be just long enough to be unique. Make the smallest change that fixes the issue.
+\end{Verbatim}
+
+\paragraph{Revision prompt} (the edit prompt, followed by):
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]
+You are also shown a previous attempt and the test output after applying it; the attempt is wrong or incomplete. Write corrected edits against the ORIGINAL region.
+\end{Verbatim}
+
+\paragraph{Reproduction-test prompt.}
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]
+You are an expert Python developer. Write a minimal pytest test file that reproduces the GitHub issue. Import the REAL code under test from its package (import path given) and call it; never mock, copy or re-implement the code under test. The test must fail on the current code with an assertion error and pass once the issue is fixed. No network, no new dependencies. Answer with ONE ```python code block.
+\end{Verbatim}
+
+\paragraph{Hypothesis prompt} (pool B; each hypothesis is then appended to the edit request as ``Root cause to fix (hypothesis): \ldots''):
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]
+You are an expert Python developer diagnosing a GitHub issue. List {k} DISTINCT, specific root-cause hypotheses for why the shown code region produces the issue. Each hypothesis is one line, names the exact condition, branch or expression to change and how. Number them 1..{k}. No code.
+\end{Verbatim}
+
+\paragraph{Pass-then-invert tests} (pool B). First:
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]
+You are an expert Python developer. Write a minimal pytest test file that reproduces the scenario in the GitHub issue and PASSES on the CURRENT code by asserting the current (buggy) behaviour exactly as the code behaves now. Import the REAL code under test from its package (import path given) and call it; never mock, copy or re-implement it. No network, no new dependencies. Answer with ONE ```python code block.
+\end{Verbatim}
+then, in the same conversation:
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]
+Now change ONLY the assertion(s) so the test checks the CORRECT behaviour the issue asks for: it must fail on the current code and pass once the issue is fixed. Keep everything else identical. Answer with the full test file in ONE ```python code block.
+\end{Verbatim}
+
+\paragraph{Whole-file edit prompt} (pool C; the user message adds the output of the issue's example run on the current code when available, and the file or, for long files, its imports, definition signatures and the lines around the agent's region):
+\begin{Verbatim}[breaklines,breakanywhere,fontsize=\small]
+You are an expert Python developer fixing a GitHub issue. You see the file to change (or the relevant parts of it) and, when available, what actually happens when the issue's example is run on the current code. Find the root cause and make the smallest correct change; the fix may need more than one place in this file (e.g. an import and a function). Reply with one or more SEARCH/REPLACE edits and nothing else, in exactly this format:
+<<<<<<< SEARCH
+<lines copied exactly from the file>
+=======
+<replacement lines>
+>>>>>>> REPLACE
+Each SEARCH block must copy contiguous lines of the file verbatim, including indentation, and be unique.
+\end{Verbatim}
+
+\paragraph{Candidate labels.} Inside a released selection record: \texttt{agent} = the agent's own patch; \texttt{a\_*} = the patch of another agent run; \texttt{ers*}, \texttt{m*}, \texttt{r*} = first-round, fresh and revised resampled edits; \texttt{t*}, \texttt{h*}, \texttt{p*}, \texttt{f*} = reasoning, hypothesis-conditioned, plain (pool B) and whole-file edits.
+
+\paragraph{Run names.} Pool A: \texttt{ers\_e2b\_v4}, \texttt{ers\_e4b\_v4}; pool B: \texttt{ers\_e2b\_v6}, \texttt{ers\_e4b\_v6}; pool C: \texttt{ers\_e2b\_v7}; agent's site vs.\ reference site: \texttt{ers\_*\_agent}, \texttt{ers\_*\_gold}; graph context: \texttt{ers\_*\_graph}; fine-tuning arms and their base runs: \texttt{ers\_e4b\_ft\_*}; the 344 training tasks: \texttt{ers\_e4b\_selfgen}, \texttt{ers\_e4b\_selfgen2}.
+
+\section{Per-run tables}
+\label{app:runs}
+
+\subsection{Agent runs}
+
+\begin{table}[H]
+\centering
+\caption{Agent runs on the 100 test tasks (one 24\,GB GPU, vLLM 0.19.1 with the scorer's flags). Outcome columns count tasks; paired columns compare with the same model's baseline.}
+\label{tab:agentruns}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccccc@{}}
+\toprule
+Run & Configuration & Resolved & Patch fails & Empty patch & Context overflow & Time limit & Only base / only run & $p$ & Median calls\\
+\midrule
+e2b\_bf & baseline & 8 & 60 & 14 & 17 & 1 & -- & -- & 7\\
+e2b\_loc & + BM25 locator & 12 & 46 & 12 & 29 & 1 & 1 / 5 & 0.22 & 8\\
+e2b\_nothink & reasoning off & 7 & 28 & 31 & 24 & 0 & 4 / 3 & 1.00 & 8\\
+e2b\_t1 & temperature 1.0 & 11 & 61 & 19 & 1 & 1 & 3 / 6 & 0.51 & 8\\
+e2b\_long & 2$\times$ budget & 12 & 51 & 13 & 22 & 0 & 0 / 4 & 0.12 & 8\\
+e4b\_bf & baseline & 24 & 55 & 7 & 10 & 0 & -- & -- & 11\\
+e4b\_loc & + BM25 locator & 22 & 58 & 4 & 11 & 5 & 6 / 4 & 0.75 & 12\\
+e4b\_nothink & reasoning off & 19 & 61 & 7 & 7 & 5 & 9 / 4 & 0.27 & 14\\
+e4b\_t1 & temperature 1.0 & 28 & 61 & 5 & 4 & 0 & 5 / 9 & 0.42 & 10\\
+e4b\_long & 2$\times$ budget & 27 & 52 & 8 & 12 & 0 & 5 / 8 & 0.58 & 12\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+The doubled budget is 16 minutes and 56 tool calls. Across the five configurations, E2B resolves 17 distinct tasks and E4B 34. Repeat runs with identical settings resolve: E4B baseline 24 and 20, E4B at temperature 1.0 28 and 19; E2B baseline 8 and 13, E2B at temperature 1.0 11 and 11.
+
+\subsection{Candidate pools with sign tests}
+
+\begin{table}[H]
+\centering
+\caption{Error budget per pool (CodeT, tests of the pool). Each source column: picked (gained/lost vs.\ the agent, sign-test $p$) / written. Resampled only: agent patch + ERS's own edits; agent runs only: the five agent runs' patches.}
+\label{tab:poolsfull}
+\small
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}llcccccccccc@{}}
+\toprule
+Model & Pool & Cands & Agent & Picked & $\pm$ ($p$) & Written & Unwr. & Resampled only & Agent runs only & Tests & Valid\\
+\midrule
+E2B & A & 19.1 & 8 & 18 & +10/$-$0 (0.002) & 24 & 76 & 14 (+6/$-$0, 0.031) / 19 & 16 (+8/$-$0, 0.008) / 17 & 8 & 13\\
+E2B & B & 40.2 & 8 & 15 & +8/$-$1 (0.039) & 28 & 72 & 13 (+6/$-$1, 0.125) / 24 & 16 (+8/$-$0, 0.008) / 17 & 32 & 27\\
+E2B & C & 46.4 & 8 & 16 & +9/$-$1 (0.021) & 31 & 69 & 14 (+7/$-$1, 0.070) / 27 & 16 (+8/$-$0, 0.008) / 17 & 32 & 27\\
+E4B & A & 28.8 & 23 & 29 & +6/$-$0 (0.031) & 35 & 65 & 26 (+3/$-$0, 0.250) / 31 & 29 (+6/$-$0, 0.031) / 33 & 10 & 29\\
+E4B & B & 51.4 & 23 & 30 & +7/$-$0 (0.016) & 37 & 63 & 29 (+6/$-$0, 0.031) / 35 & 30 (+7/$-$0, 0.016) / 33 & 34 & 48\\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+``Tests'' is reproduction tests per task, ``Valid'' the tasks with at least one valid test. In E4B's pool B, the agent-runs-only pool is scored with pool B's tests, which is why it reaches 30.
+
+\subsection{Selection rules}
+
+\begin{table}[H]
+\centering
+\caption{Selection rules on the budget pools. CodeT was recorded before E4B's pool-B run; the others are sensitivity checks.}
+\label{tab:rules}
+\small
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Rule & E4B pool B: picked & $\pm$ ($p$) & E2B pool C: picked & $\pm$ ($p$)\\
+\midrule
+CodeT & 30 & +7/$-$0 (0.016) & 16 & +9/$-$1 (0.021)\\
+flip count & 30 & +10/$-$3 (0.092) & 17 & +10/$-$1 (0.012)\\
+CodeT+agreement & 29 & +9/$-$3 (0.146) & 18 & +11/$-$1 (0.006)\\
+test score & 29 & +9/$-$3 (0.146) & 17 & +10/$-$1 (0.012)\\
+behavioural agreement & 26 & +6/$-$3 (0.508) & 16 & +9/$-$1 (0.021)\\
+\midrule
+Written & 37 & & 31 & \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Repository size and leakage}
+
+\begin{table}[H]
+\centering
+\caption{Test split in thirds by repository size (non-test source files). Overlap: the resampling site overlaps the reference fix.}
+\label{tab:reposize}
+\small
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Third & Tasks & Median files & E4B overlap & E4B written & E2B overlap & E2B written\\
+\midrule
+smallest & 33 & 14 & 19 (58\%) & 13 & 17 (52\%) & 11\\
+middle & 34 & 31.5 & 18 (53\%) & 9 & 13 (38\%) & 7\\
+largest & 33 & 106 & 24 (73\%) & 15 & 20 (61\%) & 13\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+A lenient leak flag marks a task whose statement contains a line the reference fix adds or a code-like token it introduces (45 of 100 tasks). On pool A, selection gains concentrate on flagged tasks: E2B 5 $\to$ 11 on the 45 flagged tasks and 3 $\to$ 7 on the other 55; E4B 11 $\to$ 15 and 12 $\to$ 14. No task is lost in either group.
+
+\subsection{Released graded candidates}
+
+19 runs, 38,141 candidate records, 13,829 distinct patches (1,315 correct). One distinct patch was graded both ways across runs.
+
+\section{Fine-tuning recipe}
+\label{app:ft}
+
+\paragraph{Data.} \emph{Reference-fix SFT}: 932 built non-test tasks were candidates; 238 had reference hunks outside the region and 265 touched other files, and 1 had no region, leaving 428 pairs, of which 427 fit in 4,096 tokens. \emph{Self-distillation}: two rounds of reasoning-enabled sampling at the reference region on the 344 training tasks (24 samples per task), every sample graded by the unmodified grader, gave 1,727 correct edits on 119 tasks after the test-set guard; at most 6 per task were kept (481 examples), with the reasoning (thought channel and answer) or with the reasoning removed and no thinking token in the system prompt. \emph{DPO}: chosen = a correct own edit, rejected = an incorrect own edit of the same prompt, at most 4 pairs per task (186 pairs).
+
+\paragraph{Trainer.} The trainer loads the served checkpoint and dequantizes the int4 weights to bf16 (text stack only). Adapter tensor names match the serving engine's layout, so the adapter is served directly. The chat template is rendered to text exactly as the server renders it; the loss is on completion tokens only; final-logit soft-capping is applied as in the model configuration. The validation split is by task, and the adapter with the best validation loss is kept (SFT). For DPO the reference policy is the initial adapter (scored once and cached), log-probabilities are summed over the whole completion (reasoning and answer), and a small likelihood anchor on the chosen completion guards against collapse; the adapter after the last epoch is served (held-out pair accuracy 0.53 before training, 0.79 after epoch 2, 0.68 after epoch 3).
+
+\begin{table}[H]
+\centering
+\caption{Fine-tuning hyper-parameters (E4B).}
+\label{tab:hparams}
+\small
+\begin{tabularx}{\linewidth}{@{}lL@{}}
+\toprule
+Setting & Value\\
+\midrule
+Base weights & int4 QAT checkpoint served by the competition, dequantized to bf16\\
+LoRA & rank 16, alpha 16, dropout 0.05\\
+Target modules & \texttt{q\_proj k\_proj v\_proj o\_proj gate\_proj up\_proj down\_proj}\\
+Optimizer & AdamW, weight decay 0, gradient clipping 1.0, seed 42\\
+Schedule & 5\% warm-up, then cosine\\
+SFT & learning rate $10^{-4}$, 2 epochs, gradient accumulation 8, max length 4,096 (8,192 with reasoning)\\
+Validation & 25 examples, split by task; best validation loss kept\\
+DPO & $\beta = 0.1$, learning rate $2\times 10^{-5}$, 3 epochs, gradient accumulation 4, max length 8,192, anchor 0.2\\
+Software & transformers 5.13.1 with PEFT; served with vLLM 0.19.1 (\texttt{--enable-lora}, max rank 16)\\
+Hardware & one 48\,GB GPU per arm for training, serving and generation\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Sliding-window mask fix.} Gemma 4 has 35 sliding-window layers. Our first trainer registered a custom attention function without a mask builder; the library then passed no attention mask, and those layers ran full causal attention in training while the served model applies the window. Per-token log-likelihoods differed by up to 0.48 nats between the training forward pass and serving. The fixed trainer builds the window mask; training and serving then agree within 0.001 for the base model and every adapter, and a unit test guards the mask.
+
+\paragraph{Sanity checks, run before trusting any arm.} (1) \emph{Train/serve agreement}: mean negative log-likelihood of the completion tokens under the training forward pass, base and adapter, on trained and held-out examples, compared with the identical token ids scored by the served int4 model plus adapter. (2) \emph{Overfit test}: a deliberate overfit adapter (52 short own edits, 8 epochs, last checkpoint) reproduces its training edits in 90\% of samples against 15\% for the base model (4 samples per task).
+
+\paragraph{Serving and evaluation.} The adapter generates the edits and the base model the reproduction tests, with 8 edits and 4 tests per task on the 100 test tasks, using the same regions and agent patches as the matching base run; every candidate is graded with the unmodified grader and compared per task with a sign test.
+
+\section{The graded-candidate selection benchmark}
+\label{app:benchmark}
+
+\paragraph{Definition.} Each released selection record holds the candidate patches of one task with everything a selector may use at test time (applies, compiles, related-test outcomes, per-reproduction-test pass vector and failure signature, identical-patch cluster size) and the true outcome: \texttt{resolved}, the unmodified grader's verdict. A selector maps a record to one candidate label; its score is the number of tasks whose chosen candidate resolves. The ceiling is the number of written tasks.
+
+\paragraph{Baselines.} CodeT picks 30 of 100 on \texttt{ers\_e4b\_v6} (37 written) and 16 of 100 on \texttt{ers\_e2b\_v7} (31 written); the agent's patch alone scores 23 and 8. The alternative rules of \cref{tab:rules} are further baselines.
+
+\paragraph{No-peeking rule.} A selector must not read \texttt{resolved} or any other held-out grade; a unit test checks this for the built-in rules. Because the candidate sources and rules of this paper were developed on the same 100 tasks, a new selector should be developed on the training-task runs (\texttt{ers\_e4b\_selfgen}, \texttt{ers\_e4b\_selfgen2}) and evaluated once on the test-split pools.
+
+\section{Pipeline audit: defects found and fixed before the final numbers}
+\label{app:audit}
+
+The dated experiment log released with the data records defects found during the work and their fixes. Every number in this paper comes from the fixed code; results computed before a fix were withdrawn or regenerated.
+\begin{enumerate}
+  \item \textbf{Reproduction-test collection.} All reproduction tests of a candidate ran in one pytest call; one model-written file that failed to import stopped collection, and every test read as failing. With 32 tests per task, pools B and C had a reproduction signal on 2 of 100 tasks, so their first selection results were invalid. Fixed by continuing past collection errors; affected records were reselected (hidden grades unaffected).
+  \item \textbf{Training attention mask.} The sliding-window mask bug of \cref{sec:sanity}: every adapter trained before the fix was fitted to a different network than the one served. All arms were retrained with the fixed trainer.
+  \item \textbf{Diff parser.} The changed-lines parser read the \texttt{+++ b/path} header as an added line, creating a phantom change in every file. This inflated the share of failed patches on the right definition and misplaced ERS regions for some module-level patches. Fixed and all affected analyses and regions regenerated.
+  \item \textbf{Selection checks.} Collection errors counted as zero failures (import-breaking candidates passed the related-test check); output truncation; non-anchored SEARCH matching; corrupted end-of-file-newline patches; stale bytecode risk. Fixed in a new selection version; the budget pools were reselected on it.
+  \item \textbf{Training data.} The self-distillation validation split leaked training tasks; 8 training tasks shared an issue text with test tasks (now removed by a guard); the changed-lines-only loss never trained format tokens; DPO scored only the answer (now the full completion).
+  \item \textbf{Analysis.} A figure had used the better of two rules per run, a choice that depends on hidden results (now CodeT throughout); per-edit correctness is now reported per sampled edit; resampled-only columns were added; the leak check was restricted to code-like tokens.
+  \item \textbf{Result synchronization.} A parallel sharded selection run of E4B's pool B lost half its records to stale uploads overwriting fresh ones; the partial result was not reported, the sync was changed to upload only files a worker wrote, and the run was repeated. A separate sync step skipped same-size files; all result syncs now compare timestamps.
+\end{enumerate}
+The log also records the rule decision: after E2B's pool B gave the five rules within one task of each other, CodeT was fixed as the rule for E4B's pool-B run before any of its output existed, with the others reported as sensitivity checks. That decision was made before defect 1 was found; on the fixed runner the rules again stayed within one task on E2B, and the decision stood.
+
+\section{Changes from the competition version}
+\label{app:changes}
+
+The competition version was limited to 3,000 words. This version restores material that was cut and changes no reported number. Added: the related-work section moved forward and expanded with full bibliographic entries; the per-repository pool funnel, the causes of failed verification and the stage-by-stage public-task soundness funnel (\cref{app:pool}); the full audit of the competition's code graphs and embeddings and our call-graph statistics (\cref{app:pool,app:graphs}); where failed patches land and the repository-size split (\cref{sec:find}); the reference-site cross-tabulation and the resampling-site table (\cref{tab:site,tab:refsite}); the budget split by fix size (\cref{tab:structure}) and on the training tasks; the full fine-tuning comparison with per-task sign tests and the mechanism table (\cref{tab:ft,tab:ftmech}); the ERS prompts and candidate labels (\cref{app:prompts}); per-run tables with all sign tests (\cref{app:runs}); the fine-tuning recipe (\cref{app:ft}); the selection benchmark definition (\cref{app:benchmark}); the pipeline audit (\cref{app:audit}); and an expanded limitations section addressing single-region localization, library size, one model family, one run per pool and the nesting of pool B in pool A.
+
+\end{document}

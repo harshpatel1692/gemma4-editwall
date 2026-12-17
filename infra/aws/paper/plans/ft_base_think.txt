@@ -1,0 +1,2 @@
+TRAINER=none
+GEN="--think --n 8 --m 4 --max-tokens 8192"

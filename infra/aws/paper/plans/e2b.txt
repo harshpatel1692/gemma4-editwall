@@ -1,0 +1,3 @@
+e2b_bf gemma-4-e2b-it-qat-w4a16-ct pool100 2 --no-graph-tools
+e2b_loc gemma-4-e2b-it-qat-w4a16-ct pool100 2 --no-graph-tools --locate
+e2b_nothink gemma-4-e2b-it-qat-w4a16-ct pool100 2 --no-graph-tools --thinking 0

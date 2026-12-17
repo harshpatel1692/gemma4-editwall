@@ -1,0 +1,15 @@
+gemma4-editwall
+Copyright 2026 Harsh Patel
+
+This product includes software developed by Harsh Patel, licensed under the Apache License, Version 2.0 (LICENSE).
+
+Third-party material:
+- Task texts (issues, pull requests, reference and test patches) and the code in the repository snapshots come from
+  15 open-source Python repositories, each under its own license (see LICENSES.md). Snapshots carry the repository's
+  license file at their root.
+- Model outputs in the released data were generated with Google's Gemma 4 E2B and E4B models (Apache-2.0). The LoRA
+  adapters are trained on google/gemma-4-E4B-it-qat-w4a16-ct (Apache-2.0). Gemma is a trademark of Google LLC; this
+  project is not affiliated with or endorsed by Google or Kaggle.
+- The grader, sandbox image and agent harness of the Gemma 4 Developer Agent competition are not included. Code that
+  calls them (tasks/verify_pool.py, scripts/paper/ers.py select, scripts/paper/repro_obs.py) expects them to be
+  obtained from the competition (see ENVIRONMENT.md).

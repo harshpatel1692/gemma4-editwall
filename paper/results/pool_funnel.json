@@ -1,0 +1,264 @@
+{
+ "funnel": {
+  "Textualize__textual": {
+   "candidates_all": 604,
+   "built": 120,
+   "build_rejects": 0,
+   "kept_stage4": 19,
+   "kept_final": 19,
+   "passes_without_fix": 5,
+   "gold_fails": 96,
+   "flaky": 0
+  },
+  "agronholm__anyio": {
+   "candidates_all": 207,
+   "built": 190,
+   "build_rejects": 0,
+   "kept_stage4": 1,
+   "kept_final": 3,
+   "passes_without_fix": 0,
+   "gold_fails": 187,
+   "flaky": 0
+  },
+  "encode__httpcore": {
+   "candidates_all": 23,
+   "built": 7,
+   "build_rejects": 0,
+   "kept_stage4": 0,
+   "kept_final": 0,
+   "passes_without_fix": 0,
+   "gold_fails": 7,
+   "flaky": 0
+  },
+  "encode__starlette": {
+   "candidates_all": 237,
+   "built": 176,
+   "build_rejects": 0,
+   "kept_stage4": 6,
+   "kept_final": 6,
+   "passes_without_fix": 2,
+   "gold_fails": 168,
+   "flaky": 0
+  },
+  "executablebooks__markdown-it-py": {
+   "candidates_all": 16,
+   "built": 10,
+   "build_rejects": 0,
+   "kept_stage4": 7,
+   "kept_final": 7,
+   "passes_without_fix": 0,
+   "gold_fails": 3,
+   "flaky": 0
+  },
+  "fastapi__typer": {
+   "candidates_all": 70,
+   "built": 60,
+   "build_rejects": 0,
+   "kept_stage4": 32,
+   "kept_final": 32,
+   "passes_without_fix": 1,
+   "gold_fails": 27,
+   "flaky": 0
+  },
+  "hynek__structlog": {
+   "candidates_all": 70,
+   "built": 54,
+   "build_rejects": 0,
+   "kept_stage4": 15,
+   "kept_final": 20,
+   "passes_without_fix": 5,
+   "gold_fails": 29,
+   "flaky": 0
+  },
+  "jd__tenacity": {
+   "candidates_all": 48,
+   "built": 42,
+   "build_rejects": 0,
+   "kept_stage4": 9,
+   "kept_final": 34,
+   "passes_without_fix": 8,
+   "gold_fails": 0,
+   "flaky": 0
+  },
+  "marshmallow-code__marshmallow": {
+   "candidates_all": 74,
+   "built": 63,
+   "build_rejects": 0,
+   "kept_stage4": 31,
+   "kept_final": 36,
+   "passes_without_fix": 22,
+   "gold_fails": 5,
+   "flaky": 0
+  },
+  "pallets__click": {
+   "candidates_all": 158,
+   "built": 137,
+   "build_rejects": 0,
+   "kept_stage4": 103,
+   "kept_final": 104,
+   "passes_without_fix": 12,
+   "gold_fails": 21,
+   "flaky": 0
+  },
+  "pallets__jinja": {
+   "candidates_all": 25,
+   "built": 12,
+   "build_rejects": 0,
+   "kept_stage4": 9,
+   "kept_final": 9,
+   "passes_without_fix": 1,
+   "gold_fails": 2,
+   "flaky": 0
+  },
+  "pallets__werkzeug": {
+   "candidates_all": 140,
+   "built": 88,
+   "build_rejects": 0,
+   "kept_stage4": 46,
+   "kept_final": 46,
+   "passes_without_fix": 13,
+   "gold_fails": 29,
+   "flaky": 0
+  },
+  "pygments__pygments": {
+   "candidates_all": 30,
+   "built": 20,
+   "build_rejects": 0,
+   "kept_stage4": 16,
+   "kept_final": 16,
+   "passes_without_fix": 3,
+   "gold_fails": 1,
+   "flaky": 0
+  },
+  "python-attrs__attrs": {
+   "candidates_all": 83,
+   "built": 53,
+   "build_rejects": 0,
+   "kept_stage4": 36,
+   "kept_final": 36,
+   "passes_without_fix": 9,
+   "gold_fails": 8,
+   "flaky": 0
+  },
+  "python-jsonschema__jsonschema": {
+   "candidates_all": 11,
+   "built": 6,
+   "build_rejects": 0,
+   "kept_stage4": 3,
+   "kept_final": 3,
+   "passes_without_fix": 1,
+   "gold_fails": 2,
+   "flaky": 0
+  },
+  "python-poetry__tomlkit": {
+   "candidates_all": 127,
+   "built": 104,
+   "build_rejects": 0,
+   "kept_stage4": 73,
+   "kept_final": 73,
+   "passes_without_fix": 8,
+   "gold_fails": 23,
+   "flaky": 0
+  }
+ },
+ "total": {
+  "candidates_all": 1923,
+  "built": 1142,
+  "build_rejects": 0,
+  "kept_stage4": 406,
+  "kept_final": 444,
+  "passes_without_fix": 90,
+  "gold_fails": 608,
+  "flaky": 0
+ },
+ "gold_fail_causes": {
+  "Textualize__textual": {
+   "fixture / plugin missing": 52,
+   "other": 16,
+   "assertion failure (behaviour differs)": 3,
+   "async plugin disabled by grader (-p no:anyio)": 24,
+   "no tests collected": 1
+  },
+  "agronholm__anyio": {
+   "other": 27,
+   "async plugin disabled by grader (-p no:anyio)": 130,
+   "assertion failure (behaviour differs)": 10,
+   "no tests collected": 19,
+   "missing module": 1
+  },
+  "encode__httpcore": {
+   "missing module": 3,
+   "async plugin disabled by grader (-p no:anyio)": 3,
+   "no tests collected": 1
+  },
+  "encode__starlette": {
+   "async plugin disabled by grader (-p no:anyio)": 168
+  },
+  "executablebooks__markdown-it-py": {
+   "fixture / plugin missing": 2,
+   "no tests collected": 1
+  },
+  "fastapi__typer": {
+   "other": 2,
+   "assertion failure (behaviour differs)": 15,
+   "dependency version drift (import/attr/type errors)": 7,
+   "missing repo file / submodule": 3
+  },
+  "hynek__structlog": {
+   "missing module": 9,
+   "assertion failure (behaviour differs)": 8,
+   "other": 6,
+   "dependency version drift (import/attr/type errors)": 4,
+   "no tests collected": 1,
+   "async plugin disabled by grader (-p no:anyio)": 1
+  },
+  "marshmallow-code__marshmallow": {
+   "other": 3,
+   "dependency version drift (import/attr/type errors)": 1,
+   "no tests collected": 1
+  },
+  "pallets__click": {
+   "test timeout": 4,
+   "other": 9,
+   "missing repo file / submodule": 1,
+   "assertion failure (behaviour differs)": 5,
+   "no tests collected": 2
+  },
+  "pallets__jinja": {
+   "other": 1,
+   "dependency version drift (import/attr/type errors)": 1
+  },
+  "pallets__werkzeug": {
+   "test timeout": 5,
+   "missing module": 24
+  },
+  "pygments__pygments": {
+   "no tests collected": 1
+  },
+  "python-attrs__attrs": {
+   "other": 3,
+   "test timeout": 1,
+   "assertion failure (behaviour differs)": 2,
+   "no tests collected": 1,
+   "dependency version drift (import/attr/type errors)": 1
+  },
+  "python-jsonschema__jsonschema": {
+   "no tests collected": 1,
+   "dependency version drift (import/attr/type errors)": 1
+  },
+  "python-poetry__tomlkit": {
+   "missing repo file / submodule": 23
+  }
+ },
+ "gold_fail_causes_total": {
+  "fixture / plugin missing": 54,
+  "other": 67,
+  "assertion failure (behaviour differs)": 43,
+  "async plugin disabled by grader (-p no:anyio)": 326,
+  "no tests collected": 29,
+  "missing module": 37,
+  "dependency version drift (import/attr/type errors)": 15,
+  "missing repo file / submodule": 27,
+  "test timeout": 10
+ }
+}

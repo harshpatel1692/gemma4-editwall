@@ -1,0 +1,6 @@
+[{"name": "sft", "adapter": "/adapters/out", "data": "/work/runs/paper/sft/edit_sft.jsonl", "max_len": 4096, "val": 25, "kind": "sft"},
+ {"name": "sft2", "adapter": "/adapters/out2", "data": "/work/runs/paper/sft/edit_sft.jsonl", "max_len": 4096, "val": 25, "kind": "sft"},
+ {"name": "sft3", "adapter": "/adapters/out3", "data": "/work/runs/paper/sft/selfdistill.jsonl", "max_len": 8192, "val": 15, "kind": "sft"},
+ {"name": "sft4", "adapter": "/adapters/out4", "data": "/work/runs/paper/sft/selfdistill_nothink.jsonl", "max_len": 4096, "val": 15, "kind": "sft"},
+ {"name": "dpo", "adapter": "/adapters/out_dpo", "data": "/work/runs/paper/sft/pref_dpo.jsonl", "max_len": 8192, "val": 0, "kind": "dpo"},
+ {"name": "kto", "adapter": "/adapters/out_kto", "data": "/work/runs/paper/sft/pref_kto.jsonl", "max_len": 8192, "val": 0, "kind": "kto"}]

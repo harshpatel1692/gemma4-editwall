@@ -1,0 +1,44 @@
+{
+ "agent_resolved": {
+  "e2b_bf": 8,
+  "e2b_bf_s2": 13,
+  "e2b_loc": 12,
+  "e2b_long": 12,
+  "e2b_nothink": 7,
+  "e2b_t1": 11,
+  "e2b_t1_s2": 11,
+  "e4b_bf": 24,
+  "e4b_bf_s2": 20,
+  "e4b_loc": 22,
+  "e4b_long": 27,
+  "e4b_nothink": 19,
+  "e4b_t1": 28,
+  "e4b_t1_s2": 19
+ },
+ "e4b_t1_repeat": {
+  "n": 100,
+  "only_first": 11,
+  "only_second": 2,
+  "sign_p": 0.0225
+ },
+ "edit_share_pct": {
+  "graph_context": {
+   "e4b": {
+    "without": 20.8,
+    "with": 20.0
+   },
+   "e2b": {
+    "without": 11.2,
+    "with": 11.5
+   }
+  },
+  "e4b_revision_vs_fresh": {
+   "revised": 17.1,
+   "fresh": 19.6
+  }
+ },
+ "tasks": {
+  "n": 444,
+  "statement_from_issue": 208
+ }
+}

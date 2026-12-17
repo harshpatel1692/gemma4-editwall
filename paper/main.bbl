@@ -1,0 +1,132 @@
+\begin{thebibliography}{16}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Bellam(2026)]{bellam2026structural}
+Saurav Bellam.
+\newblock How much do structural tools help small coding agents? {A}
+  placebo-controlled scale study of code localization, 2026.
+\newblock arXiv:2610.33958.
+
+\bibitem[Brown et~al.(2024)Brown, Juravsky, Ehrlich, Clark, Le, R{\'e}, and
+  Mirhoseini]{brown2024monkeys}
+Bradley Brown, Jordan Juravsky, Ryan Ehrlich, Ronald Clark, Quoc~V. Le,
+  Christopher R{\'e}, and Azalia Mirhoseini.
+\newblock Large language monkeys: Scaling inference compute with repeated
+  sampling, 2024.
+\newblock arXiv:2407.21787.
+
+\bibitem[Chen et~al.(2023)Chen, Zhang, Nguyen, Zan, Lin, Lou, and
+  Chen]{chen2023codet}
+Bei Chen, Fengji Zhang, Anh Nguyen, Daoguang Zan, Zeqi Lin, Jian-Guang Lou, and
+  Weizhu Chen.
+\newblock {CodeT}: Code generation with generated tests.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2023.
+\newblock arXiv:2207.10397.
+
+\bibitem[Chen et~al.(2025)Chen, Tang, Deng, Wu, Wu, Jiang, Prasanna, Cohan, and
+  Wang]{chen2025locagent}
+Zhaoling Chen, Xiangru Tang, Gangda Deng, Fang Wu, Jialong Wu, Zhiwei Jiang,
+  Viktor Prasanna, Arman Cohan, and Xingyao Wang.
+\newblock {LocAgent}: Graph-guided {LLM} agents for code localization.
+\newblock In \emph{Annual Meeting of the Association for Computational
+  Linguistics (ACL)}, 2025.
+\newblock arXiv:2503.09089.
+
+\bibitem[Ehrlich et~al.(2025)Ehrlich, Brown, Juravsky, Clark, R{\'e}, and
+  Mirhoseini]{ehrlich2025codemonkeys}
+Ryan Ehrlich, Bradley Brown, Jordan Juravsky, Ronald Clark, Christopher R{\'e},
+  and Azalia Mirhoseini.
+\newblock {CodeMonkeys}: Scaling test-time compute for software engineering,
+  2025.
+\newblock arXiv:2501.14723.
+
+\bibitem[{Gemma Team}(2026)]{gemma4}
+{Gemma Team}.
+\newblock Gemma 4 technical report, 2026.
+\newblock arXiv:2607.02770.
+
+\bibitem[Gluzdov(2026)]{gluzdov2026kit}
+Gluzdov.
+\newblock Gemma 4 serving and {LoRA} verification kit.
+\newblock Kaggle dataset,
+  \url{https://www.kaggle.com/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit},
+  2026.
+
+\bibitem[Henao(2026)]{henao2026budgetfit}
+Henao.
+\newblock Gemma 4 agent: Budget-fit single agent.
+\newblock Kaggle notebook,
+  \url{https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent},
+  2026.
+
+\bibitem[Jain et~al.(2025)Jain, Singh, Shetty, Zheng, Sen, and
+  Stoica]{jain2025r2egym}
+Naman Jain, Jaskirat Singh, Manish Shetty, Liang Zheng, Koushik Sen, and Ion
+  Stoica.
+\newblock {R2E-Gym}: Procedural environments and hybrid verifiers for scaling
+  open-weights {SWE} agents.
+\newblock In \emph{Conference on Language Modeling (COLM)}, 2025.
+\newblock arXiv:2504.07164.
+
+\bibitem[Jimenez et~al.(2024)Jimenez, Yang, Wettig, Yao, Pei, Press, and
+  Narasimhan]{jimenez2024swebench}
+Carlos~E. Jimenez, John Yang, Alexander Wettig, Shunyu Yao, Kexin Pei, Ofir
+  Press, and Karthik Narasimhan.
+\newblock {SWE-bench}: Can language models resolve real-world {GitHub} issues?
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2024.
+\newblock arXiv:2310.06770.
+
+\bibitem[Khatib et~al.(2025)Khatib, Mathews, and
+  Nagappan]{khatib2025assertflip}
+Lara Khatib, Noble~Saji Mathews, and Meiyappan Nagappan.
+\newblock {AssertFlip}: Reproducing bugs via inversion of {LLM}-generated
+  passing tests, 2025.
+\newblock arXiv:2507.17542.
+
+\bibitem[Kim et~al.(2026)Kim, Wang, Cui, Farmahinifarahani, Zhuo, Garg, Ray,
+  Mukherjee, and Kumar]{kim2026coherence}
+Myeongsoo Kim, Dingmin Wang, Siwei Cui, Farima Farmahinifarahani, Terry~Yue
+  Zhuo, Shweta Garg, Baishakhi Ray, Rajdeep Mukherjee, and Varun Kumar.
+\newblock Coherence collapse: Diagnosing why code agents fail after reaching
+  the right code, 2026.
+\newblock arXiv:2603.24631.
+
+\bibitem[Ouyang et~al.(2025)Ouyang, Yu, Ma, Xiao, Zhang, Jia, Han, Zhang, and
+  Yu]{ouyang2025repograph}
+Siru Ouyang, Wenhao Yu, Kaixin Ma, Zilin Xiao, Zhihan Zhang, Mengzhao Jia,
+  Jiawei Han, Hongming Zhang, and Dong Yu.
+\newblock {RepoGraph}: Enhancing {AI} software engineering with
+  repository-level code graph.
+\newblock In \emph{International Conference on Learning Representations
+  (ICLR)}, 2025.
+\newblock arXiv:2410.14684.
+
+\bibitem[Pan et~al.(2025)Pan, Wang, Neubig, Jaitly, Ji, Suhr, and
+  Zhang]{pan2025swegym}
+Jiayi Pan, Xingyao Wang, Graham Neubig, Navdeep Jaitly, Heng Ji, Alane Suhr,
+  and Yizhe Zhang.
+\newblock Training software engineering agents and verifiers with {SWE-Gym}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2025.
+\newblock arXiv:2412.21139.
+
+\bibitem[Sunkaraneni et~al.(2026)Sunkaraneni, Beneventano, Neumarker, Poggio,
+  and Galanti]{sunkaraneni2026amplification}
+Varun Sunkaraneni, Pierfrancesco Beneventano, Riccardo Neumarker, Tomaso
+  Poggio, and Tomer Galanti.
+\newblock Inference-time amplification of weak reasoning models, 2026.
+\newblock arXiv:2605.14163.
+
+\bibitem[Xia et~al.(2025)Xia, Deng, Dunn, and Zhang]{xia2025agentless}
+Chunqiu~Steven Xia, Yinlin Deng, Soren Dunn, and Lingming Zhang.
+\newblock Agentless: Demystifying {LLM}-based software engineering agents.
+\newblock In \emph{Proceedings of the ACM International Conference on the
+  Foundations of Software Engineering (FSE)}, 2025.
+\newblock arXiv:2407.01489.
+
+\end{thebibliography}

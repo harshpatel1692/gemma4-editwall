@@ -1,0 +1,38 @@
+name: ci
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - name: unit tests
+        run: make test
+      - name: paper and site numbers match the result files
+        run: make check
+  reproduce:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r requirements.txt
+      - uses: actions/cache@v4
+        with:
+          path: data
+          key: data-${{ hashFiles('scripts/download_data.py') }}
+      - name: download data (Hugging Face)
+        run: test -f data/tasks.jsonl || python scripts/download_data.py --no-graphs
+      - name: reproduce every number
+        run: make reproduce
+      - name: selection benchmark baselines
+        run: make benchmark
+      - name: run-level numbers recomputed from the data
+        run: python paper/make_run_stats.py --release data --check

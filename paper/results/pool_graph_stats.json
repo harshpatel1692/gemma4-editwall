@@ -1,0 +1,14 @@
+{
+ "tasks": 444,
+ "totals": {
+  "contains": 473092,
+  "inherits": 76755,
+  "calls/bare": 338983,
+  "calls/self": 104758,
+  "calls/super": 15653,
+  "calls/classattr": 14753,
+  "calls/module": 109188,
+  "nodes": 823800,
+  "async_nodes": 38876
+ }
+}

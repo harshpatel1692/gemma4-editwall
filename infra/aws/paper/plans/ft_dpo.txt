@@ -1,0 +1,4 @@
+DATA=sft/pref_dpo_v2.jsonl
+TRAINER=dpo
+TARGS="--beta 0.1 --lr 2e-5 --epochs 3 --accum 4 --max-len 8192"
+GEN="--think --n 8 --m 4 --max-tokens 8192"

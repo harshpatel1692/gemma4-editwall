@@ -1,0 +1,13 @@
+data/
+.venv/
+__pycache__/
+*.pyc
+.qa/
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.toc
+fig1_error_budget.png
+competition_description/
+infra/aws/paper/env.sh
