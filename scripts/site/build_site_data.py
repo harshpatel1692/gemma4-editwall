@@ -78,19 +78,14 @@ def sr_diff(raw):
 
 
 def images():
-    """Figures for the page (WebP, 1400 px wide) and the social card (PNG, 1200x600); needs Pillow, else copies the PNGs."""
-    img = R / "docs" / "img"; img.mkdir(parents=True, exist_ok=True); fig = R / "paper" / "figures"
+    """The social card (PNG, 1200x600) from the paper's cover figure; needs Pillow, else copies the PNG."""
+    img = R / "docs" / "img"; img.mkdir(parents=True, exist_ok=True); cover = R / "paper" / "figures" / "cover.png"
     try:
         from PIL import Image
     except ImportError:
         import shutil
-        for f in ("fig_ers", "fig_testbed"):
-            shutil.copy(fig / f"{f}.png", img / f"{f}.png")
-        shutil.copy(fig / "cover.png", img / "og.png"); return
-    for f in ("fig_ers", "fig_testbed"):
-        im = Image.open(fig / f"{f}.png").convert("RGB"); w = min(1400, im.width)
-        im.resize((w, round(im.height * w / im.width)), Image.LANCZOS).save(img / f"{f}.webp", "WEBP", quality=88, method=6)
-    Image.open(fig / "cover.png").convert("RGB").resize((1200, 600), Image.LANCZOS).save(img / "og.png", "PNG", optimize=True)
+        shutil.copy(cover, img / "og.png"); return
+    Image.open(cover).convert("RGB").resize((1200, 600), Image.LANCZOS).save(img / "og.png", "PNG", optimize=True)
 
 
 def main():
@@ -131,7 +126,7 @@ def main():
             split[key] = {"tasks": len(sel), "written": w, "agent": ag, "picked": r["picked"], "pct": round(100 * w / len(sel))}
         numbers["budget"][model] = {"run": run, **bud, "split": split, "cells": cells}
         p = B["pools"][run]
-        numbers["pools"][model] = {"pool": p["pool"], "agent": p["full"]["agent"], "codet": p["full"]["picked"], "oracle": p["full"]["oracle"], "cands_per_task": p["full"]["cands_per_task"], "tests_per_task": p["tests_per_task"],
+        numbers["pools"][model] = {"pool": p["pool"], "agent": p["full"]["agent"], "codet": p["full"]["picked"], "oracle": p["full"]["oracle"], "cands_per_task": p["full"]["cands_per_task"], "cands": round(p["full"]["cands_per_task"]), "tests_per_task": p["tests_per_task"],
                                    "tasks_with_valid_test": p["tasks_with_valid_test"], "p": p["full"]["p"]}
         numbers["rules"][model] = B["rules"][model]
         # --- selection playground: one bit per task for each (candidate source, rule)
@@ -157,7 +152,8 @@ def main():
         f = B["find"][model]
         numbers["find"][model] = {"overlap": f["site"]["overlaps the reference fix"], "same_file": f["site"]["same file, elsewhere"],
                                   "other_file": f["site"]["other file"], **{k: f["reference_site"][k] for k in ("tasks", "agent_site", "reference_site")},
-                                  "missed": f["reference_site"]["missed"], "overlapped": f["reference_site"]["overlapped"]}
+                                  "missed": f["reference_site"]["missed"], "overlapped": f["reference_site"]["overlapped"],
+                                  "ref_none_pct": round(100 * (1 - f["reference_site"]["reference_site"] / f["reference_site"]["tasks"]))}
     tr = B["train_reference_site"]
     for key, name in (("all", "all"), ("single", "single-site fix (one block, one file)"), ("multi", "multi-site fix (several blocks or files)")):
         numbers["train"][key] = {**tr[name], "pct": round(100 * tr[name]["written"] / tr[name]["tasks"])}

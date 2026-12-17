@@ -4,7 +4,8 @@
   1. docs/data/*.js agree with paper/results/budget.json and ft_mechanism.json, and the per-task cells and selection bits
      recount to the same totals (error budget, CodeT 30/16, oracle 37/31, single-/multi-site written shares, ...).
   2. The headline numbers the page's prose relies on still hold in the result files.
-  3. Every number marked data-k="path" in docs/index.html equals the generated value at that path, and the key ones are present.
+  3. Every number marked data-k="path" in docs/index.html equals the generated value at that path, the key ones are present,
+     and the numbers that follow the model switch (data-m) resolve for both models.
   4. Local assets referenced by the page exist, CNAME is right, the page stays under 1 MB, and no local path or private note leaks.
 
 Usage: python3 scripts/site/check_site.py     (exit status 1 on any failure)
@@ -96,7 +97,7 @@ check((E["id"], E["n_correct"] > 0, E["valid_tests"], E["picks"]["codet"]["ok"])
 # --- 3. numbers in the page
 class Page(HTMLParser):
     def __init__(self):
-        super().__init__(); self.k = []; self.stack = []; self.refs = []
+        super().__init__(); self.k = []; self.m = []; self.stack = []; self.refs = []
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
@@ -105,6 +106,8 @@ class Page(HTMLParser):
                 self.refs.append(a[x])
         if "data-k" in a:
             self.stack.append([a["data-k"], ""])
+        if "data-m" in a:
+            self.m.append((a.get("data-k"), a["data-m"]))
 
     def handle_data(self, d):
         for s in self.stack:
@@ -119,12 +122,23 @@ html = (DOCS / "index.html").read_text(encoding="utf-8")
 pg = Page(); pg.feed(html)
 bad = [(k, v, at(N, k)) for k, v in pg.k if float(v.replace(",", "")) != float(at(N, k))]
 check(not bad, f"{len(pg.k)} data-k numbers in index.html equal the generated data" + (f": {bad}" if bad else ""))
-need = ["budget.E4B.agent", "budget.E4B.added", "budget.E4B.written_not_picked", "budget.E4B.never", "budget.E2B.agent", "budget.E2B.added",
-        "budget.E2B.written_not_picked", "budget.E2B.never", "pools.E4B.codet", "pools.E2B.codet", "pools.E4B.oracle", "pools.E2B.oracle",
-        "budget.E4B.split.single.pct", "budget.E4B.split.multi.pct", "budget.E2B.split.single.pct", "budget.E2B.split.multi.pct",
-        "train.single.pct", "train.multi.pct", "find.E4B.overlap", "find.E2B.overlap"]
-have = {k for k, _ in pg.k}
-check(all(k in have for k in need), "index.html marks every key number" + (f" (missing {[k for k in need if k not in have]})" if not all(k in have for k in need) else ""))
+# numbers that follow the model switch: data-m="a.$.b" must be the E4B path in data-k and must resolve for E2B too
+badm = [(k, m) for k, m in pg.m if k != m.replace("$", "E4B") or not isinstance(at(N, m.replace("$", "E2B")), (int, float))]
+check(not badm, f"{len(pg.m)} data-m numbers switch between E4B and E2B" + (f": {badm}" if badm else ""))
+need = ["budget.$.agent", "budget.$.added", "budget.$.written_not_picked", "budget.$.never", "pools.$.codet", "pools.$.oracle",
+        "budget.$.split.single.pct", "budget.$.split.multi.pct", "agentsplit.$.single.pct", "agentsplit.$.multi.pct",
+        "find.$.overlap", "find.$.agent_site", "find.$.reference_site"]
+have = {m for _, m in pg.m} | {k for k, _ in pg.k}
+miss = [k for k in need + ["train.single.pct", "train.multi.pct", "counts.distinct_patches"] if k not in have]
+check(not miss, "index.html marks every key number" + (f" (missing {miss})" if miss else ""))
+# the write widget's "five agent runs only" view recounts to the paper's agent-run split (site_split.json)
+for m_ in POOLS:
+    P = S["pools"][m_]
+    for key, bit in (("single", "1"), ("multi", "0")):
+        idx = [i for i in range(100) if P["single"][i] == bit]; w = sum(P["src"]["agentruns"]["oracle"][i] == "1" for i in idx)
+        check((w, len(idx)) == (N["agentsplit"][m_][key]["written"], N["agentsplit"][m_][key]["tasks"]), f"select.js {m_} agent runs, {key}-site: {w} of {len(idx)} written")
+words = len(re.sub(r"<[^>]+>", " ", re.sub(r"<(script|noscript|pre)[\s\S]*?</\1>", " ", html[html.index("<body>"):])).split())
+check(words < 1000, f"the page stays a short summary: {words} words of static text (< 1000)")
 
 # --- 4. assets, host, weight, leaks
 local = sorted({r.split("#")[0] for r in pg.refs if not re.match(r"^(https?:|mailto:|data:|#)", r) and r.split("#")[0]})

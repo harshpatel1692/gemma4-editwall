@@ -1,4 +1,4 @@
-\begin{thebibliography}{77}
+\begin{thebibliography}{70}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -20,16 +20,6 @@ Reem Aleithan, Haoran Xue, Mohammad~Mahdi Mohajer, Elijah Nnorom, Gias Uddin,
 \newblock {SWE-Bench+}: Enhanced coding benchmark for {LLMs}, 2024.
 \newblock arXiv:2410.06992.
 
-\bibitem[Antoniades et~al.(2025)Antoniades, {\"O}rwall, Zhang, Xie, Goyal, and
-  Wang]{antoniades2025swesearch}
-Antonis Antoniades, Albert {\"O}rwall, Kexun Zhang, Yuxi Xie, Anirudh Goyal,
-  and William Wang.
-\newblock {SWE-Search}: Enhancing software agents with {Monte Carlo} tree
-  search and iterative refinement.
-\newblock In \emph{International Conference on Learning Representations
-  (ICLR)}, 2025.
-\newblock arXiv:2410.20285.
-
 \bibitem[Badertdinov et~al.(2025)Badertdinov, Golubev, Nekrashevich, Shevtsov,
   Karasik, Andriushchenko, Trofimova, Litvintseva, and
   Yangel]{badertdinov2025swerebench}
@@ -47,11 +37,6 @@ Saurav Bellam.
 \newblock How much do structural tools help small coding agents? {A}
   placebo-controlled scale study of code localization, 2026.
 \newblock arXiv:2610.33958.
-
-\bibitem[Beltagy et~al.(2020)Beltagy, Peters, and Cohan]{beltagy2020longformer}
-Iz~Beltagy, Matthew~E. Peters, and Arman Cohan.
-\newblock Longformer: The long-document transformer, 2020.
-\newblock arXiv:2004.05150.
 
 \bibitem[Biderman et~al.(2024)Biderman, Portes, Gonzalez~Ortiz, Paul,
   Greengard, Jennings, et~al.]{biderman2024lora}
@@ -86,13 +71,6 @@ Bei Chen, Fengji Zhang, Anh Nguyen, Daoguang Zan, Zeqi Lin, Jian-Guang Lou, and
   (ICLR)}, 2023.
 \newblock arXiv:2207.10397.
 
-\bibitem[Chen et~al.(2024)Chen, Lin, Zeng, Zan, Wang, Cheshkov,
-  et~al.]{chen2024coder}
-Dong Chen, Shaoxin Lin, Muhan Zeng, Daoguang Zan, Jian-Gang Wang, Anton
-  Cheshkov, et~al.
-\newblock {CodeR}: Issue resolving with multi-agent and task graphs, 2024.
-\newblock arXiv:2406.01304.
-
 \bibitem[Chen et~al.(2025)Chen, Tang, Deng, Wu, Wu, Jiang, Prasanna, Cohan, and
   Wang]{chen2025locagent}
 Zhaoling Chen, Xiangru Tang, Gangda Deng, Fang Wu, Jialong Wu, Zhiwei Jiang,
@@ -120,13 +98,6 @@ Neil Chowdhury, James Aung, Chan~Jun Shern, Oliver Jaffe, Dane Sherburn, Giulio
 \newblock Introducing {SWE}-bench {Verified}.
 \newblock OpenAI blog post, 2024.
 \newblock URL \url{https://openai.com/index/introducing-swe-bench-verified/}.
-
-\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, Chen, Jun, Kaiser,
-  et~al.]{cobbe2021verifiers}
-Karl Cobbe, Vineet Kosaraju, Mohammad Bavarian, Mark Chen, Heewoo Jun, Lukasz
-  Kaiser, et~al.
-\newblock Training verifiers to solve math word problems, 2021.
-\newblock arXiv:2110.14168.
 
 \bibitem[Ehrlich et~al.(2025)Ehrlich, Brown, Juravsky, Clark, R{\'e}, and
   Mirhoseini]{ehrlich2025codemonkeys}
@@ -171,12 +142,6 @@ Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
   Wang, Lu~Wang, and Weizhu Chen.
 \newblock {LoRA}: Low-rank adaptation of large language models, 2021.
 \newblock arXiv:2106.09685.
-
-\bibitem[Hu et~al.(2025)Hu, Peng, Wang, Xu, and Gao]{hu2025repo2run}
-Ruida Hu, Chao Peng, Xinchen Wang, Junjielong Xu, and Cuiyun Gao.
-\newblock {Repo2Run}: Automated building executable environment for code
-  repository at scale, 2025.
-\newblock arXiv:2502.13681.
 
 \bibitem[Jain et~al.(2025)Jain, Singh, Shetty, Zheng, Sen, and
   Stoica]{jain2025r2egym}
@@ -544,29 +509,10 @@ Boxi Yu, Yuxuan Zhu, Pinjia He, and Daniel Kang.
   Linguistics (ACL)}, 2025.
 \newblock arXiv:2506.09289.
 
-\bibitem[Zan et~al.(2025)Zan, Huang, Liu, Chen, Zhang, Xin,
-  et~al.]{zan2025multiswebench}
-Daoguang Zan, Zhirong Huang, Wei Liu, Hanwu Chen, Linhao Zhang, Shulin Xin,
-  et~al.
-\newblock {Multi-SWE-bench}: A multilingual benchmark for issue resolving.
-\newblock In \emph{Advances in Neural Information Processing Systems (NeurIPS),
-  Datasets and Benchmarks Track}, 2025.
-\newblock arXiv:2504.02605.
-
 \bibitem[Zelikman et~al.(2022)Zelikman, Wu, Mu, and Goodman]{zelikman2022star}
 Eric Zelikman, Yuhuai Wu, Jesse Mu, and Noah~D. Goodman.
 \newblock {STaR}: Bootstrapping reasoning with reasoning, 2022.
 \newblock arXiv:2203.14465.
-
-\bibitem[Zhang et~al.(2023{\natexlab{a}})Zhang, Chen, Zhang, Keung, Liu, Zan,
-  Mao, Lou, and Chen]{zhang2023repocoder}
-Fengji Zhang, Bei Chen, Yue Zhang, Jacky Keung, Jin Liu, Daoguang Zan, Yi~Mao,
-  Jian-Guang Lou, and Weizhu Chen.
-\newblock {RepoCoder}: Repository-level code completion through iterative
-  retrieval and generation.
-\newblock In \emph{Conference on Empirical Methods in Natural Language
-  Processing (EMNLP)}, pages 2471--2484, 2023{\natexlab{a}}.
-\newblock \doi{10.18653/v1/2023.emnlp-main.151}.
 
 \bibitem[Zhang et~al.(2025{\natexlab{a}})Zhang, Li, Dong, Xu, Zhang, Su, Liu,
   and Jin]{zhang2025codedpo}
@@ -595,13 +541,12 @@ Linghao Zhang, Shilin He, Chaoyun Zhang, Yu~Kang, Bowen Li, Chengxing Xie,
 \newblock {SWE}-bench goes live!, 2025{\natexlab{c}}.
 \newblock arXiv:2505.23419.
 
-\bibitem[Zhang et~al.(2023{\natexlab{b}})Zhang, Yu, Hashimoto, Lewis, Yih,
-  Fried, and Wang]{zhang2023coderreviewer}
+\bibitem[Zhang et~al.(2023)Zhang, Yu, Hashimoto, Lewis, Yih, Fried, and
+  Wang]{zhang2023coderreviewer}
 Tianyi Zhang, Tao Yu, Tatsunori~B. Hashimoto, Mike Lewis, Wen-tau Yih, Daniel
   Fried, and Sida~I. Wang.
 \newblock Coder reviewer reranking for code generation.
-\newblock In \emph{International Conference on Machine Learning (ICML)},
-  2023{\natexlab{b}}.
+\newblock In \emph{International Conference on Machine Learning (ICML)}, 2023.
 \newblock arXiv:2211.16490.
 
 \bibitem[Zhang et~al.(2024)Zhang, Ruan, Fan, and

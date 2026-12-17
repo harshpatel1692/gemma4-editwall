@@ -6,7 +6,7 @@
 
 [![arXiv](https://img.shields.io/badge/arXiv-pending-b31b1b.svg)](#citation)
 [![Paper PDF](https://img.shields.io/badge/paper-PDF-blue.svg)](paper/main.pdf)
-[![Site](https://img.shields.io/badge/walkthrough-gemma4--editwall.harshpatel.live-0a7.svg)](https://gemma4-editwall.harshpatel.live)
+[![Site](https://img.shields.io/badge/site-gemma4--editwall.harshpatel.live-0a7.svg)](https://gemma4-editwall.harshpatel.live)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-sound--swe--tasks-ffcc4d.svg)](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks)
 [![Adapters](https://img.shields.io/badge/%F0%9F%A4%97%20LoRA-E4B%20adapters-ffcc4d.svg)](https://huggingface.co/harshpatel2898)
 [![Kaggle dataset](https://img.shields.io/badge/Kaggle-dataset-20beff.svg)](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents)
@@ -30,8 +30,8 @@ This repository has the full paper, all code, and a one-command CPU reproduction
 | **Finding is the cheap part.** The site the agent edits overlaps the reference fix on 61 of 100 tasks (E4B); handed one region of the reference fix instead, 72% of tasks still get no correct edit | `paper/tables/budget.md`, `paper/results/budget.json` |
 | **Writing is the wall.** E4B writes a correct fix for 57% of single-site tasks but 18% of multi-site ones (344 training tasks: 62% vs 17%); LoRA fine-tuning on a few hundred examples does not raise edit correctness (SFT on reference fixes: 20.2% -> 13.2% correct per sampled edit) | `paper/tables/budget.md`, `paper/tables/ft_compare.txt`, `FINETUNING.md` |
 
-The walkthrough at **[gemma4-editwall.harshpatel.live](https://gemma4-editwall.harshpatel.live)** shows the budget,
-lets you try selection rules on the graded candidates, and steps through a worked example.
+The site at **[gemma4-editwall.harshpatel.live](https://gemma4-editwall.harshpatel.live)** is a short interactive summary:
+switch models, filter the 100 tasks, try selection rules on the graded candidates, and step through a worked example.
 
 ## Reproduce (CPU, a few minutes)
 
@@ -79,7 +79,7 @@ patches and per-task results are in the dataset (`agent_runs`).
 
 ```
 paper/            main.tex, main.pdf, figures/, tables/, results/ (JSON behind every table), evidence/ (GPU sanity outputs)
-docs/             the walkthrough site (static; served at gemma4-editwall.harshpatel.live)
+docs/             the summary site (static; served at gemma4-editwall.harshpatel.live)
 scripts/paper/    Edit ReSampling (ers.py), selection rules, budget and analysis scripts, trainers (edit_sft_train.py, edit_pref_train.py)
 scripts/          reproduce.py, download_data.py, hf/ (dataset and adapter card builders), site/ (site data)
 benchmark/        the patch-selection benchmark: loader, baseline rules, scorer

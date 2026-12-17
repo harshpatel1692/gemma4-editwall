@@ -1,4 +1,4 @@
-/* Small Coding Agents Fail at the Edit, Not the Search - walkthrough site. No build step. */
+/* Small Coding Agents Fail at the Edit, Not the Search - summary site. No build step. */
 :root{
   --bg:#f6f4ee; --band:#efece3; --surface:#fffefb; --code:#f1eee6;
   --ink:#1b1a17; --ink2:#3c3a35; --mut:#6f6a61; --faint:#9a9488; --line:#e4ded2; --line2:#d3ccbd;
@@ -48,6 +48,7 @@ p code,li code,td code{font-size:.88em;background:var(--code);border:1px solid v
 
 .wrap{max-width:var(--content);margin:0 auto;padding:0 22px}
 .wrap.wide{max-width:var(--wide)}
+.narrow{max-width:calc(var(--content) - 44px);margin:0 auto}
 
 /* top bar */
 #progress{position:fixed;top:0;left:0;height:2px;width:0;background:var(--accent);z-index:60}
@@ -61,7 +62,19 @@ p code,li code,td code{font-size:.88em;background:var(--code);border:1px solid v
 .navlinks a{color:var(--mut);text-decoration:none}
 .navlinks a:hover,.navlinks a[aria-current="true"]{color:var(--ink)}
 .navlinks a.paper{color:var(--accent);font-weight:500}
-@media (max-width:720px){.navlinks a.opt{display:none}}
+@media (max-width:820px){.navlinks a.opt{display:none}}
+.navlinks{align-items:center}
+.navmodel{display:inline-flex;align-items:center;gap:8px}
+.navmodel .seg button{padding:4px 10px;font-size:13px}
+@media (max-width:460px){.navmodel .ctl-label{display:none}.brand{font-size:.95rem}}
+.sel{font:inherit;font-size:13.5px;padding:6px 10px;border-radius:9px;border:1px solid var(--line2);background:var(--bg);color:var(--ink2);max-width:100%}
+button.lg{all:unset;box-sizing:border-box;display:grid;grid-template-columns:16px 1fr;gap:10px;align-items:start;width:100%;cursor:pointer;padding:6px 8px;margin:-6px -8px;border-radius:8px;border:1px solid transparent}
+button.lg:hover{background:var(--bg)}
+button.lg[aria-pressed="true"]{background:var(--bg);border-color:var(--line2)}
+button.lg:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+.legend li:has(button.lg){display:block}
+.legend.row{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:10px}
+.legend.row li{display:inline-grid;font-size:13.5px}
 
 /* hero */
 header.hero{border-bottom:1px solid var(--line);padding:64px 0 52px}

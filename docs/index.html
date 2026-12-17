@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Small Coding Agents Fail at the Edit, Not the Search</title>
-<meta name="description" content="An error budget for Gemma 4 E2B and E4B on 444 grader-faithful Python tasks: finding the code costs less than writing, picking is partly recoverable, and writing multi-site fixes is the wall. An interactive walkthrough of the paper, with every graded candidate.">
+<meta name="description" content="An error budget for Gemma 4 E2B and E4B on 444 grader-faithful Python tasks: finding the code costs less than writing, picking is partly recoverable, and writing multi-site fixes is the wall. An interactive summary of the paper.">
 <meta name="author" content="Harsh Patel">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#111214" media="(prefers-color-scheme: dark)">
@@ -12,7 +12,7 @@
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gemma4-editwall.harshpatel.live/">
 <meta property="og:title" content="Small Coding Agents Fail at the Edit, Not the Search">
-<meta property="og:description" content="They find the bug. They can't write the fix. An error budget for Gemma 4 on grader-faithful software tasks, as an interactive walkthrough.">
+<meta property="og:description" content="They find the bug. They can't write the fix. An error budget for Gemma 4 on grader-faithful software tasks, as an interactive summary.">
 <meta property="og:image" content="https://gemma4-editwall.harshpatel.live/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
@@ -45,9 +45,14 @@ addEventListener('load', function () { setTimeout(function () {
     <div class="navlinks">
       <a class="opt" href="#budget">Budget</a>
       <a class="opt" href="#find">Find</a>
-      <a class="opt" href="#pick">Pick</a>
       <a class="opt" href="#write">Write</a>
-      <a href="#use">Data &amp; code</a>
+      <a class="opt" href="#pick">Pick</a>
+      <a class="opt" href="#use">Data &amp; code</a>
+      <span class="navmodel"><span class="ctl-label">Model</span>
+        <div class="seg" role="group" aria-label="Model" data-ctl="model">
+          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
+          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
+        </div></span>
       <a class="paper" href="paper.pdf">Paper&nbsp;↗</a>
     </div>
   </div>
@@ -55,225 +60,163 @@ addEventListener('load', function () { setTimeout(function () {
 
 <header id="top" class="hero">
   <div class="wrap">
-    <p class="eyebrow reveal">An interactive walkthrough &middot; Gemma 4 Developer Agent</p>
     <p class="award reveal"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Overall Best Paper &middot; Gemma 4 Developer Agent paper track (Kaggle, 2026)</p>
     <h1 class="reveal">Small coding agents fail at the edit, <span class="alt">not the search.</span></h1>
-    <p class="subtitle reveal">An Error Budget for Gemma 4 on Grader-Faithful Software Tasks</p>
     <p class="hook reveal">They find the bug. They can't write the fix.</p>
-    <p class="lead reveal">Small local coding agents are expected to fail at navigation. I graded every candidate patch that
-    Gemma 4 E2B and E4B produced for 100 test tasks and counted where each task is lost. The agent often reaches the right
-    code. Many tasks are lost because none of about 50 candidate patches is correct, and most of those need a fix that spans
-    several blocks or files. Single-site bugs are often fixed; multi-site fixes are the wall.</p>
+    <p class="lead reveal">I graded every candidate patch that two small Gemma 4 models produced for 100 software tasks, about 50
+    per task, and counted where each task is lost. This page is the short, interactive version; the paper has the method and
+    every number.</p>
     <p class="byline reveal">Harsh Patel &middot; 2026</p>
     <div class="btns reveal">
       <a class="btn primary" href="paper.pdf">Read the paper (PDF)</a>
       <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">Code ↗</a>
       <a class="btn" href="https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks">Dataset ↗</a>
     </div>
-
-    <div class="herobar reveal" role="figure" aria-labelledby="herobar-cap">
-      <div class="sbar" aria-hidden="true">
-        <div class="seg-b bg-solved" style="flex-grow:23">23</div>
-        <div class="seg-b bg-added" style="flex-grow:7">+7</div>
-        <div class="seg-b bg-written" style="flex-grow:7">7</div>
-        <div class="seg-b bg-never never" style="flex-grow:63">63</div>
-      </div>
-      <p class="cap" id="herobar-cap">Where 100 test tasks go for Gemma 4 E4B: the agent solves <span data-k="budget.E4B.agent">23</span>,
-      selection adds <span data-k="budget.E4B.added">7</span>, <span data-k="budget.E4B.written_not_picked">7</span> have a correct
-      fix that is not picked, and <span data-k="budget.E4B.never">63</span> have no correct fix among about 51 candidates.
-      <a href="#budget">Explore the budget ↓</a></p>
-    </div>
   </div>
 </header>
 
 <main id="main">
 
-<!-- 01 PREMISE -->
-<section id="premise">
-  <div class="wrap">
-    <p class="step reveal">01 &middot; the premise</p>
-    <h2 class="reveal">Small agents fail most tasks. Where does it break?</h2>
-    <div class="reveal">
-      <p class="body">The Gemma 4 Developer Agent competition names navigation as an obstacle for small local models
-      ("large codebases are hard to navigate") and ships code graphs and embeddings as agent tools. If finding the code is
-      the bottleneck, better retrieval should be where an agent of this size (E2B, E4B: 2.3B and 4.5B effective parameters) gains most.</p>
-      <p class="body">To resolve a task an agent must do three things: <strong>find</strong> the code, <strong>write</strong>
-      a correct fix, and <strong>pick</strong> that fix among its attempts. I ask which of the three loses the most tasks. I
-      grade every candidate patch offline with each task's held-out tests, and put each task in a bin: solved by
-      the agent, added by test-time selection, written (some candidate passes) but not picked, or never written. Selection can
-      also lose an agent-solved task (one for E2B), so its bin is net. Finding has no bin of its own; an intervention sizes it.</p>
-    </div>
-    <div class="stats three reveal">
-      <div class="stat"><div class="v">Find</div><div class="l">Does the agent edit where the reference fix is? Does handing it the right location help?</div></div>
-      <div class="stat"><div class="v">Write</div><div class="l">Is any of about 50 candidate patches correct under the held-out tests?</div></div>
-      <div class="stat"><div class="v">Pick</div><div class="l">Can the model choose the correct one using only tests it writes itself?</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- 02 TESTBED -->
-<section id="testbed" class="band">
-  <div class="wrap">
-    <p class="step reveal">02 &middot; the testbed</p>
-    <h2 class="reveal">444 tasks that the competition's grader actually measures.</h2>
-    <p class="body reveal">I use the competition's grader unmodified (fresh snapshot, injected wheels, no network) and repair only
-    its inputs. From 1,923 merged pull requests in 16 permissively licensed Python libraries (click, werkzeug, tomlkit, attrs,
-    &hellip;), none among the competition's four, I built 1,142 snapshots. <strong>444 tasks</strong> from 15 of the libraries fail
-    with an empty patch and pass twice with the reference fix. A 100-task test split, stratified by repository, serves the agent
-    experiments; the other 344 tasks are training data.</p>
-    <div class="stats four reveal">
-      <div class="stat"><div class="v num">1,923</div><div class="l">merged pull requests mined</div></div>
-      <div class="stat"><div class="v num">1,142</div><div class="l">snapshots built</div></div>
-      <div class="stat"><div class="v num">444</div><div class="l">execution-verified tasks, 15 libraries</div></div>
-      <div class="stat"><div class="v num">100 + 344</div><div class="l">test split + training tasks</div></div>
-    </div>
-    <figure class="reveal">
-      <div class="figimg"><img src="img/fig_testbed.webp" width="1299" height="339" loading="lazy" decoding="async"
-        alt="Task-pool funnel: 1,923 pull requests mined from 16 libraries, 1,142 snapshots built, 406 verified on the first pass (fails with an empty patch, passes twice with the reference fix), 444 verified after one environment-repair pass, from 15 libraries."></div>
-      <figcaption>Building the task pool (paper Figure 2).</figcaption>
-    </figure>
-
-    <h3 class="reveal">Seven ways the kit mis-measures, silently</h3>
-    <p class="body reveal">On the 129 public tasks with the public wheel directory (Docker backend, fresh cache), 12 verify; after
-    repairing the input-side failures below, 104. These concern the kit as a local testbed; I make no claim about the hidden scorer.</p>
-    <div class="tablewrap reveal">
-      <table class="stack">
-        <caption>Silent failure modes of the kit (snapshots: my 1,142). Paper Table 1.</caption>
-        <thead><tr><th scope="col">Failure</th><th scope="col">Mechanism</th><th scope="col">Measured effect</th></tr></thead>
-        <tbody>
-          <tr><td>Own-package shadowing</td><td data-l="Mechanism">the repository's own release, in the wheel directory, replaces the editable checkout</td><td data-l="Effect">36 of 129 public tasks pass with an empty patch</td></tr>
-          <tr><td>Name-keyed cache</td><td data-l="Mechanism">unpacked wheels cached under a fixed name</td><td data-l="Effect">a stale cache verifies 39 public tasks, a fresh one 12</td></tr>
-          <tr><td>Sandbox leak</td><td data-l="Mechanism">the starter notebook's subprocess sandbox sees host packages</td><td data-l="Effect">verdict differs from Docker's on 11 public tasks</td></tr>
-          <tr><td>Version drift</td><td data-l="Mechanism">only the newest version of each package injected</td><td data-l="Effect">15 snapshots break</td></tr>
-          <tr><td>Silent editable install</td><td data-l="Mechanism"><code>pip install -e . 2&gt;/dev/null || true</code></td><td data-l="Effect">package and plugins absent, no error</td></tr>
-          <tr><td>Missing submodules</td><td data-l="Mechanism">snapshots omit git submodules</td><td data-l="Effect">27 snapshots break</td></tr>
-          <tr><td>Async plugin disabled</td><td data-l="Mechanism">pytest runs with <code>-p no:anyio</code></td><td data-l="Effect">326 snapshots can never pass</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <dl class="spec reveal">
-      <div><dt>Models</dt><dd>Gemma 4 E2B and E4B, served by vLLM 0.19.1 with the competition scorer's flags, one 24&nbsp;GB GPU, the kit's Docker sandbox</dd></div>
-      <div><dt>Agent</dt><dd>the public Budget-Fit configuration (&le;8 minutes, &le;28 tool calls), without the graph and embedding tools that exist only for the competition's own repositories</dd></div>
-      <div><dt>Baseline</dt><dd>E4B resolves 24 tasks and E2B 8; one repeat run each gives 20 and 13. Paired analyses count one flaky E4B task as unresolved, so their baseline is 23</dd></div>
-      <div><dt>Grading</dt><dd>every candidate patch graded offline with the unmodified grader and the task's held-out tests</dd></div>
-    </dl>
-  </div>
-</section>
-
-<!-- 03 ERROR BUDGET -->
+<!-- 1 BUDGET -->
 <section id="budget">
   <div class="wrap">
-    <p class="step reveal">03 &middot; the error budget</p>
+    <p class="step reveal">1 &middot; the error budget</p>
     <h2 class="reveal">One hundred tasks, four bins.</h2>
-    <p class="body reveal">Every one of the 100 test tasks is a cell below, placed in its bin using the largest candidate pool per
-    model (E4B pool B, about 51 candidates per task; E2B pool C, about 46) and the paper's selection rule, CodeT agreement with
-    tests the model writes itself. No held-out test is used to pick.</p>
+    <p class="body reveal">Gemma 4 <span class="mname">E4B</span>'s agent solves <span data-k="budget.E4B.agent" data-m="budget.$.agent">23</span> of 100 tasks. Picking among about
+    <span data-k="pools.E4B.cands" data-m="pools.$.cands">51</span> candidate patches, using only tests the model writes itself, adds <span data-k="budget.E4B.added" data-m="budget.$.added">7</span><span data-only="E2B" hidden>
+    (9 gained, 1 lost)</span>. Another <span data-k="budget.E4B.written_not_picked" data-m="budget.$.written_not_picked">7</span> have a correct patch that was not picked. For
+    <span data-k="budget.E4B.never" data-m="budget.$.never">63</span>, no candidate is correct.</p>
 
     <div class="widget reveal" id="budget-widget">
       <p class="wtitle">Where 100 test tasks go</p>
-      <p class="wsub">Each cell is one real task. Hover, tap or use the arrow keys on the grid to inspect it.</p>
+      <p class="wsub">Each square is one real task. Hover or tap a square; click a bin to isolate it; filter by library.</p>
       <div class="controls">
-        <span class="ctl-label" id="bw-model-l">Model</span>
-        <div class="seg" role="group" aria-labelledby="bw-model-l" data-ctl="model">
+        <span class="ctl-label">Model</span>
+        <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
           <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
         </div>
+        <label class="ctl-label" for="bw-lib">Library</label>
+        <select id="bw-lib" class="sel"><option value="">All 15 libraries</option></select>
       </div>
       <div class="sbar" id="bw-bar" aria-hidden="true"></div>
       <div class="wgrid" style="margin-top:20px">
         <div>
           <div class="waffle" id="bw-grid" tabindex="0" role="group" aria-roledescription="task grid" aria-describedby="bw-detail"></div>
-          <div class="hint">Arrow keys move through tasks; Home/End jump.</div>
+          <div class="hint">Arrow keys move through tasks.</div>
         </div>
         <div>
           <ul class="legend" id="bw-legend"></ul>
-          <div class="detail" id="bw-detail" aria-live="polite">Select a cell to see the task.</div>
+          <div class="detail" id="bw-detail" aria-live="polite">Select a square to see the task.</div>
         </div>
       </div>
       <noscript><p class="cap">E4B: 23 solved by the agent, +7 added by selection, 7 written but not picked, 63 never written.
       E2B: 8, +8, 15, 69.</p></noscript>
     </div>
-
-    <div class="reveal">
-      <p class="body">The E4B agent solves <span data-k="budget.E4B.agent">23</span> tasks, test-time selection adds
-      <span data-k="budget.E4B.added">7</span>, another <span data-k="budget.E4B.written_not_picked">7</span> have a correct fix that
-      selection misses among about 51 candidates, and <span data-k="budget.E4B.never">63</span> have none. For E2B, with about 46
-      candidates: <span data-k="budget.E2B.agent">8</span>, <span data-k="budget.E2B.added">8</span>,
-      <span data-k="budget.E2B.written_not_picked">15</span>, <span data-k="budget.E2B.never">69</span>. E2B's selection gain is net:
-      <span data-k="budget.E2B.gained">9</span> gained, <span data-k="budget.E2B.lost">1</span> lost (the hatched cell).</p>
-      <p class="body">The largest bin is not "could not find the code". It is "no correct patch was ever written". The next three
-      sections take the three terms in turn.</p>
-    </div>
   </div>
 </section>
 
-<!-- 04 FIND -->
+<!-- 2 FIND -->
 <section id="find" class="band">
   <div class="wrap">
-    <p class="step reveal">04 &middot; find</p>
-    <h2 class="reveal">The agent often reaches the right code. Handing it the location helps little.</h2>
-    <p class="body reveal">The site that ERS resamples, where the agent edited, overlaps the reference fix on
-    <span data-k="find.E4B.overlap">61</span> of 100 tasks for E4B and <span data-k="find.E2B.overlap">50</span> for E2B: like
-    capable agents, these models often fail after reaching the right code.</p>
+    <p class="step reveal">2 &middot; find</p>
+    <h2 class="reveal">Not the search: the agent often edits the right place.</h2>
+    <p class="body reveal"><span class="mname">E4B</span>'s edit overlaps the reference fix on <span data-k="find.E4B.overlap" data-m="find.$.overlap">61</span> of 100 tasks. Handing the model
+    one region of the reference fix helps little: tasks with a correct edit among 8 samples go from
+    <span data-k="find.E4B.agent_site" data-m="find.$.agent_site">22</span> to <span data-k="find.E4B.reference_site" data-m="find.$.reference_site">24</span> of <span data-k="find.E4B.tasks" data-m="find.$.tasks">85</span>, and
+    <span data-k="find.E4B.ref_none_pct" data-m="find.$.ref_none_pct">72</span>% still get none. A search tool and graph context changed nothing detectable.</p>
 
     <div class="widget reveal" id="find-widget">
+      <div class="controls"><span class="ctl-label">Model</span>
+        <div class="seg" role="group" aria-label="Model" data-ctl="model">
+          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
+          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
+        </div></div>
       <p class="wtitle">Where the agent edited, relative to the reference fix</p>
-      <p class="wsub">The resampling site (the agent's edit site; the top BM25 hit if it left no patch), 100 test tasks.</p>
       <div id="find-bars"></div>
-      <p class="wtitle" style="margin-top:26px">Sample at the reference location instead</p>
-      <p class="wsub">Tasks with at least one correct edit among 8 samples: at the agent's site vs. at one region of the reference fix (same tasks, same sampler).</p>
+      <p class="wtitle" style="margin-top:24px">Give it the right location instead</p>
+      <p class="wsub">Tasks with at least one correct edit among 8 samples, at the agent's site and at the reference site.</p>
       <div class="db" id="find-db"></div>
       <div class="dbkey"><span>agent's site</span><span class="b">reference site</span></div>
+      <noscript><p class="cap">Overlap with the reference fix: E4B 61 of 100 tasks, E2B 50. Reference site instead of the
+      agent's: E4B 22 to 24 of 85 tasks, E2B 15 to 22 of 100.</p></noscript>
     </div>
+    <p class="cap reveal">This is a lower bound on what finding costs, and these libraries are small. Paper, Section 5.</p>
+  </div>
+</section>
 
-    <div class="reveal">
-      <p class="body">Sampling 8 edits at one region of the reference fix instead raises the tasks with at least one correct edit
-      from <span data-k="find.E4B.agent_site">22</span> to <span data-k="find.E4B.reference_site">24</span> of
-      <span data-k="find.E4B.tasks">85</span> for E4B (15 tomlkit tasks not graded) and <span data-k="find.E2B.agent_site">15</span>
-      to <span data-k="find.E2B.reference_site">22</span> of <span data-k="find.E2B.tasks">100</span> for E2B. Where the agent's site
-      had missed the fix, the reference site yields a correct edit on <span data-k="find.E4B.missed.reference_site">7</span> of
-      <span data-k="find.E4B.missed.tasks">31</span> tasks for E4B and <span data-k="find.E2B.missed.reference_site">8</span> of
-      <span data-k="find.E2B.missed.tasks">50</span> for E2B (agent's site: <span data-k="find.E4B.missed.agent_site">2</span> and
-      <span data-k="find.E2B.missed.agent_site">0</span>): most mislocated tasks stay unwritten at the right place.</p>
-      <div class="callout"><p>Finding is a measurable but modest loss next to writing: given one region of the reference fix, 72% (E4B)
-      and 78% (E2B) of tasks still get no correct edit among 8 samples. This is a lower bound on what finding costs; for E2B
-      the reference-site gain (+7) is as large as the gain from selection (+8).</p></div>
-      <p class="body">Retrieval shows no detectable change either. As an agent tool, a BM25 locator moves E4B from 24 to 22 and E2B
-      from 8 to 12 (+5/&minus;1, <em>p</em>&nbsp;=&nbsp;0.22): no detectable change at 100 tasks. Adding graph-retrieved callers, callees and tests to the edit prompt moves the share
-      of correct edits from 20.8% to 20.0% (E4B) and 11.2% to 11.5% (E2B).</p>
-      <p class="cap">These libraries are small and mid-sized (median 31.5 source files, against 506 for the competition's public
-      tasks); on larger repositories finding may cost more.</p>
+<!-- 3 WRITE -->
+<section id="write">
+  <div class="wrap">
+    <p class="step reveal">3 &middot; write</p>
+    <h2 class="reveal">The edit is the wall: multi-site fixes rarely get written.</h2>
+    <p class="body reveal">Split the tasks by the shape of the reference fix. When it is one block in one file, <span class="mname">E4B</span> writes a
+    correct patch for <span data-k="budget.E4B.split.single.pct" data-m="budget.$.split.single.pct">57</span>% of tasks. When it spans several blocks or files,
+    <span data-k="budget.E4B.split.multi.pct" data-m="budget.$.split.multi.pct">18</span>%. The agent's own patches, free to edit anywhere, show the same gap
+    (<span data-k="agentsplit.E4B.single.pct" data-m="agentsplit.$.single.pct">51</span>% against <span data-k="agentsplit.E4B.multi.pct" data-m="agentsplit.$.multi.pct">16</span>%), and so do 344 further tasks
+    (<span data-k="train.single.pct">62</span>% against <span data-k="train.multi.pct">17</span>%, E4B).</p>
+
+    <div class="widget reveal" id="write-widget">
+      <p class="wtitle">Written, by the shape of the reference fix</p>
+      <p class="wsub">A task is written if any candidate passes the held-out tests. Switch the candidate source to see that the gap is not made by the sampler.</p>
+      <div class="controls">
+        <span class="ctl-label">Model</span>
+        <div class="seg" role="group" aria-label="Model" data-ctl="model">
+          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
+          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
+        </div>
+        <span class="ctl-label" id="ww-src-l">Candidates</span>
+        <div class="seg" role="group" aria-labelledby="ww-src-l" data-ctl="src">
+          <button type="button" data-v="all" aria-pressed="true">All, about 50 per task</button>
+          <button type="button" data-v="agentruns" aria-pressed="false">Five agent runs only</button>
+        </div>
+      </div>
+      <div class="split" id="ww-split"></div>
+      <div class="detail" id="ww-detail" aria-live="polite">Select a square to see the task.</div>
+      <noscript><p class="cap">Written, single-site against multi-site: E4B 57% and 18%, E2B 53% and 10%.</p></noscript>
     </div>
   </div>
 </section>
 
-<!-- 05 PICK -->
+<!-- 4 FINE-TUNING -->
+<section id="tune" class="band">
+  <div class="wrap">
+    <p class="step reveal">4 &middot; fine-tuning</p>
+    <h2 class="reveal">A few hundred training examples do not move the wall.</h2>
+    <p class="body reveal">I trained four LoRA adapters for E4B, on reference fixes and on the model's own graded edits. None
+    writes more correct edits than the base model beyond noise, and training on reference fixes makes it worse.</p>
+    <div class="widget reveal" id="ft-widget">
+      <div class="controls">
+        <span class="ctl-label" id="ft-metric-l">Measure</span>
+        <div class="seg" role="group" aria-labelledby="ft-metric-l" data-ctl="metric">
+          <button type="button" data-v="share" aria-pressed="true">Share of edits correct</button>
+          <button type="button" data-v="tasks" aria-pressed="false">Tasks written</button>
+        </div>
+      </div>
+      <div class="db" id="ft-db"></div>
+      <div class="dbkey"><span>base model</span><span class="b">with adapter</span></div>
+      <noscript><p class="cap">Share of correct edits, base to adapter: 20.2% to 13.2%, 20.2% to 18.0%, 23.2% to 23.8%, 23.2% to 23.4%.</p></noscript>
+    </div>
+  </div>
+</section>
+
+<!-- 5 PICK -->
 <section id="pick">
   <div class="wrap wide">
-    <div style="max-width:var(--content);margin:0 auto">
-      <p class="step reveal">05 &middot; pick</p>
-      <h2 class="reveal">Picking is partly recoverable, with the model's own tests.</h2>
-      <p class="body reveal">Edit ReSampling (ERS) applies sampled repair with test-based validation, as in Agentless, at the agent's
-      own edit site, and picks with CodeT's agreement rule. The same model sees the issue, the file's imports and the edited region,
-      and samples SEARCH/REPLACE edits and pytest reproduction tests. Nothing in the pick reads a held-out test.</p>
-      <figure class="reveal">
-        <div class="figimg"><img src="img/fig_ers.webp" width="1177" height="271" loading="lazy" decoding="async"
-          alt="The ERS pipeline: an agent run (small model, at most 8 minutes and 28 tool calls), then 1 find once (the region the agent's patch edited, BM25 if none), 2 resample N SEARCH/REPLACE edits and M reproduction tests with the same model, 3 check that candidates apply, compile and break no related test and which valid tests each passes, 4 pick with CodeT agreement and 5 grade with the unmodified grader."></div>
-        <figcaption>The ERS pipeline (paper Figure 3). The agent's patch stays in the pool; every candidate is also graded offline.</figcaption>
-      </figure>
-      <p class="body reveal">Below, every graded candidate of the two budget pools is loaded. Choose a selection rule and see which
-      tasks it gets right. CodeT takes E4B from <span data-k="pools.E4B.agent">23</span> to
-      <span data-k="pools.E4B.codet">30</span> tasks, none lost, and E2B from <span data-k="pools.E2B.agent">8</span> to
-      <span data-k="pools.E2B.codet">16</span>; the oracle, which reads the held-out grade, reaches
-      <span data-k="pools.E4B.oracle">37</span> and <span data-k="pools.E2B.oracle">31</span>.</p>
+    <div class="narrow">
+      <p class="step reveal">5 &middot; pick</p>
+      <h2 class="reveal">Picking recovers a few tasks, cheaply.</h2>
+      <p class="body reveal">Resample edits where the agent edited, let the model write tests, and keep the candidate its tests
+      agree on (the <a href="https://arxiv.org/abs/2207.10397">CodeT</a> rule). That takes <span class="mname">E4B</span> from
+      <span data-k="pools.E4B.agent" data-m="pools.$.agent">23</span> to <span data-k="pools.E4B.codet" data-m="pools.$.codet">30</span> tasks. A perfect picker would reach <span data-k="pools.E4B.oracle" data-m="pools.$.oracle">37</span>.
+      Try other rules on the real graded candidates.</p>
     </div>
 
     <div class="widget reveal" id="pick-widget">
       <p class="wtitle">Selection playground</p>
-      <p class="wsub">Real per-task outcomes from the released records (E4B pool B <code>ers_e4b_v6</code>, E2B pool C <code>ers_e2b_v7</code>), computed with the paper's selection code.</p>
       <div class="controls">
-        <span class="ctl-label" id="pg-model-l">Model</span>
-        <div class="seg" role="group" aria-labelledby="pg-model-l" data-ctl="model">
+        <span class="ctl-label">Model</span>
+        <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
           <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
         </div>
@@ -289,7 +232,7 @@ addEventListener('load', function () { setTimeout(function () {
           <div class="totals" id="pg-totals" aria-live="polite"></div>
           <div class="waffle" id="pg-grid" tabindex="0" role="group" aria-roledescription="task grid" aria-describedby="pg-detail" style="max-width:none"></div>
           <ul class="legend" id="pg-legend"></ul>
-          <div class="detail" id="pg-detail" aria-live="polite">Select a cell to see the task.</div>
+          <div class="detail" id="pg-detail" aria-live="polite">Select a square to see the task.</div>
         </div>
         <div>
           <span class="ctl-label" id="pg-rule-l">Selection rule</span>
@@ -297,188 +240,44 @@ addEventListener('load', function () { setTimeout(function () {
           <div class="ruledesc" id="pg-desc"></div>
         </div>
       </div>
-      <noscript><p class="cap">E4B pool B: agent 23, CodeT 30, oracle 37. E2B pool C: agent 8, CodeT 16, oracle 31.</p></noscript>
+      <noscript><p class="cap">E4B: agent 23, CodeT 30, perfect picker 37. E2B: agent 8, CodeT 16, perfect picker 31.</p></noscript>
     </div>
 
-    <div style="max-width:var(--content);margin:0 auto" class="reveal">
-      <p class="body">Before any E4B output of pool B existed, CodeT was logged as the rule. It takes E4B from 23 to 30 (+7/&minus;0,
-      p&nbsp;=&nbsp;0.016), 29 without other agent runs; four alternative rules reach 26&ndash;30 and each loses three agent-solved
-      tasks. Pool B contains pool A: a repeat on a larger pool, not an independent confirmation.</p>
-      <h3>Larger pools raise what is written, not what is picked</h3>
-      <p class="body">From pool A to C, E2B writes a correct fix for 24, 28, then 31 tasks while it picks 18, 15, then 16. The added
-      fixes sit on tasks where its tests cannot recognize them: with 32 tests per task, only
-      <span data-k="pools.E2B.tasks_with_valid_test">27</span> of 100 tasks have a valid one (E4B, 34 tests:
-      <span data-k="pools.E4B.tasks_with_valid_test">48</span>). In 13 of 15 misses on E2B and 6 of 7 on E4B the tests do not separate
-      correct from wrong candidates. A test is <em>valid</em> if it fails on the original code and passes with some candidate.</p>
-      <div class="tablewrap">
-        <table>
-          <caption>Why a written fix is not picked. Paper Table 3.</caption>
-          <thead><tr><th scope="col">Cause</th><th scope="col" class="r">E2B, pool C (15 misses)</th><th scope="col" class="r">E4B, pool B (7 misses)</th></tr></thead>
-          <tbody>
-            <tr><td>No valid test</td><td class="r">10</td><td class="r">3</td></tr>
-            <tr><td>Correct candidates pass no valid test</td><td class="r">2</td><td class="r">0</td></tr>
-            <tr><td>Winning group mixes correct and wrong candidates</td><td class="r">1</td><td class="r">3</td></tr>
-            <tr><td>A group without a correct candidate scores higher</td><td class="r">1</td><td class="r">1</td></tr>
-            <tr><td>Related-test check removes every correct candidate</td><td class="r">1</td><td class="r">0</td></tr>
-          </tbody>
-        </table>
-      </div>
-      <p class="body">Resampled edits are cheap: 24 edits and 8 tests take about 70&nbsp;s per task on E4B (125&nbsp;s on E2B),
-      four more agent runs about 10 minutes.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 06 WRITE -->
-<section id="write" class="band">
-  <div class="wrap">
-    <p class="step reveal">06 &middot; write</p>
-    <h2 class="reveal">Single-site fixes get written. Multi-site fixes rarely do.</h2>
-    <p class="body reveal">For <span data-k="budget.E4B.never">63</span> (E4B) and <span data-k="budget.E2B.never">69</span> (E2B)
-    of 100 tasks, no candidate among about 50 passes. Split the tasks by the shape of the reference fix: <strong>single-site</strong>
-    (one changed block in one file) or <strong>multi-site</strong> (several blocks or files).</p>
-
-    <div class="widget reveal" id="write-widget">
-      <p class="wtitle">Written, by the shape of the reference fix</p>
-      <p class="wsub">Same cells and colours as the budget above; a task is written if any candidate passes the held-out tests.</p>
-      <div class="controls">
-        <span class="ctl-label" id="ww-model-l">Model</span>
-        <div class="seg" role="group" aria-labelledby="ww-model-l" data-ctl="model">
-          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
-          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
+    <div class="narrow">
+      <p class="cap reveal">Where a correct patch is missed, the model's tests usually cannot tell correct from wrong
+      candidates. One such task, step by step:</p>
+      <div class="widget reveal" id="ex-widget">
+        <p class="wtitle">A correct fix is written, and no rule picks it</p>
+        <div class="stepper" role="tablist" aria-label="Steps of the worked example" id="ex-tabs"></div>
+        <div class="expanel" id="ex-panel" role="tabpanel" tabindex="0"></div>
+        <div class="exnav">
+          <button type="button" class="btn" id="ex-prev">&larr; Previous</button>
+          <button type="button" class="btn primary" id="ex-next">Next &rarr;</button>
         </div>
-      </div>
-      <div class="split" id="ww-split"></div>
-      <div class="detail" id="ww-detail" aria-live="polite">Select a cell to see the task.</div>
-      <p class="wtitle" style="margin-top:26px">Replicated on the 344 training tasks</p>
-      <p class="wsub">E4B, 24 reasoning-enabled samples at one region of the reference fix: tasks with a correct edit.</p>
-      <div class="hbars" id="ww-train"></div>
-    </div>
-
-    <div class="reveal">
-      <p class="body">When the reference fix is one changed block in one file (49 tasks), E4B writes a correct fix for 28
-      (<span data-k="budget.E4B.split.single.pct">57</span>%) and E2B for 26 (<span data-k="budget.E2B.split.single.pct">53</span>%);
-      when it spans several blocks or files (51 tasks), for 9 (<span data-k="budget.E4B.split.multi.pct">18</span>%) and 5
-      (<span data-k="budget.E2B.split.multi.pct">10</span>%). The agent alone, free to edit anywhere, splits likewise (E4B solves 18
-      and 5; E2B 7 and 1). On single-site fixes the models differ in picking, not writing: E2B writes 26 and picks 13, E4B writes 28
-      and picks 21.</p>
-      <p class="body">The split recurs on the 344 training tasks: E4B writes a correct edit for 86 of 139 single-site tasks
-      (<span data-k="train.single.pct">62</span>%) and 35 of 205 multi-site tasks (<span data-k="train.multi.pct">17</span>%).</p>
-      <div class="callout warm"><p>A caveat on what "unwritten" means. Each resampled edit rewrites one region, so for multi-site
-      tasks missing a site and miswriting a coordinated change are not separated. <em>Unwritten</em> is an upper bound on the writing
-      loss: no passing fix among about 50 candidates from these sources. The wall is not only a product of that sampler: the
-      patches of the five agent runs, free to touch any file, show the same split (E4B <span data-k="agentsplit.E4B.single.pct">51</span>%
-      vs <span data-k="agentsplit.E4B.multi.pct">16</span>%, E2B <span data-k="agentsplit.E2B.single.pct">31</span>% vs
-      <span data-k="agentsplit.E2B.multi.pct">4</span>%).</p></div>
-      <p class="body">Other ways of sampling change little: revising an edit with its failing test output succeeds less often than a
-      fresh sample (E4B: 17.1% of edits correct against 19.6%), and reasoning raises the share of correct edits from 20.2% to 23.2%.</p>
-    </div>
-  </div>
-</section>
-
-<!-- 07 WORKED EXAMPLE -->
-<section id="example">
-  <div class="wrap">
-    <p class="step reveal">07 &middot; a worked example</p>
-    <h2 class="reveal">A correct fix is written, and no rule picks it.</h2>
-    <p class="body reveal">One task from the E2B budget pool, <code>click_2680</code>, step by step. Everything below is read from
-    the released records.</p>
-    <div class="widget reveal" id="ex-widget">
-      <div class="stepper" role="tablist" aria-label="Steps of the worked example" id="ex-tabs"></div>
-      <div class="expanel" id="ex-panel" role="tabpanel" tabindex="0"></div>
-      <div class="exnav">
-        <button type="button" class="btn" id="ex-prev">&larr; Previous</button>
-        <button type="button" class="btn primary" id="ex-next">Next &rarr;</button>
-      </div>
-      <noscript><p class="cap">The E2B agent edits Context.__exit__; the reference fix closes the context in Context.exit. Of 54
-      candidates, 4 are correct, but none of the 32 model-written tests is valid, so CodeT keeps the agent's (wrong) patch.</p></noscript>
-    </div>
-  </div>
-</section>
-
-<!-- 08 FINE-TUNING -->
-<section id="finetune" class="band">
-  <div class="wrap">
-    <p class="step reveal">08 &middot; fine-tuning</p>
-    <h2 class="reveal">A few hundred fine-tuning examples do not move the wall.</h2>
-    <p class="body reveal">I trained LoRA adapters (rank 16; learning rate 1e-4, two epochs; DPO: &beta; 0.1, three epochs) on the
-    dequantized E4B weights, served them on the competition's int4 checkpoint, and compared each arm per task with a base run using
-    the same regions, prompts and sampling (8 samples &times; 100 tasks). No arm raises correctness beyond noise, and SFT on
-    reference fixes lowers it.</p>
-    <div class="tablewrap reveal">
-      <table id="ft-table">
-        <caption>Fine-tuning arms, base &rarr; adapter (reasoning off in rows 1&ndash;2, on in rows 3&ndash;4). Written: tasks with a correct edit among the 8 samples. Paper Table 4.</caption>
-        <thead><tr><th scope="col">Arm (training data)</th><th scope="col" class="r">Share of correct edits</th><th scope="col" class="r">Tasks written</th></tr></thead>
-        <tbody>
-          <tr><td>SFT on reference fixes (427 edits)</td><td class="r"><span data-k="ft.0.share_base">20.2</span>% &rarr; <span data-k="ft.0.share_arm">13.2</span>%</td><td class="r"><span data-k="ft.0.written_base">27</span> &rarr; <span data-k="ft.0.written_arm">22</span></td></tr>
-          <tr><td>SFT on own correct edits, reasoning stripped (481)</td><td class="r"><span data-k="ft.1.share_base">20.2</span>% &rarr; <span data-k="ft.1.share_arm">18.0</span>%</td><td class="r"><span data-k="ft.1.written_base">27</span> &rarr; <span data-k="ft.1.written_arm">24</span></td></tr>
-          <tr><td>SFT on own correct edits with reasoning (481)</td><td class="r"><span data-k="ft.2.share_base">23.2</span>% &rarr; <span data-k="ft.2.share_arm">23.8</span>%</td><td class="r"><span data-k="ft.2.written_base">30</span> &rarr; <span data-k="ft.2.written_arm">29</span></td></tr>
-          <tr><td>DPO on own graded edits (186 pairs)</td><td class="r"><span data-k="ft.3.share_base">23.2</span>% &rarr; <span data-k="ft.3.share_arm">23.4</span>%</td><td class="r"><span data-k="ft.3.written_base">30</span> &rarr; <span data-k="ft.3.written_arm">27</span></td></tr>
-        </tbody>
-      </table>
-    </div>
-    <div class="widget reveal" id="ft-widget">
-      <p class="wtitle">Share of sampled edits that are correct, base &rarr; adapter</p>
-      <div class="db" id="ft-db"></div>
-      <div class="dbkey"><span>base</span><span class="b">adapter</span></div>
-    </div>
-    <div class="reveal">
-      <p class="body">DPO learns its preference (held-out pair accuracy 0.53 &rarr; 0.68) without writing more correct edits.
-      Adapters learn the shape of their targets: the reference edits are larger than the base model's correct edits (median 5
-      changed lines against 2), so SFT on them yields larger edits that more often introduce names absent from the prompt (62% &rarr;
-      68% of failed edits); the model's own correct edits are tiny, and that adapter under-edits (edits of one or two lines 40% &rarr;
-      51%) unless the reasoning is kept.</p>
-      <p class="body">The regime is narrow: a few hundred edit-level examples, trained at reference regions, evaluated at the agent's.
-      Trajectory-scale fine-tuning does lift larger models.</p>
-      <div class="callout">
-        <p><strong>A train/serve check worth copying.</strong> My trainer first registered a custom attention function with
-        transformers 5.13.1 without a mask builder, so Gemma 4's 35 sliding-window layers saw the full sequence in training but a
-        window when served: per-token log-likelihoods differed by up to 0.48 nats.</p>
-        <p>Two checks catch this: compare training and served log-likelihoods on the same tokens (within 0.001 after the fix), and
-        overfit a small adapter (it then reproduces its training edits in 90% of samples; base 15%). Every number above comes from
-        the fixed pipeline.</p>
+        <noscript><p class="cap">The E2B agent edits Context.__exit__; the reference fix closes the context in Context.exit. Of 54
+        candidates, 4 are correct, but none of the 32 model-written tests is valid, so CodeT keeps the agent's (wrong) patch.</p></noscript>
       </div>
     </div>
   </div>
 </section>
 
-<!-- 09 WHAT IT MEANS -->
-<section id="meaning">
-  <div class="wrap">
-    <p class="step reveal">09 &middot; what it means</p>
-    <h2 class="reveal">The budget is lopsided, and it orders the work.</h2>
-    <p class="body reveal">For Gemma 4 E2B and E4B on libraries of this size, finding the code costs fewer tasks than writing, as far as
-    a one-region test can tell; for E4B it is also smaller than picking, for E2B the two are of similar size. Picking is partly recoverable: a minute or two of resampling per task returns 3 to 6 tasks, adding
-    four more agent runs 6 to 10; the rest is bounded by the tests the model can write. Most tasks are lost because no candidate is
-    correct, above all for multi-site fixes, and a few hundred fine-tuning examples do not change that for E4B.</p>
-    <ol class="take reveal">
-      <li><strong>Select among cheap resampled edits before adding navigation tools.</strong> The agent often reaches the right code; resampling at its own edit site and picking with the model's tests recovers tasks without new tools.</li>
-      <li><strong>Invest in test writing.</strong> Where a correct fix exists but is not picked, the model's tests usually cannot tell correct from wrong candidates.</li>
-      <li><strong>Multi-site fixes are where training, scaffolding and graph tools would have to help.</strong> Single-site bugs are fixed often; coordinated changes across blocks or files are rarely written.</li>
-    </ol>
-    <div class="reveal">
-      <p class="body"><strong>What transfers:</strong> the budget needs only a grader and stored candidates; ERS needs only an agent's
-      patch; the multi-site split held on 344 further tasks; several failure modes can affect any offline, wheel-based evaluation.</p>
-      <h3>Limitations</h3>
-      <ul class="plain">
-        <li>Python only; 15 popular small and mid-sized libraries (median 31.5 source files, against 506 for the competition's public tasks) that Gemma 4 may have seen; two models of one family; one run per candidate pool.</li>
-        <li><em>Unwritten</em> is an upper bound on the writing loss: no passing fix among about 50 candidates from these sources (76 tasks fell to 69 as E2B's pool grew), and about half of those tasks were sampled away from the reference fix.</li>
-        <li>Passing the held-out tests is the only notion of correct; some tasks may be unsolvable from their text.</li>
-        <li>Candidate sources and rules were developed against graded outcomes on the same 100 tasks.</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- 10 USE IT -->
+<!-- 6 USE IT -->
 <section id="use" class="band">
   <div class="wrap">
-    <p class="step reveal">10 &middot; for the full detail</p>
-    <h2 class="reveal">The paper, the data, the code.</h2>
-    <p class="body reveal">I release 444 execution-verified tasks, <span data-k="counts.distinct_patches">13,829</span> graded
-    candidate patches and code. The graded candidates double as a selection benchmark: pick one per record without reading its
-    grade. A CPU notebook recomputes the budget and the tables; numbers that need the competition's data, the snapshots or a GPU ship
-    as result files with their scripts.</p>
+    <p class="step reveal">6 &middot; what it means, and what is released</p>
+    <h2 class="reveal">Three things to take away.</h2>
+    <ol class="take reveal">
+      <li><strong>Resample and select before adding search tools.</strong> The agent is often already at the right code.</li>
+      <li><strong>Selection is limited by the tests the model can write.</strong> Better tests recover more.</li>
+      <li><strong>Multi-site fixes are where training and scaffolding have to help.</strong></li>
+    </ol>
+    <p class="cap reveal">Scope: Python, 15 small and mid-sized libraries, two models of one family, one run per candidate
+    pool. The paper covers the method, the statistics and the limitations.</p>
+    <div class="stats three reveal">
+      <div class="stat"><div class="v num">444</div><div class="l">execution-verified tasks</div></div>
+      <div class="stat"><div class="v num"><span data-k="counts.distinct_patches">13,829</span></div><div class="l">graded candidate patches</div></div>
+      <div class="stat"><div class="v num">5</div><div class="l">LoRA adapters</div></div>
+    </div>
     <div class="btns reveal">
       <a class="btn primary" href="paper.pdf">Paper (PDF)</a>
       <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">GitHub ↗</a>
@@ -488,11 +287,9 @@ addEventListener('load', function () { setTimeout(function () {
       <a class="btn" href="https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction">Kaggle notebook ↗</a>
     </div>
     <div class="codebox reveal">
-      <pre class="code" id="cmds"><span class="cmt"># get the code</span>
+      <pre class="code" id="cmds"><span class="cmt"># recompute every number in the paper on a CPU</span>
 git clone https://github.com/harshpatel1692/gemma4-editwall &amp;&amp; cd gemma4-editwall
-<span class="cmt"># fetch the released tasks and graded candidates</span>
 make data
-<span class="cmt"># recompute the error budget and the tables (CPU)</span>
 make reproduce</pre>
       <button type="button" class="copy" data-copy="cmds">Copy</button>
     </div>
@@ -508,28 +305,6 @@ make reproduce</pre>
       <button type="button" class="copy" data-copy="bibtex">Copy</button>
     </div>
     <span class="sr-only" id="copy-status" aria-live="polite"></span>
-
-    <div class="refs reveal">
-      <h3>References</h3>
-      <ol>
-        <li>Bellam. <em>How Much Do Structural Tools Help Small Coding Agents?</em> <a href="https://arxiv.org/abs/2610.33958">arXiv:2610.33958</a>.</li>
-        <li>Gemma Team. <em>Gemma 4 Technical Report.</em> <a href="https://arxiv.org/abs/2607.02770">arXiv:2607.02770</a>.</li>
-        <li>Henao. <em>Gemma 4 Agent: Budget-Fit Single Agent.</em> Kaggle notebook, 2026. <a href="https://www.kaggle.com/code/verracodeguacas/gemma-4-agent-budget-fit-single-agent">kaggle.com</a>.</li>
-        <li>Xia et al. <em>Agentless.</em> FSE 2025. <a href="https://arxiv.org/abs/2407.01489">arXiv:2407.01489</a>.</li>
-        <li>Chen et al. <em>CodeT.</em> ICLR 2023. <a href="https://arxiv.org/abs/2207.10397">arXiv:2207.10397</a>.</li>
-        <li>Kim et al. <em>Coherence Collapse.</em> <a href="https://arxiv.org/abs/2603.24631">arXiv:2603.24631</a>.</li>
-        <li>Khatib et al. <em>AssertFlip.</em> <a href="https://arxiv.org/abs/2507.17542">arXiv:2507.17542</a>.</li>
-        <li>Brown et al. <em>Large Language Monkeys.</em> <a href="https://arxiv.org/abs/2407.21787">arXiv:2407.21787</a>.</li>
-        <li>Ehrlich et al. <em>CodeMonkeys.</em> <a href="https://arxiv.org/abs/2501.14723">arXiv:2501.14723</a>.</li>
-        <li>Sunkaraneni et al. <em>Inference-Time Amplification of Weak Reasoning Models.</em> <a href="https://arxiv.org/abs/2605.14163">arXiv:2605.14163</a>.</li>
-        <li>Jain et al. <em>R2E-Gym.</em> COLM 2025. <a href="https://arxiv.org/abs/2504.07164">arXiv:2504.07164</a>.</li>
-        <li>Pan et al. <em>SWE-Gym.</em> ICML 2025. <a href="https://arxiv.org/abs/2412.21139">arXiv:2412.21139</a>.</li>
-        <li>Jimenez et al. <em>SWE-bench.</em> ICLR 2024. <a href="https://arxiv.org/abs/2310.06770">arXiv:2310.06770</a>.</li>
-        <li>Ouyang et al. <em>RepoGraph.</em> ICLR 2025. <a href="https://arxiv.org/abs/2410.14684">arXiv:2410.14684</a>.</li>
-        <li>Chen et al. <em>LocAgent.</em> ACL 2025. <a href="https://arxiv.org/abs/2503.09089">arXiv:2503.09089</a>.</li>
-        <li>Gluzdov. <em>Gemma 4 Serving and LoRA Verification Kit.</em> Kaggle dataset, 2026. <a href="https://www.kaggle.com/datasets/dmitriigluzdov/gemma-4-serving-and-lora-verification-kit">kaggle.com</a>.</li>
-      </ol>
-    </div>
   </div>
 </section>
 
