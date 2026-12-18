@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Small Coding Agents Fail at the Edit, Not the Search</title>
+<title>Gemma 4 Finds the Bug. It Can't Write the Fix. | Small Coding Agents Fail at the Edit, Not the Search</title>
 <meta name="description" content="An error budget for Gemma 4 E2B and E4B on 444 grader-faithful Python tasks: finding the code costs less than writing, picking is partly recoverable, and writing multi-site fixes is the wall. An interactive summary of the paper.">
 <meta name="author" content="Harsh Patel">
 <meta name="theme-color" content="#f6f4ee" media="(prefers-color-scheme: light)">
@@ -11,21 +11,21 @@
 <link rel="canonical" href="https://gemma4-editwall.harshpatel.live/">
 <meta property="og:type" content="article">
 <meta property="og:url" content="https://gemma4-editwall.harshpatel.live/">
-<meta property="og:title" content="Small Coding Agents Fail at the Edit, Not the Search">
-<meta property="og:description" content="They find the bug. They can't write the fix. An error budget for Gemma 4 on grader-faithful software tasks, as an interactive summary.">
+<meta property="og:title" content="Gemma 4 finds the bug. It can't write the fix.">
+<meta property="og:description" content="Small Coding Agents Fail at the Edit, Not the Search. An error budget for Gemma 4 on grader-faithful software tasks, as an interactive summary.">
 <meta property="og:image" content="https://gemma4-editwall.harshpatel.live/img/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="600">
 <meta property="og:image:alt" content="Where 100 tasks go for Gemma 4 E4B: 23 solved by the agent, 7 added by selection, 7 written but not picked, 63 with no correct fix among about 51 candidates.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Small Coding Agents Fail at the Edit, Not the Search">
+<meta name="twitter:title" content="Gemma 4 finds the bug. It can't write the fix.">
 <meta name="twitter:description" content="An error budget for Gemma 4 E2B and E4B: finding the code costs less than writing, picking is partly recoverable, writing multi-site fixes is the wall.">
 <meta name="twitter:image" content="https://gemma4-editwall.harshpatel.live/img/og.png">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23f6f4ee'/%3E%3Crect x='5' y='5' width='10' height='10' rx='2' fill='%232a78d6'/%3E%3Crect x='17' y='5' width='10' height='10' rx='2' fill='%23e0612b'/%3E%3Crect x='5' y='17' width='10' height='10' rx='2' fill='%2317a06f'/%3E%3Crect x='17' y='17' width='10' height='10' rx='2' fill='%23b9b3a6'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=4">
+<link rel="stylesheet" href="style.css?v=5">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -33,14 +33,14 @@
 
 <nav id="nav" aria-label="Primary">
   <div class="wrap">
-    <a class="brand" href="#top">Fail at the Edit</a>
+    <a class="brand" href="#top"><span class="g4">Gemma 4</span> Edit Wall</a>
     <div class="navlinks">
       <a class="opt" href="#budget">Budget</a>
       <a class="opt" href="#find">Find</a>
       <a class="opt" href="#write">Write</a>
       <a class="opt" href="#pick">Pick</a>
       <a class="opt" href="#use">Data &amp; code</a>
-      <span class="navmodel"><span class="ctl-label">Model</span>
+      <span class="navmodel"><span class="ctl-label">Gemma 4</span>
         <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
           <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
@@ -53,8 +53,9 @@
 <header id="top" class="hero">
   <div class="wrap">
     <a class="award" href="https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/hackathon-winners"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><span class="aw">Overall Best Paper</span> &middot; Gemma 4 Developer Agent paper track (Kaggle, 2026) <span class="aw-go">See the winners&nbsp;↗</span></span></a>
-    <h1>Small coding agents fail at the edit, <span class="alt">not the search.</span></h1>
-    <p class="hook">They find the bug. They can't write the fix.</p>
+    <p class="eyebrow">Gemma 4 &middot; E2B and E4B &middot; an error budget</p>
+    <h1><span class="g4">Gemma 4</span> finds the bug. <span class="alt">It can't write the fix.</span></h1>
+    <p class="hook">Small coding agents fail at the edit, not the search.</p>
     <p class="lead">I graded every candidate patch that two small Gemma 4 models produced for 100 software tasks, about 50
     per task, and counted where each task is lost. This page is the short, interactive version; the paper has the method and
     every number.</p>
@@ -83,7 +84,7 @@
       <p class="wtitle">Where 100 test tasks go</p>
       <p class="wsub">Each square is one real task. Hover or tap a square; click a bin to isolate it; filter by library.</p>
       <div class="controls">
-        <span class="ctl-label">Model</span>
+        <span class="ctl-label">Gemma 4</span>
         <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
           <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
@@ -119,7 +120,7 @@
     <span data-k="find.E4B.ref_none_pct" data-m="find.$.ref_none_pct">72</span>% still get none. A search tool and graph context changed nothing detectable.</p>
 
     <div class="widget" id="find-widget">
-      <div class="controls"><span class="ctl-label">Model</span>
+      <div class="controls"><span class="ctl-label">Gemma 4</span>
         <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
           <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
@@ -152,7 +153,7 @@
       <p class="wtitle">Written, by the shape of the reference fix</p>
       <p class="wsub">A task is written if any candidate passes the held-out tests. Switch the candidate source to see that the gap is not made by the sampler.</p>
       <div class="controls">
-        <span class="ctl-label">Model</span>
+        <span class="ctl-label">Gemma 4</span>
         <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
           <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
@@ -207,7 +208,7 @@
     <div class="widget" id="pick-widget">
       <p class="wtitle">Selection playground</p>
       <div class="controls">
-        <span class="ctl-label">Model</span>
+        <span class="ctl-label">Gemma 4</span>
         <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
           <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
@@ -313,6 +314,6 @@ make reproduce</pre>
 <script src="data/numbers.js"></script>
 <script src="data/select.js"></script>
 <script src="data/example.js"></script>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 </body>
 </html>

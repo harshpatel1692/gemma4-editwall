@@ -322,3 +322,7 @@ footer p{margin:0 0 4px}
   table.stack td[data-l]::before{content:attr(data-l) ": ";color:var(--mut);font-size:12.5px}
 }
 @media (max-width:799px){.pg > div:last-child{order:-1}}
+
+.g4{color:var(--accent);font-weight:700}
+h1 .g4{font-style:normal}
+.brand .g4{font-family:var(--sans,inherit);letter-spacing:.01em}
