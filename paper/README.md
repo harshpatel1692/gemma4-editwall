@@ -45,6 +45,3 @@ where `<dataset root>` is a download of https://huggingface.co/datasets/harshpat
 | `results/`, `tables/` | the JSON and tables behind every number |
 | `evidence/sanity/` | train/serve log-likelihood check and overfit test |
 | `check_paper.py`, `make_run_stats.py` | number checks |
-
-Lines starting with `% TODO-EPLUS:` in `main.tex` mark where planned follow-up experiments would go; they contain no
-results.
