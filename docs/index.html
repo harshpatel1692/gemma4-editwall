@@ -25,7 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=8">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -58,7 +58,6 @@
     <p class="lead">I graded every candidate patch that two small Gemma 4 models produced for 100 software tasks, about 50
     per task, and counted where each task is lost. This page is the short, interactive version; the paper has the method and
     every number.</p>
-    <p class="byline">Harsh Patel &middot; 2026</p>
     <div class="btns">
       <a class="btn primary" href="paper.pdf">Read the paper (PDF)</a>
       <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">Code ↗</a>
@@ -81,13 +80,8 @@
 
     <div class="widget" id="budget-widget">
       <p class="wtitle">Where 100 test tasks go</p>
-      <p class="wsub">Each square is one real task. Hover or tap a square; click a bin to isolate it; filter by library.</p>
+      <p class="wsub">Each square is one task. Tap a square for the task, or a bin to isolate it.</p>
       <div class="controls">
-        <span class="ctl-label">Gemma 4</span>
-        <div class="seg" role="group" aria-label="Model" data-ctl="model">
-          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
-          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
-        </div>
         <label class="ctl-label" for="bw-lib">Library</label>
         <select id="bw-lib" class="sel"><option value="">All 15 libraries</option></select>
       </div>
@@ -95,7 +89,6 @@
       <div class="wgrid" style="margin-top:20px">
         <div>
           <div class="waffle" id="bw-grid" tabindex="0" role="group" aria-roledescription="task grid" aria-describedby="bw-detail"></div>
-          <div class="hint">Arrow keys move through tasks.</div>
         </div>
         <div>
           <ul class="legend" id="bw-legend"></ul>
@@ -119,11 +112,6 @@
     <span data-k="find.E4B.ref_none_pct" data-m="find.$.ref_none_pct">72</span>% still get none. A search tool and graph context changed nothing detectable.</p>
 
     <div class="widget" id="find-widget">
-      <div class="controls"><span class="ctl-label">Gemma 4</span>
-        <div class="seg" role="group" aria-label="Model" data-ctl="model">
-          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
-          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
-        </div></div>
       <p class="wtitle">Where the agent edited, relative to the reference fix</p>
       <div id="find-bars"></div>
       <p class="wtitle" style="margin-top:24px">Give it the right location instead</p>
@@ -150,13 +138,8 @@
 
     <div class="widget" id="write-widget">
       <p class="wtitle">Written, by the shape of the reference fix</p>
-      <p class="wsub">A task is written if any candidate passes the held-out tests. Switch the candidate source to see that the gap is not made by the sampler.</p>
+      <p class="wsub">A task counts as written if any candidate passes the held-out tests.</p>
       <div class="controls">
-        <span class="ctl-label">Gemma 4</span>
-        <div class="seg" role="group" aria-label="Model" data-ctl="model">
-          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
-          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
-        </div>
         <span class="ctl-label" id="ww-src-l">Candidates</span>
         <div class="seg" role="group" aria-labelledby="ww-src-l" data-ctl="src">
           <button type="button" data-v="all" aria-pressed="true">All, about 50 per task</button>
@@ -207,11 +190,6 @@
     <div class="widget" id="pick-widget">
       <p class="wtitle">Selection playground</p>
       <div class="controls">
-        <span class="ctl-label">Gemma 4</span>
-        <div class="seg" role="group" aria-label="Model" data-ctl="model">
-          <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
-          <button type="button" data-v="E2B" aria-pressed="false">E2B</button>
-        </div>
         <span class="ctl-label" id="pg-src-l">Candidates</span>
         <div class="seg" role="group" aria-labelledby="pg-src-l" data-ctl="src">
           <button type="button" data-v="all" aria-pressed="true">All</button>
@@ -256,7 +234,7 @@
 <!-- 6 USE IT -->
 <section id="use" class="band">
   <div class="wrap">
-    <p class="step">6 &middot; what it means, and what is released</p>
+    <p class="step">6 &middot; takeaways and downloads</p>
     <h2>Three things to take away.</h2>
     <ol class="take">
       <li><strong>Resample and select before adding search tools.</strong> The agent is often already at the right code.</li>
@@ -272,27 +250,27 @@
     </div>
     <div class="btns">
       <a class="btn primary" href="paper.pdf">Paper (PDF)</a>
-      <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">GitHub ↗</a>
-      <a class="btn" href="https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks">Hugging Face dataset ↗</a>
-      <a class="btn" href="https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents">Kaggle dataset ↗</a>
+      <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">Code ↗</a>
+      <a class="btn" href="https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks">Dataset (Hugging Face) ↗</a>
+      <a class="btn" href="https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-small-agents">Dataset (Kaggle) ↗</a>
       <a class="btn" href="https://huggingface.co/harshpatel2898">LoRA adapters ↗</a>
-      <a class="btn" href="https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction">Kaggle notebook ↗</a>
+      <a class="btn" href="https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction">Notebook (Kaggle) ↗</a>
     </div>
     <div class="codebox">
       <pre class="code" id="cmds"><span class="cmt"># recompute every number in the paper on a CPU</span>
-git clone https://github.com/harshpatel1692/gemma4-editwall &amp;&amp; cd gemma4-editwall
+git clone https://github.com/harshpatel1692/gemma4-editwall
+cd gemma4-editwall
 make data
 make reproduce</pre>
       <button type="button" class="copy" data-copy="cmds">Copy</button>
     </div>
-    <!-- TODO: replace arXiv:XXXX.XXXXX in the BibTeX note below with the paper's arXiv identifier once it is assigned. -->
     <div class="codebox">
       <pre class="code" id="bibtex">@misc{patel2026edit,
   title  = {Small Coding Agents Fail at the Edit, Not the Search:
             An Error Budget for Gemma 4 on Grader-Faithful Software Tasks},
   author = {Patel, Harsh},
   year   = {2026},
-  note   = {arXiv:XXXX.XXXXX}
+  url    = {https://gemma4-editwall.harshpatel.live}
 }</pre>
       <button type="button" class="copy" data-copy="bibtex">Copy</button>
     </div>
@@ -305,14 +283,13 @@ make reproduce</pre>
 <footer>
   <div class="wrap">
     <p class="t">Small Coding Agents Fail at the Edit, Not the Search</p>
-    <p>Code Apache-2.0 &middot; paper &amp; figures CC-BY-4.0 &middot; not affiliated with Google or Kaggle &middot;
-    <a href="https://github.com/harshpatel1692/gemma4-editwall">GitHub ↗</a></p>
+    <p>Harsh Patel &middot; code Apache-2.0 &middot; paper and figures CC-BY-4.0 &middot; not affiliated with Google or Kaggle</p>
   </div>
 </footer>
 
 <script src="data/numbers.js"></script>
 <script src="data/select.js"></script>
 <script src="data/example.js"></script>
-<script src="app.js?v=8"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

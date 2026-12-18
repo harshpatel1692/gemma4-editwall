@@ -207,14 +207,14 @@
     agent: ['Agent\'s patch only', 'What the agent submitted. The baseline every other rule is compared with.'],
     oracle: ['Perfect picker', 'Reads the held-out grade and picks a correct candidate whenever one exists. Not a usable rule: it is the upper bound, i.e. the tasks <em>written</em>.'],
     codet: ['CodeT agreement', '<b>The paper\'s rule, logged in advance.</b> Keep candidates that apply, compile and break no related existing test. Group them by which <em>valid</em> model-written tests they pass (a test is valid if it fails on the original code and passes with some candidate); take the group maximizing tests passed &times; group size and, in it, the agent\'s patch or else the most frequent edit. With no valid test, keep the agent\'s patch, which is why few solved tasks are lost.'],
-    full: ['Tests, then votes', 'Sensitivity check in the paper. Prefer candidates that keep related existing tests passing, then the most model-written tests flipped from fail to pass, then the most frequent edit.'],
-    combo: ['CodeT + MBR', 'Sensitivity check in the paper. CodeT group score, then agreement of test behaviour with other candidates (MBR-Exec), then the most frequent edit, then the shorter diff.'],
-    kimi: ['Test-pass score', 'Sensitivity check in the paper (Kimi-Dev style). Fraction of initially failing model-written tests passed plus fraction of base-passing related tests still passing.'],
-    mbr: ['MBR-Exec', 'Sensitivity check in the paper. The candidate whose behaviour on the model-written tests agrees most with the other candidates.'],
-    vote: ['Most frequent edit', 'A simple rule added for this page, not in the paper. Among candidates that apply and compile, the edit produced most often (majority vote).'],
-    repro: ['Most tests flipped', 'A simple rule added for this page, not in the paper. The candidate that turns the most model-written reproduction tests from fail to pass.']
+    full: ['Tests, then votes', 'Prefer candidates that keep related existing tests passing, then the most model-written tests flipped from fail to pass, then the most frequent edit.'],
+    combo: ['CodeT + MBR', 'CodeT group score, then agreement of test behaviour with other candidates (MBR-Exec), then the most frequent edit, then the shorter diff.'],
+    kimi: ['Test-pass score', 'Kimi-Dev style: fraction of initially failing model-written tests passed plus fraction of base-passing related tests still passing.'],
+    mbr: ['MBR-Exec', 'The candidate whose behaviour on the model-written tests agrees most with the other candidates.'],
+    vote: ['Most frequent edit', 'Among candidates that apply and compile, the edit produced most often (majority vote).'],
+    repro: ['Most tests flipped', 'The candidate that turns the most model-written reproduction tests from fail to pass.']
   };
-  var GROUPS = [['Bounds', ['agent', 'oracle']], ['The paper\'s rule', ['codet']], ['Sensitivity checks (paper)', ['full', 'combo', 'kimi', 'mbr']], ['Simple rules (not in the paper)', ['vote', 'repro']]];
+  var GROUPS = [['Bounds', ['agent', 'oracle']], ['The paper\'s rule', ['codet']], ['Other rules in the paper', ['full', 'combo', 'kimi', 'mbr']], ['Simple baselines', ['vote', 'repro']]];
   var SRC = { all: 'all candidates', resampled: 'the agent\'s patch and resampled edits', agentruns: 'the patches of the five agent runs' };
   var PG = { src: 'all', rule: 'codet' };
   var pgGrid, pgSetSrc;
@@ -257,7 +257,7 @@
         ['missed', 'missed', 'Written, not picked'], ['never', 'bg-never', 'No correct candidate']].map(function (l) {
         return '<li><span class="sw ' + l[1] + '"></span><span><b>' + c[l[0]] + '</b> &nbsp;' + l[2] + '</span></li>';
       }).join('');
-      $('#pg-desc').innerHTML = '<b>' + RULES[PG.rule][0] + '.</b> ' + RULES[PG.rule][1] + '<br><span style="color:var(--mut);font-size:13px">Pool: ' + MODEL + ' ' + (MODEL === 'E4B' ? 'pool B' : 'pool C') + ', ' + SRC[PG.src] + '.</span>';
+      $('#pg-desc').innerHTML = '<b>' + RULES[PG.rule][0] + '.</b> ' + RULES[PG.rule][1];
       pgGrid.render(items);
     }
     PG.draw = draw; drawers.push(draw);
