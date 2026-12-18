@@ -15,7 +15,7 @@
   function count(bits) { var n = 0; for (var i = 0; i < bits.length; i++) n += bits.charCodeAt(i) === 49; return n; }
   var reduceMotion = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  /* ---------- page chrome: progress, nav, reveal ---------- */
+  /* ---------- page chrome: progress, nav ---------- */
   var nav = $('#nav'), bar = $('#progress');
   function onScroll() {
     var h = document.documentElement, max = h.scrollHeight - h.clientHeight;
@@ -23,15 +23,6 @@
     nav.classList.toggle('solid', h.scrollTop > 8);
   }
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
-
-  window.__revealed = true;
-  var reveals = $$('.reveal');
-  if ('IntersectionObserver' in window && !reduceMotion) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
-    }, { rootMargin: '0px 0px -8% 0px' });
-    reveals.forEach(function (r) { io.observe(r); });
-  } else reveals.forEach(function (r) { r.classList.add('in'); });
 
   if ('IntersectionObserver' in window) {
     var links = {}; $$('.navlinks a[href^="#"]').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });

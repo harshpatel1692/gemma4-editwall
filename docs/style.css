@@ -305,11 +305,7 @@ footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:14px;color
 footer .t{font-family:var(--serif);font-size:1.05rem;color:var(--ink);margin:0 0 6px}
 footer p{margin:0 0 4px}
 
-/* reveal-on-scroll (progressive enhancement, never hides content without JS) */
-.js .reveal{opacity:0;transform:translateY(12px);transition:opacity .6s ease,transform .6s ease}
-.js .reveal.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
-@media print{#nav,#progress,.copy{display:none}.js .reveal{opacity:1;transform:none}}
+@media print{#nav,#progress,.copy{display:none}}
 
 /* small screens: figures pan sideways at a readable size; the 3-column table stacks into cards */
 @media (max-width:600px){

@@ -25,15 +25,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=3">
-<script>
-/* progressive enhancement: hide-for-animation only when JS runs, and reveal everything if app.js fails */
-document.documentElement.classList.add('js');
-addEventListener('load', function () { setTimeout(function () {
-  if (window.__revealed) return;
-  var n = document.querySelectorAll('.reveal'); for (var i = 0; i < n.length; i++) n[i].classList.add('in');
-}, 1200); });
-</script>
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -60,14 +52,14 @@ addEventListener('load', function () { setTimeout(function () {
 
 <header id="top" class="hero">
   <div class="wrap">
-    <a class="award reveal" href="https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/hackathon-winners"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><span class="aw">Overall Best Paper</span> &middot; Gemma 4 Developer Agent paper track (Kaggle, 2026) <span class="aw-go">See the winners&nbsp;↗</span></span></a>
-    <h1 class="reveal">Small coding agents fail at the edit, <span class="alt">not the search.</span></h1>
-    <p class="hook reveal">They find the bug. They can't write the fix.</p>
-    <p class="lead reveal">I graded every candidate patch that two small Gemma 4 models produced for 100 software tasks, about 50
+    <a class="award" href="https://www.kaggle.com/competitions/gemma-4-developer-agent-paper/hackathon-winners"><svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="9" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg><span><span class="aw">Overall Best Paper</span> &middot; Gemma 4 Developer Agent paper track (Kaggle, 2026) <span class="aw-go">See the winners&nbsp;↗</span></span></a>
+    <h1>Small coding agents fail at the edit, <span class="alt">not the search.</span></h1>
+    <p class="hook">They find the bug. They can't write the fix.</p>
+    <p class="lead">I graded every candidate patch that two small Gemma 4 models produced for 100 software tasks, about 50
     per task, and counted where each task is lost. This page is the short, interactive version; the paper has the method and
     every number.</p>
-    <p class="byline reveal">Harsh Patel &middot; 2026</p>
-    <div class="btns reveal">
+    <p class="byline">Harsh Patel &middot; 2026</p>
+    <div class="btns">
       <a class="btn primary" href="paper.pdf">Read the paper (PDF)</a>
       <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">Code ↗</a>
       <a class="btn" href="https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks">Dataset ↗</a>
@@ -80,14 +72,14 @@ addEventListener('load', function () { setTimeout(function () {
 <!-- 1 BUDGET -->
 <section id="budget">
   <div class="wrap">
-    <p class="step reveal">1 &middot; the error budget</p>
-    <h2 class="reveal">One hundred tasks, four bins.</h2>
-    <p class="body reveal">Gemma 4 <span class="mname">E4B</span>'s agent solves <span data-k="budget.E4B.agent" data-m="budget.$.agent">23</span> of 100 tasks. Picking among about
+    <p class="step">1 &middot; the error budget</p>
+    <h2>One hundred tasks, four bins.</h2>
+    <p class="body">Gemma 4 <span class="mname">E4B</span>'s agent solves <span data-k="budget.E4B.agent" data-m="budget.$.agent">23</span> of 100 tasks. Picking among about
     <span data-k="pools.E4B.cands" data-m="pools.$.cands">51</span> candidate patches, using only tests the model writes itself, adds <span data-k="budget.E4B.added" data-m="budget.$.added">7</span><span data-only="E2B" hidden>
     (9 gained, 1 lost)</span>. Another <span data-k="budget.E4B.written_not_picked" data-m="budget.$.written_not_picked">7</span> have a correct patch that was not picked. For
     <span data-k="budget.E4B.never" data-m="budget.$.never">63</span>, no candidate is correct.</p>
 
-    <div class="widget reveal" id="budget-widget">
+    <div class="widget" id="budget-widget">
       <p class="wtitle">Where 100 test tasks go</p>
       <p class="wsub">Each square is one real task. Hover or tap a square; click a bin to isolate it; filter by library.</p>
       <div class="controls">
@@ -119,14 +111,14 @@ addEventListener('load', function () { setTimeout(function () {
 <!-- 2 FIND -->
 <section id="find" class="band">
   <div class="wrap">
-    <p class="step reveal">2 &middot; find</p>
-    <h2 class="reveal">Not the search: the agent often edits the right place.</h2>
-    <p class="body reveal"><span class="mname">E4B</span>'s edit overlaps the reference fix on <span data-k="find.E4B.overlap" data-m="find.$.overlap">61</span> of 100 tasks. Handing the model
+    <p class="step">2 &middot; find</p>
+    <h2>Not the search: the agent often edits the right place.</h2>
+    <p class="body"><span class="mname">E4B</span>'s edit overlaps the reference fix on <span data-k="find.E4B.overlap" data-m="find.$.overlap">61</span> of 100 tasks. Handing the model
     one region of the reference fix helps little: tasks with a correct edit among 8 samples go from
     <span data-k="find.E4B.agent_site" data-m="find.$.agent_site">22</span> to <span data-k="find.E4B.reference_site" data-m="find.$.reference_site">24</span> of <span data-k="find.E4B.tasks" data-m="find.$.tasks">85</span>, and
     <span data-k="find.E4B.ref_none_pct" data-m="find.$.ref_none_pct">72</span>% still get none. A search tool and graph context changed nothing detectable.</p>
 
-    <div class="widget reveal" id="find-widget">
+    <div class="widget" id="find-widget">
       <div class="controls"><span class="ctl-label">Model</span>
         <div class="seg" role="group" aria-label="Model" data-ctl="model">
           <button type="button" data-v="E4B" aria-pressed="true">E4B</button>
@@ -141,22 +133,22 @@ addEventListener('load', function () { setTimeout(function () {
       <noscript><p class="cap">Overlap with the reference fix: E4B 61 of 100 tasks, E2B 50. Reference site instead of the
       agent's: E4B 22 to 24 of 85 tasks, E2B 15 to 22 of 100.</p></noscript>
     </div>
-    <p class="cap reveal">This is a lower bound on what finding costs, and these libraries are small. Paper, Section 5.</p>
+    <p class="cap">This is a lower bound on what finding costs, and these libraries are small. Paper, Section 5.</p>
   </div>
 </section>
 
 <!-- 3 WRITE -->
 <section id="write">
   <div class="wrap">
-    <p class="step reveal">3 &middot; write</p>
-    <h2 class="reveal">The edit is the wall: multi-site fixes rarely get written.</h2>
-    <p class="body reveal">Split the tasks by the shape of the reference fix. When it is one block in one file, <span class="mname">E4B</span> writes a
+    <p class="step">3 &middot; write</p>
+    <h2>The edit is the wall: multi-site fixes rarely get written.</h2>
+    <p class="body">Split the tasks by the shape of the reference fix. When it is one block in one file, <span class="mname">E4B</span> writes a
     correct patch for <span data-k="budget.E4B.split.single.pct" data-m="budget.$.split.single.pct">57</span>% of tasks. When it spans several blocks or files,
     <span data-k="budget.E4B.split.multi.pct" data-m="budget.$.split.multi.pct">18</span>%. The agent's own patches, free to edit anywhere, show the same gap
     (<span data-k="agentsplit.E4B.single.pct" data-m="agentsplit.$.single.pct">51</span>% against <span data-k="agentsplit.E4B.multi.pct" data-m="agentsplit.$.multi.pct">16</span>%), and so do 344 further tasks
     (<span data-k="train.single.pct">62</span>% against <span data-k="train.multi.pct">17</span>%, E4B).</p>
 
-    <div class="widget reveal" id="write-widget">
+    <div class="widget" id="write-widget">
       <p class="wtitle">Written, by the shape of the reference fix</p>
       <p class="wsub">A task is written if any candidate passes the held-out tests. Switch the candidate source to see that the gap is not made by the sampler.</p>
       <div class="controls">
@@ -181,11 +173,11 @@ addEventListener('load', function () { setTimeout(function () {
 <!-- 4 FINE-TUNING -->
 <section id="tune" class="band">
   <div class="wrap">
-    <p class="step reveal">4 &middot; fine-tuning</p>
-    <h2 class="reveal">A few hundred training examples do not move the wall.</h2>
-    <p class="body reveal">I trained four LoRA adapters for E4B, on reference fixes and on the model's own graded edits. None
+    <p class="step">4 &middot; fine-tuning</p>
+    <h2>A few hundred training examples do not move the wall.</h2>
+    <p class="body">I trained four LoRA adapters for E4B, on reference fixes and on the model's own graded edits. None
     writes more correct edits than the base model beyond noise, and training on reference fixes makes it worse.</p>
-    <div class="widget reveal" id="ft-widget">
+    <div class="widget" id="ft-widget">
       <div class="controls">
         <span class="ctl-label" id="ft-metric-l">Measure</span>
         <div class="seg" role="group" aria-labelledby="ft-metric-l" data-ctl="metric">
@@ -204,15 +196,15 @@ addEventListener('load', function () { setTimeout(function () {
 <section id="pick">
   <div class="wrap wide">
     <div class="narrow">
-      <p class="step reveal">5 &middot; pick</p>
-      <h2 class="reveal">Picking recovers a few tasks, cheaply.</h2>
-      <p class="body reveal">Resample edits where the agent edited, let the model write tests, and keep the candidate its tests
+      <p class="step">5 &middot; pick</p>
+      <h2>Picking recovers a few tasks, cheaply.</h2>
+      <p class="body">Resample edits where the agent edited, let the model write tests, and keep the candidate its tests
       agree on (the <a href="https://arxiv.org/abs/2207.10397">CodeT</a> rule). That takes <span class="mname">E4B</span> from
       <span data-k="pools.E4B.agent" data-m="pools.$.agent">23</span> to <span data-k="pools.E4B.codet" data-m="pools.$.codet">30</span> tasks. A perfect picker would reach <span data-k="pools.E4B.oracle" data-m="pools.$.oracle">37</span>.
       Try other rules on the real graded candidates.</p>
     </div>
 
-    <div class="widget reveal" id="pick-widget">
+    <div class="widget" id="pick-widget">
       <p class="wtitle">Selection playground</p>
       <div class="controls">
         <span class="ctl-label">Model</span>
@@ -244,9 +236,9 @@ addEventListener('load', function () { setTimeout(function () {
     </div>
 
     <div class="narrow">
-      <p class="cap reveal">Where a correct patch is missed, the model's tests usually cannot tell correct from wrong
+      <p class="cap">Where a correct patch is missed, the model's tests usually cannot tell correct from wrong
       candidates. One such task, step by step:</p>
-      <div class="widget reveal" id="ex-widget">
+      <div class="widget" id="ex-widget">
         <p class="wtitle">A correct fix is written, and no rule picks it</p>
         <div class="stepper" role="tablist" aria-label="Steps of the worked example" id="ex-tabs"></div>
         <div class="expanel" id="ex-panel" role="tabpanel" tabindex="0"></div>
@@ -264,21 +256,21 @@ addEventListener('load', function () { setTimeout(function () {
 <!-- 6 USE IT -->
 <section id="use" class="band">
   <div class="wrap">
-    <p class="step reveal">6 &middot; what it means, and what is released</p>
-    <h2 class="reveal">Three things to take away.</h2>
-    <ol class="take reveal">
+    <p class="step">6 &middot; what it means, and what is released</p>
+    <h2>Three things to take away.</h2>
+    <ol class="take">
       <li><strong>Resample and select before adding search tools.</strong> The agent is often already at the right code.</li>
       <li><strong>Selection is limited by the tests the model can write.</strong> Better tests recover more.</li>
       <li><strong>Multi-site fixes are where training and scaffolding have to help.</strong></li>
     </ol>
-    <p class="cap reveal">Scope: Python, 15 small and mid-sized libraries, two models of one family, one run per candidate
+    <p class="cap">Scope: Python, 15 small and mid-sized libraries, two models of one family, one run per candidate
     pool. The paper covers the method, the statistics and the limitations.</p>
-    <div class="stats three reveal">
+    <div class="stats three">
       <div class="stat"><div class="v num">444</div><div class="l">execution-verified tasks</div></div>
       <div class="stat"><div class="v num"><span data-k="counts.distinct_patches">13,829</span></div><div class="l">graded candidate patches</div></div>
       <div class="stat"><div class="v num">5</div><div class="l">LoRA adapters</div></div>
     </div>
-    <div class="btns reveal">
+    <div class="btns">
       <a class="btn primary" href="paper.pdf">Paper (PDF)</a>
       <a class="btn" href="https://github.com/harshpatel1692/gemma4-editwall">GitHub ↗</a>
       <a class="btn" href="https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks">Hugging Face dataset ↗</a>
@@ -286,7 +278,7 @@ addEventListener('load', function () { setTimeout(function () {
       <a class="btn" href="https://huggingface.co/harshpatel2898">LoRA adapters ↗</a>
       <a class="btn" href="https://www.kaggle.com/code/harshpatel1692/fail-at-the-edit-not-the-search-reproduction">Kaggle notebook ↗</a>
     </div>
-    <div class="codebox reveal">
+    <div class="codebox">
       <pre class="code" id="cmds"><span class="cmt"># recompute every number in the paper on a CPU</span>
 git clone https://github.com/harshpatel1692/gemma4-editwall &amp;&amp; cd gemma4-editwall
 make data
@@ -294,7 +286,7 @@ make reproduce</pre>
       <button type="button" class="copy" data-copy="cmds">Copy</button>
     </div>
     <!-- TODO: replace arXiv:XXXX.XXXXX in the BibTeX note below with the paper's arXiv identifier once it is assigned. -->
-    <div class="codebox reveal">
+    <div class="codebox">
       <pre class="code" id="bibtex">@misc{patel2026edit,
   title  = {Small Coding Agents Fail at the Edit, Not the Search:
             An Error Budget for Gemma 4 on Grader-Faithful Software Tasks},
@@ -321,6 +313,6 @@ make reproduce</pre>
 <script src="data/numbers.js"></script>
 <script src="data/select.js"></script>
 <script src="data/example.js"></script>
-<script src="app.js?v=3"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>
