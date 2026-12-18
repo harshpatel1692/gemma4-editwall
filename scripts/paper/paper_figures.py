@@ -209,8 +209,8 @@ def fig_social(out):
     BG = "#f6f4ee"
     fig = plt.figure(figsize=(12, 6), dpi=100); fig.patch.set_facecolor(BG)
     ax = fig.add_axes([0, 0, 1, 1]); ax.set_xlim(0, 12); ax.set_ylim(0, 6); ax.axis("off"); ax.set_facecolor(BG)
-    ax.text(0.7, 5.42, "Gemma 4 Edit Wall", fontsize=34, color=INK, ha="left", va="center", **BOLD)
-    ax.text(0.7, 4.75, "Small Coding Agents Fail at the Edit, Not the Search", fontsize=22, color=INK2, ha="left", va="center")
+    ax.text(0.7, 5.35, "Small Coding Agents Fail at the Edit, Not the Search", fontsize=30, color=INK, ha="left", va="center", **BOLD)
+    ax.text(0.7, 4.75, "They find the bug. They can't write the fix.  An error budget for Gemma 4 E2B and E4B.", fontsize=17, color=INK2, ha="left", va="center")
     ax.text(0.7, 4.05, "Where 100 test tasks go (Gemma 4 E4B)", fontsize=13, color=MUTED, ha="left", va="center")
     x0, W, y, h = 0.7, 10.6, 3.2, 0.62
     x = x0

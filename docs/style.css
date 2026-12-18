@@ -327,9 +327,3 @@ footer p{margin:0 0 4px}
 h1 .g4{font-style:normal}
 .brand .g4{font-family:var(--sans,inherit);letter-spacing:.01em}
 
-h1.mark{font-size:2.9rem;font-weight:600;letter-spacing:-.02em;line-height:1.02;margin:0 0 16px}
-@media (min-width:640px){h1.mark{font-size:4.4rem}}
-.ptitle{font-family:var(--serif);font-weight:500;font-size:1.55rem;line-height:1.2;color:var(--ink);margin:0 0 10px;letter-spacing:-.005em}
-@media (min-width:640px){.ptitle{font-size:2rem}}
-.ptitle .alt{color:var(--clay);font-style:italic}
-.hero .hook{font-size:1.2rem;color:var(--ink2)}
