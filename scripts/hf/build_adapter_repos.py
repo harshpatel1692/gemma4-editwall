@@ -45,6 +45,7 @@ pipeline_tag: text-generation
 datasets:
 - {ds}
 tags:
+- arxiv:2612.30224
 - lora
 - peft
 - gemma4
@@ -57,7 +58,7 @@ tags:
 # {name}
 
 A LoRA adapter for **Gemma 4 E4B** ({base}) trained by **{what}**, released with the paper
-*Small Coding Agents Fail at the Edit, Not the Search* ([code](https://github.com/harshpatel1692/gemma4-editwall),
+*Small Coding Agents Fail at the Edit, Not the Search* ([arXiv:2612.30224](https://arxiv.org/abs/2612.30224), [code](https://github.com/harshpatel1692/gemma4-editwall),
 [walkthrough](https://gemma4-editwall.harshpatel.live), [data](https://huggingface.co/datasets/{ds})).
 
 > **This adapter does not make E4B a better coder.** It is released so the paper's fine-tuning result can be checked
@@ -111,6 +112,7 @@ base_model: {base}
 library_name: peft
 pipeline_tag: text-generation
 tags:
+- arxiv:2612.30224
 - lora
 - peft
 - gemma4
@@ -121,7 +123,7 @@ tags:
 # gemma-4-e4b-edit-lora-overfit-sanity
 
 A **deliberately overfit** LoRA adapter for Gemma 4 E4B ({base}), released as a pipeline check for the paper
-*Small Coding Agents Fail at the Edit, Not the Search* ([code](https://github.com/harshpatel1692/gemma4-editwall)).
+*Small Coding Agents Fail at the Edit, Not the Search* ([arXiv:2612.30224](https://arxiv.org/abs/2612.30224), [code](https://github.com/harshpatel1692/gemma4-editwall)).
 Not for use as a model.
 
 It was trained on 52 short edits of E4B's own for 8 epochs (lr 2e-4, rank 16, alpha 16, the last adapter kept). Served

@@ -16,4 +16,8 @@ preferred-citation:
     - family-names: Patel
       given-names: Harsh
   year: 2026
-  url: "https://github.com/harshpatel1692/gemma4-editwall"
+  url: "https://arxiv.org/abs/2612.30224"
+  identifiers:
+    - type: other
+      value: "arXiv:2612.30224"
+      description: "arXiv preprint"

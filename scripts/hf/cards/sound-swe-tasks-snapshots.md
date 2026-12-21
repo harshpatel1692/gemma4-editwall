@@ -4,6 +4,7 @@ license_name: per-repository
 license_link: https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks-snapshots/blob/main/LICENSES.md
 pretty_name: "Sound SWE Tasks: repository snapshots"
 tags:
+- arxiv:2612.30224
 - code
 - software-engineering
 - swe-bench
@@ -13,7 +14,7 @@ tags:
 
 The repository snapshots for the 444 tasks of
 [harshpatel2898/sound-swe-tasks](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks), released with the
-paper *Small Coding Agents Fail at the Edit, Not the Search*
+paper *[Small Coding Agents Fail at the Edit, Not the Search](https://arxiv.org/abs/2612.30224)*
 ([code](https://github.com/harshpatel1692/gemma4-editwall)). Also on Kaggle:
 [harshpatel1692/sound-swe-tasks-snapshots](https://www.kaggle.com/datasets/harshpatel1692/sound-swe-tasks-snapshots).
 

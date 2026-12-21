@@ -8,6 +8,7 @@ size_categories:
 task_categories:
 - text-generation
 tags:
+- arxiv:2612.30224
 - code
 - software-engineering
 - program-repair
@@ -54,7 +55,7 @@ configs:
 
 # Sound SWE Tasks for Small Agents
 
-Data for the paper **Small Coding Agents Fail at the Edit, Not the Search** (an error budget for Gemma 4 E2B and
+Data for the paper **[Small Coding Agents Fail at the Edit, Not the Search](https://arxiv.org/abs/2612.30224)** (an error budget for Gemma 4 E2B and
 E4B on grader-faithful software tasks). Code: [github.com/harshpatel1692/gemma4-editwall](https://github.com/harshpatel1692/gemma4-editwall) ·
 Walkthrough: [gemma4-editwall.harshpatel.live](https://gemma4-editwall.harshpatel.live) ·
 Repository snapshots: [harshpatel2898/sound-swe-tasks-snapshots](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks-snapshots) ·
@@ -174,10 +175,13 @@ Model outputs were generated with Gemma 4 E2B/E4B (Apache-2.0).
 
 ```bibtex
 @misc{patel2026edit,
-  title  = {Small Coding Agents Fail at the Edit, Not the Search},
+  title  = {Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks},
   author = {Patel, Harsh},
   year   = {2026},
-  note   = {https://github.com/harshpatel1692/gemma4-editwall}
+  eprint = {2612.30224},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SE},
+  url    = {https://arxiv.org/abs/2612.30224}
 }
 ```
 

@@ -4,7 +4,7 @@
 
 **An error budget for Gemma 4 E2B and E4B on grader-faithful software tasks**
 
-[![arXiv](https://img.shields.io/badge/arXiv-pending-b31b1b.svg)](#citation)
+[![arXiv](https://img.shields.io/badge/arXiv-2612.30224-b31b1b.svg)](https://arxiv.org/abs/2612.30224)
 [![Paper PDF](https://img.shields.io/badge/paper-PDF-blue.svg)](paper/main.pdf)
 [![Site](https://img.shields.io/badge/site-gemma4--editwall.harshpatel.live-0a7.svg)](https://gemma4-editwall.harshpatel.live)
 [![Dataset](https://img.shields.io/badge/%F0%9F%A4%97%20dataset-sound--swe--tasks-ffcc4d.svg)](https://huggingface.co/datasets/harshpatel2898/sound-swe-tasks)
@@ -99,7 +99,10 @@ ENVIRONMENT.md    software, hardware and the competition harness
   title  = {Small Coding Agents Fail at the Edit, Not the Search: An Error Budget for Gemma 4 on Grader-Faithful Software Tasks},
   author = {Patel, Harsh},
   year   = {2026},
-  url    = {https://github.com/harshpatel1692/gemma4-editwall}
+  eprint = {2612.30224},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.SE},
+  url    = {https://arxiv.org/abs/2612.30224}
 }
 ```
 
